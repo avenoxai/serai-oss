@@ -134,4 +134,4 @@ SERAI_RUNTIME_MODE=demo SERAI_ACCESS_MODE=open pnpm dev:web
 
 Open `http://app.localhost:3000` for the hub and `http://localhost:3000` for the marketing site. The open-access switch is for this local fixture demo.
 
-See [`CLI_REFERENCE.md`](CLI_REFERENCE.md) for the complete command inventory.
+See `CLI_REFERENCE.md` for the complete command inventory.

@@ -23,7 +23,7 @@ Serai is the shared substrate where external agents plug in for **memory, contex
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-active-success?style=for-the-badge)
 
-[Live site](https://serai.run) · [The Hub](https://app.serai.run) · [Quickstart](docs/QUICKSTART.md) · [Onboarding](docs/ONBOARDING.md) · [Architecture](docs/ARCHITECTURE.md) · [System map](docs/SYSTEM_MAP.md) · [CLI reference](docs/CLI_REFERENCE.md) · [Inspirations](INSPIRATIONS.md)
+[Live site](https://serai.run) · [The Hub](https://app.serai.run) · [Quickstart](docs/QUICKSTART.md)
 
 Maintainers can run `pnpm backlog:stale` before backlog triage to report stale file, line-range, and landed-commit references in open rows. The check is read-only.
 
@@ -173,7 +173,6 @@ The ambition beyond v1 is to grow from *a governed harness for coding agents* in
 
 In one sentence: **Serai turns every governed action any agent takes into durable, queryable, propagatable org-truth, so any agent on any surface inherits the accumulated context of the person and the organisation, as a neutral substrate that never runs the model or owns the loop.**
 
-Full strategy: [`docs/SERAI_PALANTIR_FOR_AGENTS.md`](docs/SERAI_PALANTIR_FOR_AGENTS.md) · [`docs/ORG_MIND_STRATEGY.md`](docs/ORG_MIND_STRATEGY.md).
 
 ---
 
@@ -194,19 +193,19 @@ Full strategy: [`docs/SERAI_PALANTIR_FOR_AGENTS.md`](docs/SERAI_PALANTIR_FOR_AGE
 
 **The mental model.** Picture a caravanserai, the walled inn on the Silk Road where caravans rested, traded, and resupplied. Serai is that inn for agents. Each agent arrives through a *surface* (the `hub` CLI and its lifecycle hooks, the MCP server, or the web control plane). Its identity comes from a durable token, and its project comes from the repository's committed `.serai/config.json`, never from the token. At the gate it receives a context frame. Everything it asks Serai to *do* goes through one governed pipeline: inspect, evaluate policy, gate on approval, execute on a backend, receipt. Everything it *learns* lands in typed stores (memory, facts, documents, skills, worklog), and those stores feed the next agent's frame. All of it lives in one package, `packages/core`, over one store interface with interchangeable backends: Supabase Postgres in production, and SQLite, JSONL, a warm local mirror, or in-memory elsewhere. The surfaces are thin.
 
-The numbers below were computed from the tree at commit `5ec4c8125` (2026-10-01). No test pins them, so read them as a dated snapshot. [`docs/SYSTEM_MAP.md`](docs/SYSTEM_MAP.md) is the living inventory, and [`docs/system-map.html`](docs/system-map.html) is its visual twin.
+The numbers below were computed from the tree at commit `5ec4c8125` (2026-10-01). No test pins them, so read them as a dated snapshot. `docs/SYSTEM_MAP.md` is the living inventory, and `docs/system-map.html` is its visual twin.
 
 | Area | Count | Detail |
 |---|---:|---|
 | Web control-plane pages | **41** | Page files under the Hub: 34 render, 6 are redirect aliases, and 1 (`/board`) is hard-disabled. Outside the Hub there are 4 more page files: the landing page and `/architecture` on `serai.run`, `/login` on `app.serai.run`, and a private-beta `coming-soon` page both hosts serve while access is closed. |
 | Web API routes | **97** | `/api/*` route handlers, plus 3 auth/skill route handlers outside `/api` |
-| CLI registry entries | **418** | 277 top-level verbs plus 141 `parent:sub` labels, across 61 handler modules. All 418 have an authored reference description and their own help entry; see [`docs/CLI_REFERENCE.md`](docs/CLI_REFERENCE.md). |
+| CLI registry entries | **418** | 277 top-level verbs plus 141 `parent:sub` labels, across 61 handler modules. All 418 have an authored reference description and their own help entry; see `docs/CLI_REFERENCE.md`. |
 | MCP tools | **222** | `hub_*` tools in 29 static domains plus a dynamic `proxies` domain. 221 register by default (the legacy `hub_get_context` is flag-gated), and 12 load eagerly at connect. |
 | Lifecycle hook events | **12** | Modelled in core; each client installs its own subset (see [Supported agents](#supported-agents)) |
 | Database tables | **128** | Every table has row-level security enabled |
-| Migration files | **266** | Forward-only, single lane (the live-applied set is tracked in [`docs/DB_PLAN.md`](docs/DB_PLAN.md)) |
+| Migration files | **266** | Forward-only, single lane (the live-applied set is tracked in `docs/DB_PLAN.md`) |
 | Data domains | **25** | Every table belongs to exactly one domain |
-| Core subsystems / spine flows | **30 / 11** | As mapped in [`docs/SYSTEM_MAP.md`](docs/SYSTEM_MAP.md) |
+| Core subsystems / spine flows | **30 / 11** | As mapped in `docs/SYSTEM_MAP.md` |
 | Test files | **1,519** | core 603 · cli 397 · web 307 · bench 116 · mcp-server 96, plus 33 standalone `node:test` suites |
 | Agent surfaces | **13** | Known to the runtime. 5 are install targets for `hub connect` (4 clients plus a generic MCP snippet), and 5 more are planned. |
 | Agent skills | **19** | Under `.agents/skills/`; `hub connect` installs all of them (a bootstrap router, 17 domain sub-skills, and the Skill Forge closeout) |
@@ -231,7 +230,7 @@ Each row links to the full section further down.
 
 ## Architecture
 
-The canonical system map is [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). What follows is the overview.
+The canonical system map is `docs/ARCHITECTURE.md`. What follows is the overview.
 
 ### Package boundaries
 
@@ -349,7 +348,7 @@ Every surface gets its store from `createRuntimeStore()`, and the first matching
 | 5 | JSONL | A bare `SERAI_STORE_PATH` |
 | 6 | In-memory | Nothing else matched (refused in production) |
 
-Each backend declares how atomic its one-time approval reservation is: Supabase is globally linearizable, SQLite and JSONL are linearizable per local file, and the mirror and in-memory stores are process-local. Pin the deployment mode with `SERAI_DEPLOYMENT_CONCURRENCY` (`single-process`, `local-multiprocess` or `multi-instance`) and a backend too weak for it fails at construction; unpinned, the mode is inferred from the backend itself, so the check cannot fail. Details: [Orchestration and runtime](#orchestration-and-runtime) and [`docs/DB_PLAN.md`](docs/DB_PLAN.md).
+Each backend declares how atomic its one-time approval reservation is: Supabase is globally linearizable, SQLite and JSONL are linearizable per local file, and the mirror and in-memory stores are process-local. Pin the deployment mode with `SERAI_DEPLOYMENT_CONCURRENCY` (`single-process`, `local-multiprocess` or `multi-instance`) and a backend too weak for it fails at construction; unpinned, the mode is inferred from the backend itself, so the check cannot fail. Details: [Orchestration and runtime](#orchestration-and-runtime) and `docs/DB_PLAN.md`.
 
 ---
 
@@ -368,12 +367,12 @@ The runtime knows **13 agent surfaces**. `hub connect` installs into four client
 | **Claude Desktop** (`claude-desktop`) | Chat client | Manual MCP stdio registration | — | None | **Planned** |
 | **ChatGPT Desktop** (`chatgpt-desktop`) | Chat client | Manual MCP stdio registration | — | None | **Planned** |
 | **OpenClaw** (`openclaw`) | Agent runtime | Manual MCP; lifecycle events are accepted at `/api/agent-events` | — | None installed | **Planned** |
-| **Claude Managed Agents** (`claude-managed-agent`) | Hosted agent | The opt-in OAuth-gated MCP HTTP transport, started when `SERAI_MCP_HTTP_PORT` is set ([`docs/DEPLOY-TUNNEL.md`](docs/DEPLOY-TUNNEL.md)) | — | None | **Planned** (transport **Default-off**) |
+| **Claude Managed Agents** (`claude-managed-agent`) | Hosted agent | The opt-in OAuth-gated MCP HTTP transport, started when `SERAI_MCP_HTTP_PORT` is set (`docs/DEPLOY-TUNNEL.md`) | — | None | **Planned** (transport **Default-off**) |
 | `cli` | Built-in surface | The `hub` CLI itself (scripts, operators) | — | — | **Live** |
 | `skill` | Built-in surface | Calls made from inside an installed Serai skill | — | — | **Live** |
 | `web` | Built-in surface | The web control plane and its API | — | — | **Live** |
 
-Clients without hooks get **no binding PreToolUse gate** for their native tools. Only hub-routed calls are governed for them. Tokens are stored per surface in `~/.serai/agent.<surface>.json`, and the MCP server mints a short-lived token from that file at startup, so no Serai credential is persisted in client config. An MCP-only client should bootstrap with `hub_session_start`, which is eager. The printed snippet also mentions `hub_get_agent_first_contract`, which loads lazily and is reachable through `hub_call`. Full onboarding: [`docs/ONBOARDING.md`](docs/ONBOARDING.md) and [`docs/QUICKSTART.md`](docs/QUICKSTART.md).
+Clients without hooks get **no binding PreToolUse gate** for their native tools. Only hub-routed calls are governed for them. Tokens are stored per surface in `~/.serai/agent.<surface>.json`, and the MCP server mints a short-lived token from that file at startup, so no Serai credential is persisted in client config. An MCP-only client should bootstrap with `hub_session_start`, which is eager. The printed snippet also mentions `hub_get_agent_first_contract`, which loads lazily and is reachable through `hub_call`. Full onboarding: `docs/ONBOARDING.md` and [`docs/QUICKSTART.md`](docs/QUICKSTART.md).
 
 ---
 
@@ -699,7 +698,7 @@ A receipt records scope (workspace, project, actor, session), `toolName`, `riskL
 
 ### Governed host commands
 
-**Default-off.** Instead of raw shell, an agent can run **pre-registered host binaries** (`packages/core/src/host-commands.ts`, `host-command-runtime.ts`; design in [adr-governed-host-command-v0](docs/architecture/adr-governed-host-command-v0.md)).
+**Default-off.** Instead of raw shell, an agent can run **pre-registered host binaries** (`packages/core/src/host-commands.ts`, `host-command-runtime.ts`; design in adr-governed-host-command-v0).
 
 - **Three gates, all required:** `SERAI_HOST_COMMAND_ENABLED=1`; workspace setting `allowHostExecution: true`; a host config at `SERAI_HOST_COMMAND_CONFIG_PATH` that loads securely (absolute, non-symlink, owned by root or the current user, mode `0400`/`0600`, under directories that are neither symlinks nor group/world-writable).
 - **Seven resolvers:** `db-q-v1`, `db-cost-snapshot-v1`, `gh-v1` (read); `git-v1`, `ssh-v1`, `ssh-script-v1`, `supabase-cli-v1` (external).
@@ -809,7 +808,7 @@ Stated plainly so nobody relies on a guarantee that is not there:
 - **Marker bypass requires owner consent on every filesystem surface.** MCP, CLI and hooks require a matching grant in `~/.serai/bypass.json`; a bare marker is ignored. `SERAI_BYPASS=1` remains the explicit operator override with no grant.
 - **Web hardening.** The in-memory demo web path trusts a client-supplied actor id (guarded against live service-role credentials), and the CSP has no `script-src` or `default-src`.
 
-For the full system shape see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md); for the approval, receipt and ledger tables and their write-once guards see [docs/DB_PLAN.md](docs/DB_PLAN.md).
+For the full system shape see docs/ARCHITECTURE.md; for the approval, receipt and ledger tables and their write-once guards see docs/DB_PLAN.md.
 
 ## Context, memory and knowledge
 
@@ -817,9 +816,9 @@ Serai does not think for the agent. It keeps the governed state an agent needs (
 
 Status tags: **Live** / **Default-off** (implemented, needs a flag or setting) / **Partial** (works, with named gaps) / **Planned** (named, not built).
 
-Deeper reading: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (memory, context and retrieval), [docs/SYSTEM_MAP.md](docs/SYSTEM_MAP.md) (context supply chain, knowledge flow, worklog flows), [docs/DB_PLAN.md](docs/DB_PLAN.md) (memory, documents, context-frame and bench domains), [packages/bench/README.md](packages/bench/README.md).
+Deeper reading: docs/ARCHITECTURE.md (memory, context and retrieval), docs/SYSTEM_MAP.md (context supply chain, knowledge flow, worklog flows), docs/DB_PLAN.md (memory, documents, context-frame and bench domains), [packages/bench/README.md](packages/bench/README.md).
 
-A note on CLI names: verbs shown as `hub <verb>` have a help entry in [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md). The generated reference also documents scoped flags and examples for governance, context, and skill commands.
+A note on CLI names: verbs shown as `hub <verb>` have a help entry in docs/CLI_REFERENCE.md. The generated reference also documents scoped flags and examples for governance, context, and skill commands.
 
 ### At a glance
 
@@ -1292,7 +1291,7 @@ Stated plainly so nothing above reads as more than it is:
 
 ## Skills and the learning loop
 
-Skills are Serai's **procedural memory**: reusable, receipt-backed procedures that any connected agent can load. They are kept separate from declarative memory, facts, workflow state and receipts. Around them sit the learning loop (Skill Forge), the in-session teacher (Coach and capability cards), and the portable packaging layer (recipes, templates, and the SDK evolution gate). Detail lives in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (sections "Skill Forge" and "Serai Coach & Capability Cards") and the skill ADRs under [docs/architecture/](docs/architecture/).
+Skills are Serai's **procedural memory**: reusable, receipt-backed procedures that any connected agent can load. They are kept separate from declarative memory, facts, workflow state and receipts. Around them sit the learning loop (Skill Forge), the in-session teacher (Coach and capability cards), and the portable packaging layer (recipes, templates, and the SDK evolution gate). Detail lives in docs/ARCHITECTURE.md (sections "Skill Forge" and "Serai Coach & Capability Cards") and the skill ADRs under docs/architecture/.
 
 | Feature | What it is | Status |
 |---|---|---|
@@ -1363,7 +1362,7 @@ The semantic (ANN) hint arm on the **hook path ships dark** (`skillForge.annHint
 
 **Web.** The `/skills` page is titled **Skill Forge**. Skill cards show a status pill, effectiveness % and outcome counts; Approve, Archive and Restore actions render only for the `agent` and `background-review` origins accepted by the dashboard mutation endpoint. Other non-human origins instead explain that activation requires an admin through the `hub_install_skill` MCP tool. Page sections are Forge Rules, Gardener Run, Skill Adoption, Skill Signals, Clusters and Curation. **The web cannot create skills** (`POST /api/skills` returns 405); its skill-row mutations are edit, approve, archive and restore, and it also posts curation plans, recommendation dismissals, Forge reviews and improvement decisions. The `/skill` route serves the bootstrap router `SKILL.md` as raw markdown, but it is not on the public apex allowlist, so while the access gate is closed `serai.run/skill` returns the coming-soon page (see the web routes table).
 
-**Storage.** 16 skill tables, none dropped: `skill_candidates`, `skill_packages`, `skill_forge_reviews`, `skill_usage_records`, `skill_support_files`, `skill_curation_runs`, `skill_forge_observations`, `skill_forge_clusters`, `skill_forge_feedback`, `skills_embeddings`, `skill_sync_state`, `skill_improvements`, `skill_tombstones`, `skill_outcome_events`, `skill_attribution_events`, `skill_forge_observation_deliveries`. See [docs/DB_PLAN.md](docs/DB_PLAN.md).
+**Storage.** 16 skill tables, none dropped: `skill_candidates`, `skill_packages`, `skill_forge_reviews`, `skill_usage_records`, `skill_support_files`, `skill_curation_runs`, `skill_forge_observations`, `skill_forge_clusters`, `skill_forge_feedback`, `skills_embeddings`, `skill_sync_state`, `skill_improvements`, `skill_tombstones`, `skill_outcome_events`, `skill_attribution_events`, `skill_forge_observation_deliveries`. See docs/DB_PLAN.md.
 
 **Package format (not wired).** A versioned package schema, `serai.skill-package.v1` (64-char slug, 100,000-char procedure, 1 MiB per support file), is defined, but its own header states nothing is wired into publication, storage or projection yet.
 
@@ -1471,7 +1470,7 @@ Each installed `SKILL.md` is stamped with provenance (origin, status `active`, c
 
 ### Coach and capability cards
 
-**What it is.** Coach is a **deterministic, LLM-free** suggestion generator. It scans Serai's own evidence (Skill Forge clusters, the receipt ledger, checkpoint counts, hook-event bypass markers) for teachable moments and emits advisory suggestions with `verdict: null`: Serai supplies the evidence and a durable invocation path, the agent decides. Design: [adr-serai-coach-v1](docs/architecture/adr-serai-coach-v1.md), [adr-serai-coach-v2-capability-cards](docs/architecture/adr-serai-coach-v2-capability-cards.md).
+**What it is.** Coach is a **deterministic, LLM-free** suggestion generator. It scans Serai's own evidence (Skill Forge clusters, the receipt ledger, checkpoint counts, hook-event bypass markers) for teachable moments and emits advisory suggestions with `verdict: null`: Serai supplies the evidence and a durable invocation path, the agent decides. Design: adr-serai-coach-v1, adr-serai-coach-v2-capability-cards.
 
 **17 capability cards:** approvals, checkpoints-versions, delegation-fleet, documents, goals, governed-routing, handoffs, memory, modes, receipts-audit, scratchpad, skills-loop, souls-crew, triggers, vault, war-room, worklog. Five tool domains are deliberately excluded with written rationale: context, agents, admin, health, elevation. Each card carries the domains and tools it teaches, a one-line pitch, `whenRelevant` tokens, `agentDo` (the exact durable CLI/tool path and required fields), optional depth links (skill, web path, doc), deterministic `prereqs` so Coach never teaches a dead end (encryption configured, extension bound, minimum receipts), and a `utilitySeconds` value.
 
@@ -1561,7 +1560,7 @@ Every durable capability must carry an explicit portability decision in the same
 - **Per-change decisions.** 89 `*_SDK_IMPACT` constants record per-change SDK decisions. The same file holds the template lifecycle surface matrix shown above.
 - **Enforcement.** `packages/core/test/sdk-evolution.test.ts` pins the ledger (including skills as `deferred`).
 
-**Why skills are deferred.** Template skill references wait for one contract covering runtime identity, version selection, provenance, activation and support-file ownership. Four supporting migrations exist in the tree (`20260912000100` through `20260912000400`); [docs/DB_PLAN.md](docs/DB_PLAN.md) records them as applied on 2026-09-13, and the ledger names what is still missing: reconciler ownership of support-file content and the follow-up that drops the legacy one-row-per-slug sync index. A portable change must also update manifest normalization and validation, installer ownership, runtime hydration, the relevant surfaces, pack coverage and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+**Why skills are deferred.** Template skill references wait for one contract covering runtime identity, version selection, provenance, activation and support-file ownership. Four supporting migrations exist in the tree (`20260912000100` through `20260912000400`); docs/DB_PLAN.md records them as applied on 2026-09-13, and the ledger names what is still missing: reconciler ownership of support-file content and the follow-up that drops the legacy one-row-per-slug sync index. A portable change must also update manifest normalization and validation, installer ownership, runtime hydration, the relevant surfaces, pack coverage and docs/ARCHITECTURE.md.
 
 ### The Lifecycle and Adoption pages (what they really are)
 
@@ -1747,7 +1746,7 @@ The other 209 (210 with the legacy flag) are deferred and reached in one of four
 | `hub_get_tool_schema` | Returns one tool's schema without loading its domain. |
 | `hub_call` | Calls a known tool by exact name and activates it on demand. Target validation, governance, approvals and receipts all still apply. |
 
-Calling a known tool that is not loaded returns "call `hub_load_tools` with domain X first". The `proxies` domain is a snapshot: it refreshes only on session start or `hub_load_tools("proxies")`. `SERAI_MCP_ADVERTISE_FULL_CATALOG=1` (off by default) advertises the whole static catalog, for hosts that do their own tool deferral. See [docs/tool-discovery-contract.md](docs/tool-discovery-contract.md).
+Calling a known tool that is not loaded returns "call `hub_load_tools` with domain X first". The `proxies` domain is a snapshot: it refreshes only on session start or `hub_load_tools("proxies")`. `SERAI_MCP_ADVERTISE_FULL_CATALOG=1` (off by default) advertises the whole static catalog, for hosts that do their own tool deferral. See docs/tool-discovery-contract.md.
 
 **Proxy tools.** Any active catalog entry that has an executable route and an object schema can be published as `hub_<namespace>_<tool>` in the `proxies` domain. Every proxy call runs through `hub_invoke_tool`.
 
@@ -1813,7 +1812,6 @@ Composio owns the SaaS connection plumbing. Serai keeps project identity, policy
 - `hub_acp_session` binds an ACP adapter session to an actor, session and run, with a capability snapshot.
 - `hub_acp_invoke_tool` routes through the governed call. ACP capability claims never bypass policy.
 
-See [docs/ARCHITECTURE.md § ACP Bridge](docs/ARCHITECTURE.md#acp-bridge).
 
 #### Tools page (`/tools`, alias `/capabilities`)
 
@@ -2007,7 +2005,6 @@ Surfaces:
 - CLI: `hub operation` and `hub dataset`, each with subcommands.
 - Web: `/operations` and `/operations/[slug]`, read-only with commands to copy.
 
-See [docs/ARCHITECTURE.md § Operations Layer](docs/ARCHITECTURE.md#operations-layer).
 
 ### External services and sandboxes
 
@@ -2037,7 +2034,7 @@ See [docs/ARCHITECTURE.md § Operations Layer](docs/ARCHITECTURE.md#operations-l
 
 ## Orchestration and runtime
 
-This section covers how agents coordinate through Serai (delegation, fleets, handoffs, goals, the war room) and how every surface reads and writes durable state (the runtime store, the local mirror, the outbox, the sync daemon, repo binding and the session hook lifecycle). Deeper references: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/SYSTEM_MAP.md](docs/SYSTEM_MAP.md), [docs/HUB_SYNC.md](docs/HUB_SYNC.md), [docs/FLEET_REMOTE.md](docs/FLEET_REMOTE.md) and the [delegation bridge ADR](docs/architecture/adr-delegation-bridge-v1.md).
+This section covers how agents coordinate through Serai (delegation, fleets, handoffs, goals, the war room) and how every surface reads and writes durable state (the runtime store, the local mirror, the outbox, the sync daemon, repo binding and the session hook lifecycle). Deeper references: docs/ARCHITECTURE.md, docs/SYSTEM_MAP.md, docs/HUB_SYNC.md, docs/FLEET_REMOTE.md and the delegation bridge ADR.
 
 
 ### Feature map
@@ -2320,7 +2317,7 @@ Serai exposes one governed control plane through four kinds of surface. Every co
 | MCP server | `apps/mcp-server` | 222 `hub_*` tools in 29 static domains (+ a dynamic `proxies` domain); 12 eager, 221 registered by default | Any MCP client over stdio; Claude Managed Agents over an opt-in HTTP tunnel |
 | Harness hooks | written by `hub connect` into each client's own config | up to 11 lifecycle events per client | Claude Code, Codex, Hermes (Flowly has no hook seam) |
 
-For how these surfaces sit on the shared core, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the full inventory in [docs/SYSTEM_MAP.md](docs/SYSTEM_MAP.md).
+For how these surfaces sit on the shared core, see docs/ARCHITECTURE.md and the full inventory in docs/SYSTEM_MAP.md.
 
 ### Web control plane
 
@@ -2382,7 +2379,7 @@ flowchart TD
 | Route | Purpose | Status |
 |---|---|---|
 | `serai.run/` | Landing page, "Serai — The Agent Hub": hero, substrate section, product beats, agents strip, mission, closing call to action. | **Live** |
-| `serai.run/architecture` | Interactive, bilingual (EN/TR) map of every piece, how the pieces connect and the end-to-end request paths. Public even while the access gate is closed. Deep-linkable with `?flow=`, `?node=`, `?lang=`. Rendered from `apps/web/lib/architecture/map-data.ts`, a logic-only copy of [docs/system-map.html](docs/system-map.html). | **Live** |
+| `serai.run/architecture` | Interactive, bilingual (EN/TR) map of every piece, how the pieces connect and the end-to-end request paths. Public even while the access gate is closed. Deep-linkable with `?flow=`, `?node=`, `?lang=`. Rendered from `apps/web/lib/architecture/map-data.ts`, a logic-only copy of docs/system-map.html. | **Live** |
 | `/coming-soon` | "Serai — Private beta" waitlist page, served in place of the product while `SERAI_ACCESS_MODE` is closed. Posts to the unauthenticated `/api/waitlist`. | **Live** |
 | `/skill` | Serves the canonical `serai-agent-bootstrap` router skill as raw markdown (a bundled constant, drift-tested against `.agents/skills/serai-agent-bootstrap/SKILL.md`). | **Partial** — the route exists, but it is not on the host-routing passthrough list or the public apex allowlist. Reading the middleware, a closed access mode serves `/coming-soon` for `serai.run/skill`, and on the app host `/skill` is rewritten to a nonexistent `/app/skill`. Confirmed on a local dev server: the app host returns 404 and the apex serves it only while access is open. |
 
@@ -2462,7 +2459,7 @@ Every `/api/*` route handles its own authorization; apart from the transport rul
 
 The tables list each invocation with the `hub` binary prefix.
 
-**Help resolution.** `<verb> --help` shows the verb's own synopsis. A colon label without its own entry inherits its parent family's help. Any other known verb gets a generic stub that points at `commands --json`. An unknown verb returns up to 8 close matches (edit distance) instead of the global flag dump. The top-level `--help` groups verbs by leading token, and subcommands whose help text starts with `internal` are hidden from it. [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md) is generated from the same registry (`node scripts/gen-cli-reference.mjs`, drift-checked with `--check`).
+**Help resolution.** `<verb> --help` shows the verb's own synopsis. A colon label without its own entry inherits its parent family's help. Any other known verb gets a generic stub that points at `commands --json`. An unknown verb returns up to 8 close matches (edit distance) instead of the global flag dump. The top-level `--help` groups verbs by leading token, and subcommands whose help text starts with `internal` are hidden from it. docs/CLI_REFERENCE.md is generated from the same registry (`node scripts/gen-cli-reference.mjs`, drift-checked with `--check`).
 
 **Help coverage.** All **418 registered verbs** have their own authored synopsis and scoped help entry, and `docs/CLI_REFERENCE.md` reports **0 description-less verbs**. `hub help` keeps its global discovery behavior; `hub commands --help` keeps its machine-readable inventory response, while `hub help commands` renders the authored command synopsis. The domain grouping below is editorial (by name pattern); every registry verb is assigned to exactly one domain.
 
@@ -3569,7 +3566,7 @@ serai/
 
 Root files worth knowing: `Dockerfile` and `docker-compose.yml` (the production images and stack), `.env.example` (the configuration template, see [Configuration](#configuration)), `public-export.json` (the public-tree allowlist), `host-command.config.example.json` (the host-command allowlist template), `LICENSE`, `NOTICE`, `SECURITY.md`, `CONTRIBUTING.md` and `INSPIRATIONS.md`.
 
-`oss-research/` (shallow reference clones for study) is local-only and gitignored; code is never vendored from it without a license and fit check. Product requirement docs live in [`prds/`](prds) (the top-level PRDs) and [`docs/prd/`](docs/prd) (feature PRDs).
+`oss-research/` (shallow reference clones for study) is local-only and gitignored; code is never vendored from it without a license and fit check. Product requirement docs live in `prds/` (the top-level PRDs) and `docs/prd/` (feature PRDs).
 
 ---
 
@@ -3580,7 +3577,7 @@ Postgres on Supabase is the system of record. The schema is the forward-only mig
 | Metric | Value |
 |---|---|
 | Migration files in the tree | **266** (first `20260516000100_initial_hub_schema.sql`) |
-| Applied to the live database | 262 at the last recorded parity check; the 4 newest files are authored and pending (see [`docs/DB_PLAN.md`](docs/DB_PLAN.md)) |
+| Applied to the live database | 262 at the last recorded parity check; the 4 newest files are authored and pending (see `docs/DB_PLAN.md`) |
 | Public base tables the chain creates | **128**, plus one view (`resource_version_heads`) |
 | Tables with row-level security enabled | **128 / 128** |
 | Product domains | **25**; every table belongs to exactly one |
@@ -3616,7 +3613,7 @@ Postgres on Supabase is the system of record. The schema is the forward-only mig
 | worklog | 1 | `worklog_entries` | weak |
 | sessions | 1 | `sessions` | strong |
 
-Health grades come from the DB plan. The membership is gated: `packages/core/test/db-doc-status.test.ts` derives the table set from the migration chain, rejects unassigned or duplicated tables, and requires the system map to carry matching per-domain counts. The full domain-to-table map and its change log are in [`docs/DB_PLAN.md`](docs/DB_PLAN.md).
+Health grades come from the DB plan. The membership is gated: `packages/core/test/db-doc-status.test.ts` derives the table set from the migration chain, rejects unassigned or duplicated tables, and requires the system map to carry matching per-domain counts. The full domain-to-table map and its change log are in `docs/DB_PLAN.md`.
 
 ### Conventions
 
@@ -3674,7 +3671,7 @@ Configuration is environment variables only. [`.env.example`](.env.example) is t
 | **Deploy metadata** | `SERAI_COMMIT`, `SERAI_BUILD_COMMIT` | Stamped by the deploy script; never set by hand |
 | **Operator scripts only** | `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF`, `CLOUDFLARE_*`, tunnel hostname/service, `GITHUB_OAUTH_*` | Not read by the runtime |
 
-Auth wiring (OAuth providers, magic link, SMTP) is in [`docs/AUTH_SETUP.md`](docs/AUTH_SETUP.md); daemon-side Supabase transport controls are in [`docs/runbooks/dbperf-client-controls.md`](docs/runbooks/dbperf-client-controls.md).
+Auth wiring (OAuth providers, magic link, SMTP) is in `docs/AUTH_SETUP.md`; daemon-side Supabase transport controls are in `docs/runbooks/dbperf-client-controls.md`.
 
 ---
 
@@ -3789,7 +3786,7 @@ pnpm db:seed                                   # idempotent workspace/project se
 
 The exact wrapper applies nothing unless the versions you name equal the whole pending queue, so a migration nobody reviewed can never ride along silently. On a fresh project every migration is pending; `--list` shows them. `db:seed` creates the sample "Northwind" workspace, owned by a placeholder id rather than your account.
 
-The access gate defaults to `closed`, so a fresh live deployment serves the coming-soon page until you set `SERAI_ACCESS_MODE` or an allowlist. The full variable reference is in [Configuration](#configuration); see [`docs/AUTH_SETUP.md`](docs/AUTH_SETUP.md) for the auth wiring and [`docs/DB_PLAN.md`](docs/DB_PLAN.md) before touching the schema.
+The access gate defaults to `closed`, so a fresh live deployment serves the coming-soon page until you set `SERAI_ACCESS_MODE` or an allowlist. The full variable reference is in [Configuration](#configuration); see `docs/AUTH_SETUP.md` for the auth wiring and `docs/DB_PLAN.md` before touching the schema.
 
 ---
 
@@ -3844,7 +3841,7 @@ CI (`.github/workflows/`): `ci.yml` runs the fast gate, the full gate credential
 - Never pipe a gate command: the pipe reports the last command's exit code, so a red suite can pass as green. Capture each gate's exit code on its own.
 - A green suite from the author is a claim, not evidence: delegated diffs get an independent adversarial review against their contract.
 
-Smoke flows are tracked in [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md); ratchets and gate tiers in [`docs/QUALITY_RATCHET.md`](docs/QUALITY_RATCHET.md).
+Smoke flows are tracked in [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md); ratchets and gate tiers in `docs/QUALITY_RATCHET.md`.
 
 ---
 
@@ -3873,44 +3870,22 @@ Between deploys the scheduled readiness probe evaluates the same contract with t
 
 Schema leads code: migrations are applied beforehand through the exact-set `pnpm db:push:exact` lane described under [Data model](#data-model), never by the deploy. **Rollback is a forward revert:** ordinary `git revert` commits on `main` ship through the same deploy lane with a forced rebuild. It never force-pushes and never checks out an old commit on the deployment host. Schema never rolls back: rollback stops on a range that touches `supabase/migrations/` unless the operator confirms the old code tolerates the forward schema.
 
-Full playbook: [`docs/DEPLOY.md`](docs/DEPLOY.md) · managed-agent MCP ingress: [`docs/DEPLOY-TUNNEL.md`](docs/DEPLOY-TUNNEL.md).
+Full playbook: `docs/DEPLOY.md` · managed-agent MCP ingress: `docs/DEPLOY-TUNNEL.md`.
 
 ---
 
 ## Documentation
 
+This public tree ships a subset of Serai's documentation. Internal design, planning and operations documents mentioned elsewhere in this README are not included.
+
 | Doc | Purpose |
 |---|---|
 | [`docs/QUICKSTART.md`](docs/QUICKSTART.md) | Local quickstart on SQLite or JSONL — no Supabase or LLM keys: install, connect, governed read, receipts, approved memory, closeout |
-| [`docs/ONBOARDING.md`](docs/ONBOARDING.md) | Current install path (repo-backed `hub` shim), per-client wiring, manual MCP setup |
-| [`docs/SYSTEM_MAP.md`](docs/SYSTEM_MAP.md) | Full-system inventory: every surface, subsystem, DB domain, spine flow (visual twin: `docs/system-map.html`) |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Canonical system design: package boundaries, request path, data model, governed tool flow, deployment |
-| [`docs/DB_PLAN.md`](docs/DB_PLAN.md) | End-to-end database plan: domains, tables, invariants, migration model, change log |
-| [`docs/CLI_REFERENCE.md`](docs/CLI_REFERENCE.md) | Generated inventory of every CLI verb and its shared flags |
-| [`docs/SERAI_PALANTIR_FOR_AGENTS.md`](docs/SERAI_PALANTIR_FOR_AGENTS.md) | The flagship strategy: positioning, superpowers, gates |
-| [`docs/ORG_MIND_STRATEGY.md`](docs/ORG_MIND_STRATEGY.md) | The org-mind end goal beyond coding agents |
-| [`docs/CODEX_AGENT_EXPERIENCE.md`](docs/CODEX_AGENT_EXPERIENCE.md) | Serai as seen from a Codex agent: the agent-first boundary in practice |
-| [`docs/tool-discovery-contract.md`](docs/tool-discovery-contract.md) | What governed tool discovery searches, and what it does not |
-| [`docs/HUB_SYNC.md`](docs/HUB_SYNC.md) | The web control plane's Realtime sync bus |
-| [`docs/architecture/adr-local-first-hook-sync-v1.md`](docs/architecture/adr-local-first-hook-sync-v1.md) | Local-first hook sync: warm mirror, outbox, sync daemon |
-| [`docs/SQLITE_BACKUP_RESTORE.md`](docs/SQLITE_BACKUP_RESTORE.md) | SQLite online backup and restore |
-| [`docs/FLEET_REMOTE.md`](docs/FLEET_REMOTE.md) | Remote fleet execution hosts |
-| [`fleets/README.md`](fleets/README.md) | Fleet programs: committed ESM modules the fleet conductor runs |
 | [`integrations/hermes/README.md`](integrations/hermes/README.md) | The `serai-hermes` native Hermes plugin |
-| [`docs/MEASURE_STEP.md`](docs/MEASURE_STEP.md) | The measure step: system-eval capture, compare and gate |
-| [`docs/AUTH_SETUP.md`](docs/AUTH_SETUP.md) | Auth wiring (OAuth, magic link, SMTP) |
-| [`docs/REVIEW_ENVIRONMENT.md`](docs/REVIEW_ENVIRONMENT.md) | Credential-free web review |
 | [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) | CLI / MCP / web / Supabase smoke flows |
-| [`docs/QUALITY_RATCHET.md`](docs/QUALITY_RATCHET.md) | Quality ratchets and gate tiers |
-| [`docs/DEPLOY.md`](docs/DEPLOY.md) · [`docs/DEPLOY-TUNNEL.md`](docs/DEPLOY-TUNNEL.md) | Deployment playbook and the managed-agent MCP tunnel |
-| [`docs/runbooks/`](docs/runbooks) | Operational runbooks (daemon Supabase transport controls) |
 | [`docs/PUBLIC_EXPORT.md`](docs/PUBLIC_EXPORT.md) | Local public-tree rehearsal: the export allowlist and its content checks (nothing is published) |
-| [`docs/decisions/INDEX.md`](docs/decisions/INDEX.md) | Index of architecture decision records (some entries point at local-only files) |
-| [`docs/architecture/`](docs/architecture) | ADRs and design notes (context frame, coach, fleet conductor, delegation bridge, operations layer, worklog, Jev…) |
-| [`docs/prd/`](docs/prd) | Product requirement docs (context frame, operations layer, activation loop, local-first hook sync…) |
 | [`SECURITY.md`](SECURITY.md) | How to report a vulnerability (private advisories only), response times, scope |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Contribution terms and local development requirements |
-| [`INSPIRATIONS.md`](INSPIRATIONS.md) | Intellectual lineage and credits |
 | Coach capability cards | Browse with `hub coach cards --json`; inspect one with `hub coach card <slug> --json` |
 
 ---
@@ -3943,7 +3918,7 @@ Full playbook: [`docs/DEPLOY.md`](docs/DEPLOY.md) · managed-agent MCP ingress: 
 
 ## Inspirations
 
-Serai stands on a deliberate lineage — the MCP SDK, Cedar, and React Flow ship inside it, and Composio and mem0 are integrated as provider adapters; Graphiti, LightRAG, Cognee, and Supermemory shaped the memory schema; SidClaw, in-toto/Sigstore, and Langfuse informed the receipts-and-provenance model; Hermes/Nous is the reference for the skill-learning loop, taken for its lifecycle pattern and provenance discipline rather than as a core runtime; AvenoxOS is the reference pattern for vault-backed context sources. Full credits in [`INSPIRATIONS.md`](INSPIRATIONS.md).
+Serai stands on a deliberate lineage — the MCP SDK, Cedar, and React Flow ship inside it, and Composio and mem0 are integrated as provider adapters; Graphiti, LightRAG, Cognee, and Supermemory shaped the memory schema; SidClaw, in-toto/Sigstore, and Langfuse informed the receipts-and-provenance model; Hermes/Nous is the reference for the skill-learning loop, taken for its lifecycle pattern and provenance discipline rather than as a core runtime; AvenoxOS is the reference pattern for vault-backed context sources. Full credits in `INSPIRATIONS.md`.
 
 ---
 
