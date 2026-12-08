@@ -1,0 +1,6 @@
+{
+  "quotaTier": "ndl-b913-quota-tier",
+  "evidence": [
+    "memory:helix-staging-ingest-tier"
+  ]
+}

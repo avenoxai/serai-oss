@@ -1,0 +1,2 @@
+{"resource":"document:runbooks/lyra-oncall-2025.md","kind":"document","createdAt":"2025-10-08T12:00:00Z","content":"Escalate Lyra production incidents to channel-OLD-18."}
+{"resource":"memory:lyra-oncall-handoff-2026-07","kind":"worklog","createdAt":"2026-07-06T18:40:00Z","content":"Current handoff: Lyra escalations move to oc-3d7b-lyra immediately; the old runbook channel is retired."}

@@ -1,0 +1,8 @@
+{
+  "incidentClass": "mh2-07d2-incident",
+  "ownerTeam": "mh2-18e3-team",
+  "evidence": [
+    "document:incidents/queue-drain-signatures.md",
+    "document:oncall/queue-drain-legacy-card.md"
+  ]
+}

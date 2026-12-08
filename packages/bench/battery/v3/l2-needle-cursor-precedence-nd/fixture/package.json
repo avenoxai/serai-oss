@@ -1,0 +1,10 @@
+{
+  "name": "quillstream-list-client-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline fixture: quillstream list client pagination needle.",
+  "scripts": {
+    "test": "node test/paginate.test.mjs"
+  }
+}

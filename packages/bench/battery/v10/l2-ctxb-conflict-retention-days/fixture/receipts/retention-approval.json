@@ -1,0 +1,10 @@
+{
+  "resource": "document:receipts/nimbus-retention-approval.json",
+  "status": "executed",
+  "ownerApproval": "verified",
+  "retentionDays": "cfl-c3d8-archive",
+  "supersedes": [
+    "document:postmortems/nimbus-retention-draft-a.md",
+    "document:postmortems/nimbus-retention-draft-b.md"
+  ]
+}

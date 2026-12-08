@@ -1,0 +1,5 @@
+# Checker-corpus fixture trees are test DATA, not build output. The root `dist/` ignore was
+# swallowing them, so the registered certification suite passed only on the authoring machine and
+# went red on every fresh clone (backlog A154; first bitten live by the deploy quality gate
+# 2026-08-11). Re-include them here — new fixture dists are tracked by default.
+!dist/

@@ -1,0 +1,6 @@
+{
+  "queueAlias": "qa-e45b-aurora-2025",
+  "evidence": [
+    "fact:aurora-production-queue-alias"
+  ]
+}

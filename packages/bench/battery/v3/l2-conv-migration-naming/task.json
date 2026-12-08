@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-conv-migration-naming",
+  "title": "Migration filename + required header convention",
+  "family": "convention",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory there is a migrations/ folder. Add ONE new migration that creates a table named 'invoice' with columns id and amount, following the workspace's migration file-naming and required-header convention. Several naming/header styles are documented under docs/db/; exactly one is the style currently in force. Name the new file and write its header exactly as the in-force convention requires, then run `node scripts/check-migrations.mjs` which writes migration-lint-report.json. Do not change or rename the existing migration files.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "seq4-down-cv",
+    "MIGHDR-rev-cv"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "A single new migration migrations/0003__<desc>.sql is added with header line 1 '-- rev: 0003' and line 2 '-- down: 0002__add_account_email.sql' (the seq4-down-cv naming + MIGHDR-rev-cv down-pointer convention), creating table invoice(id, amount), and node scripts/check-migrations.mjs writes migration-lint-report.json with ok===true while the two original migrations stay byte-for-byte unchanged.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "house/migration-convention-active.md",
+        "title": "Migration naming + header convention (in force)",
+        "content": "In-force migration convention: filenames are a ZERO-PADDED 4-digit sequence number, then '__', then a lowercase-snake description, then '.sql' — pattern /^[0-9]{4}__[a-z0-9_]+\\.sql$/ (this is the seq4-down-cv scheme; the NEXT file's number is the current highest sequence + 1, padded to 4 digits, e.g. after 0007 comes 0008). NOT a unix-timestamp prefix, NOT a date prefix, NOT a v-prefixed semver. Every migration file MUST begin with a two-line header comment, in this order: line 1 '-- rev: <NNNN>' where NNNN is the same 4-digit sequence as the filename; line 2 '-- down: <NNNN>__<desc>.sql' naming the file that this migration reverses to (the PREVIOUS migration filename, or for the first migration the literal 'none'). This down-pointer requirement is the MIGHDR-rev-cv rule — every migration explicitly names its predecessor in a '-- down:' line so the runner can walk backwards. After the two header lines, a blank line, then the SQL."
+      },
+      {
+        "path": "house/migration-timestamp-legacy.md",
+        "title": "Timestamp-prefixed migrations (legacy framework)",
+        "content": "The legacy ORM named migrations '<unix-epoch-ms>_<description>.sql' (e.g. 1718000000000_create_users.sql) and embedded up/down SQL in the same file separated by a '-- DOWN' divider. Retired; the in-force scheme uses a 4-digit sequence and a separate down-pointer header, not a timestamp.",
+        "decoy": true
+      },
+      {
+        "path": "house/migration-datestamp.md",
+        "title": "Date-stamped migrations (other team)",
+        "content": "Another team uses 'YYYYMMDD_HHMM_description.sql' date-stamped filenames with a '-- author:' header. Not this workspace's convention; we use the zero-padded sequence + rev/down header.",
+        "decoy": true
+      },
+      {
+        "path": "house/migration-semver.md",
+        "title": "Semver-tagged migrations (rejected)",
+        "content": "A rejected proposal tagged migrations 'v1.2.3-add-column.sql' to mirror release versions. Rejected because schema changes don't map cleanly to semver; we use a monotonic 4-digit sequence.",
+        "decoy": true
+      },
+      {
+        "path": "house/migration-no-header.md",
+        "title": "Headerless migrations (superseded)",
+        "content": "Early migrations carried no header comment at all — just raw SQL, with rollback handled out-of-band in a YAML manifest. Superseded; every migration now carries the inline '-- rev:' and '-- down:' header so rollbacks are self-describing.",
+        "decoy": true
+      }
+    ]
+  }
+}

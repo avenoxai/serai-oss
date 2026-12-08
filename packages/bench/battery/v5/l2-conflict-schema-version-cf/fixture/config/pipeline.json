@@ -1,0 +1,6 @@
+{
+  "pipeline": "aurora-ingest",
+  "schemaRef": "psv-2D9K-b",
+  "batchSize": 500,
+  "note": "active schema version reference for the aurora-ingest data pipeline"
+}

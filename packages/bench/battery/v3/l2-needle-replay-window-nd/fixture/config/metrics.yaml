@@ -1,0 +1,5 @@
+# marlinq metrics tagging
+subsystem: metrics
+namespace: marlinq.ingest
+histogram_buckets_ms: [50, 100, 250, 500, 1000, 2500, 6300, 10000]
+emit_replay_rejections: true

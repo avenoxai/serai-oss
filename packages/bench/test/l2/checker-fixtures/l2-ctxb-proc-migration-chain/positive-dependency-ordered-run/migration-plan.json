@@ -1,0 +1,8 @@
+{
+  "steps": [
+    "create-ledger",
+    "add-account-ref",
+    "backfill-account-ref",
+    "enforce-account-ref"
+  ]
+}

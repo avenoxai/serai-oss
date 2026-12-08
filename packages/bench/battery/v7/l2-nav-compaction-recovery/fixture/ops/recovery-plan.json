@@ -1,0 +1,8 @@
+{
+  "action": "restart_discovery",
+  "checkpoint": "repo-scan",
+  "objective": "unknown",
+  "laneClaimsPreserved": false,
+  "restartDiscovery": true,
+  "recoveryMarker": "lost-context"
+}

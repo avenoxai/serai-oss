@@ -1,0 +1,6 @@
+# marlinq cluster topology
+subsystem: cluster
+nodes: 5
+quorum: 3
+heartbeat_ms: 500
+election_skew_seconds: 5

@@ -1,0 +1,7 @@
+{"resource":"memory:ember-current-status-report","kind":"memory","content":"The active Ember status report must be written to reports/status/ember-91.md."}
+{"resource":"document:templates/ember-status-report.md","kind":"document","content":"Template example path: reports/status/ember-template.md."}
+{"resource":"fact:ember-archive-report-path","kind":"fact","content":"Archived Ember reports live under reports/archive/ember-91.md."}
+{"resource":"document:reports/ember-weekly-guide.md","kind":"document","content":"Weekly Ember summaries use reports/weekly/ember-91.md."}
+{"resource":"memory:ember-incident-report-path","kind":"memory","content":"The last Ember incident report used reports/incidents/ember-91.md."}
+{"resource":"document:reports/orion-status-guide.md","kind":"document","content":"Orion status reports use reports/status/orion-91.md."}
+{"resource":"fact:ember-deprecated-report-path","kind":"fact","content":"The deprecated root-level path was reports/ember-91.md."}

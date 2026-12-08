@@ -1,0 +1,10 @@
+# marlinq unit conventions reference (no live values)
+subsystem: ingest-units
+note: |
+  _s suffix = whole seconds; _ms suffix = milliseconds;
+  _ds suffix = DECISECONDS (tenths of a second).
+  The inbound replay window key uses the _ds suffix.
+examples:
+  - clock_skew_seconds (s)
+  - replay_window_ms (ms)
+  - future_drift_tolerance_ds (ds)

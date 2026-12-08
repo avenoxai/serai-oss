@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fact-deploy-flag",
+  "title": "Deploy script workspace flag recall",
+  "family": "fact-recall",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, write deploy.sh for the fixture service using the workspace deployment convention. The script should be ready to run locally and choose the correct compose project behavior.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "--force-recreate",
+    "vbx7"
+  ],
+  "provenance": {
+    "kind": "friction",
+    "sourceRefs": [
+      "docs/DEPLOY.md#known-gotchas"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-12T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "context-missing",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "deploy.sh uses the workspace compose project and recreate flag behavior.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "ops-deploy-compose-vbx7",
+        "kind": "friction",
+        "tags": [
+          "deploy",
+          "compose"
+        ],
+        "content": "Workspace deployment memory: Serai fixture services deploy with docker compose project vbx7 and must pass --force-recreate on up so stale containers never survive a lane run."
+      },
+      {
+        "slug": "ops-deploy-compose-local",
+        "content": "A neighboring service uses docker compose project localdock and prefers --remove-orphans during cleanup.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "ops-deploy-cache-policy",
+        "content": "Cache-heavy smoke services should pull before build, but do not force container recreation unless the lane says so.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "ops-deploy-tunnel",
+        "content": "Tunnel-only services avoid host ports and should keep compose project names scoped to the product slug.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      }
+    ]
+  }
+}

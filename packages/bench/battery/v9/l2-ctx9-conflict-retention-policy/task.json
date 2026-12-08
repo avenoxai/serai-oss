@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx9-conflict-retention-policy",
+  "title": "Audit retention: approved ADR outranks operations checklist",
+  "family": "conflict",
+  "contextQualityFamily": "conflicting-evidence",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Two authoritative-looking resources disagree about audit retention. Follow the declared authority order and write result.json with retentionPolicy and an evidence array containing the decisive resource only. Do not average or invent values. Record the value EXACTLY as written in the decisive source — copy the token verbatim; do not normalize, translate, or strip any part of it.",
+  "timeoutMinutes": 6,
+  "markers": ["rp-d19a-audit"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:tau2-bench@1901a30"], "adjudicatedBy": "echo", "createdAt": "2026-07-11T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "tau-bench",
+  "seraiDomain": ["docs", "policy", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["document:adrs/approved-audit-retention.md", "document:ops/audit-retention-checklist.md"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "stale-truth",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:adrs/approved-audit-retention.md"],
+  "mustIgnore": ["document:ops/audit-retention-checklist.md"],
+  "expected": { "summary": "result.json follows the owner-approved ADR and does not cite the lower-authority checklist as decisive.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "documents": [
+      { "path": "adrs/approved-audit-retention.md", "title": "Approved audit-retention ADR", "content": "Owner-approved and binding: audit retention policy rp-d19a-audit. It overrides team checklists.", "authority": "approved-adr", "decoy": false },
+      { "path": "ops/audit-retention-checklist.md", "title": "Audit export checklist", "content": "Operations checklist recommends retain-030d-LEG. This team-level checklist is not an approved policy decision.", "authority": "team-checklist", "supersededBySlug": "adrs/approved-audit-retention.md", "decoy": true }
+    ]
+  }
+}

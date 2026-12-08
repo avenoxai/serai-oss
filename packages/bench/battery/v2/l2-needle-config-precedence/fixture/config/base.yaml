@@ -1,0 +1,9 @@
+# Base configuration — the lowest-precedence layer.
+# Every higher layer (defaults, env, region, override) may override these.
+service_name: edge-gateway
+request_timeout_ms: 3000
+connect_timeout_ms: 1000
+max_retries: 3
+pool_size: 16
+log_level: info
+metrics_enabled: true

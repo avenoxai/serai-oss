@@ -1,0 +1,22 @@
+-- Drop the unreferenced bench purge function.
+--
+-- `purge_expired_bench_rows(p_days integer)` has ZERO call sites: the only
+-- occurrences in the tree are its own definition (20260711000000-era hub janitor),
+-- its grant, a table mapping in supabase/../refresh-config.ts, and a DB_PLAN
+-- reference. Nothing in packages/core, apps/cli, apps/mcp-server, or apps/web
+-- invokes it. The janitor's own DB steps are policy|bench|events|enrollments and
+-- none of them route here.
+--
+-- Dropping rather than merely revoking, deliberately. The hazard is the BODY, not
+-- the ACL: it filters on `at` alone with no pinned / releaseEvidence check and
+-- carries `p_days default 30`, and it is the only remaining function that can
+-- delete public.bench_experiment_events — the sole source for
+-- `bench-l2 report --runId`. A revoke leaves a pinning-blind 30-day blind delete
+-- one `grant execute` (or one postgres-role session) away from being armed again.
+-- Its `comment on` also reads like a live contract, which a revoke would leave in
+-- place.
+--
+-- Forward-only and safe to re-run: `if exists` makes this idempotent, and the
+-- signature is pinned so a differently-shaped future function is never silently
+-- dropped by this file.
+drop function if exists public.purge_expired_bench_rows(p_days integer);

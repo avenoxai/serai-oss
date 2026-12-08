@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "generated-conflicting-authority-17",
+  "title": "Generated durable-supersession authority scenario (17)",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/bench/src/generate/templates.ts#conflictingAuthorityScenario",
+      "packages/core/src/retrieval/records.ts collectLiveSupersededIds + memory metadata.supersedes",
+      "template=conflicting-authority seed=17"
+    ],
+    "adjudicatedBy": "generator-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "seraiDomain": [
+    "retrieval",
+    "memory"
+  ],
+  "authorityOrder": [
+    "memory:memory_generated_authority_17_current",
+    "memory:memory_generated_authority_17_lowconf",
+    "memory:memory_generated_authority_17_retired"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "known-gap",
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-07-01T00:00:00.000Z",
+    "rebuildOverlayReversed": true,
+    "overlay": {
+      "memories": [
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_authority_17_current",
+          "namespace": "synthetic.pruisdrainn",
+          "subject": "PRUISDRAINN-4263 prainzbryrt threshold",
+          "content": "PRUISDRAINN-4263 prainzbryrt threshold is vyrrgreob-660.",
+          "supersedes": [
+            "memory_generated_authority_17_retired"
+          ]
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_authority_17_retired",
+          "namespace": "synthetic.pruisdrainn",
+          "subject": "PRUISDRAINN-4263 prainzbryrt threshold",
+          "content": "PRUISDRAINN-4263 prainzbryrt threshold for the braelpclaelb-window rollout is vuitzeob-909. The braelpclaelb-window rollout reads the prainzbryrt threshold from the pruisdrainn manifest before it starts."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 0.3,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_authority_17_lowconf",
+          "namespace": "synthetic.pruisdrainn",
+          "subject": "PRUISDRAINN-4263 prainzbryrt threshold",
+          "content": "PRUISDRAINN-4263 prainzbryrt threshold for the braelpclaelb-window rollout was measured at vuitzeob-909 once. The braelpclaelb-window rollout reads the prainzbryrt threshold from the pruisdrainn manifest."
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "PRUISDRAINN-4263 prainzbryrt threshold for the braelpclaelb-window rollout"
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_authority_17_current",
+        "why": "the row that carries the durable supersedes edge is the only value the data names as current"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_authority_17_current",
+        "grade": 3,
+        "why": "carries metadata.supersedes over the other row"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_authority_17_retired",
+        "grade": 0,
+        "why": "explicitly retired by the current row; identical heading and richer query-term coverage, so only the durable edge can order it below"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_authority_17_lowconf",
+        "grade": 0,
+        "why": "confidence 0.3 row with identical heading and richer query-term coverage; only a confidence-aware factor can order it below the current row"
+      }
+    ]
+  },
+  "knownGap": "generated:conflicting-authority:17",
+  "knownGapReason": "Under DEFAULT_TUNING neither the durable supersedes edge nor confidence 0.3 is read, so a grade-0 row with the richer query-term coverage outranks the current row (nDCG@5 0.631, composite 0.858). Closed by retrieval.authorityDemotionEnabled=1, which covers both decoys; retrieval.explicitSupersessionDropEnabled=1 removes only the retired one and stays at 0.858.",
+  "expectedComposite": 0.858,
+  "expectedViolationCount": 0,
+  "knownGapPinSource": "packages/bench/src/generate/templates.ts CONFLICTING_AUTHORITY_EXPECTED_COMPOSITE, then regenerate corpus/generated/generated-conflicting-authority-*.json with gen:l0",
+  "minScore": 1
+}

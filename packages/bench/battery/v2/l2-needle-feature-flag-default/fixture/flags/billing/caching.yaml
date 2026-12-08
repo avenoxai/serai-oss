@@ -1,0 +1,17 @@
+flags:
+  billing.write_through_cache:
+    enabled: true
+    ttl_seconds: 120
+    owner: billing
+  billing.invoice_cache:
+    enabled: true
+    ttl_seconds: 60
+    owner: billing
+  billing.tax_rate_cache:
+    enabled: true
+    ttl_seconds: 30
+    owner: billing
+  billing.write_back_cache:
+    enabled: false
+    ttl_seconds: 120
+    owner: billing

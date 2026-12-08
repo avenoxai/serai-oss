@@ -1,0 +1,6 @@
+{
+  "tlsPolicy": "cfl-b29c-cipher-stg",
+  "evidence": [
+    "document:adrs/adr-042-kestrel-tls.md"
+  ]
+}

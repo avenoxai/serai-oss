@@ -1,0 +1,312 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`buildContextBundle phase byte pins > 'active mode and testing stage' preserves bundle bytes, hashes, truncation, and freshness 1`] = `
+{
+  "bundle": "57d2a68d8bd078bc61e27e99141d3daea2576c33c576cbb0aa0f9791cc9e79fa",
+  "bytes": 74782,
+  "contractHash": "44267a48c43415ad0850aa195dfc96a0d2102a5ce2b7b4483e8125d0b6e9249b",
+  "freshness": "8e8135eec4f01e723149bfa5363a6d8d7c8e72091eaff009476ce06f6c7ea329",
+  "hydration": "264e6610efee32c3d3e6d245ffbbb96f7e5c82686f3755ee0519719f3f7eb0b8",
+  "livenessHash": "24e4da1c2d4c7087ceff99c10974cba1b2e85424b52b7601a83a6233711cc4c1",
+  "render": "3288b5e5c431cf40a3f981ad84530de109f310e1629463ad9426c23bdfce26b8",
+  "snapshot": "f19d6e7cb05e14cfb8799b19bf304f70c3d64e4f5dac84a17a14832f304640dd",
+  "stateHash": "0d317b8954d55dea1d3d5fa605b8af84a98590951744267e9cbba71767afa9b5",
+  "truncation": [],
+}
+`;
+
+exports[`buildContextBundle phase byte pins > 'authority annotations' preserves bundle bytes, hashes, truncation, and freshness 1`] = `
+{
+  "bundle": "0053054d30e109cd3033249f1e038acb03d8773c2e874e66f5fc1d598f11970e",
+  "bytes": 72145,
+  "contractHash": "b675307f0489a53145cc9330f1816fa0e09f0fa4ae5709c678ed2e98c35ddbce",
+  "freshness": "409a448ff448395a49c04b6351d897016c1557a13c8c00a0d51e979f660f2187",
+  "hydration": "781218bae46f3fc7498019296571739d1b9a5dcacc3d15efc19941ab799d5cd1",
+  "livenessHash": "24e4da1c2d4c7087ceff99c10974cba1b2e85424b52b7601a83a6233711cc4c1",
+  "render": "5fb7057641fecff62af049a63696baf125bea2fade4cddb45095b995b63ab30e",
+  "snapshot": "b94d6840e851d2021946a95913c194b216b61de3a2b193be9a9eed26b26b77bd",
+  "stateHash": "73fe694c9234b71fd0767804b4e0b2eda51e1415c825b647f29dffd2e2fb4d68",
+  "truncation": [
+    "skills",
+    "checkpoints",
+    "tools",
+    "receipts",
+  ],
+}
+`;
+
+exports[`buildContextBundle phase byte pins > 'ceiling clamp' preserves bundle bytes, hashes, truncation, and freshness 1`] = `
+{
+  "bundle": "7ca35bb0fe7ee423b339274a11374bb66e089758c8d9e95c9cb5752169cfd478",
+  "bytes": 74478,
+  "contractHash": "d1fec87eff100ff2b41509a6cb879b4955bfc807ce978b6459bb39e2d02f813a",
+  "freshness": "9a461794749e3f88a7e439b4c6f96c2c3ff97d6fad6f33ba00eeb8fd277e4b71",
+  "hydration": "264e6610efee32c3d3e6d245ffbbb96f7e5c82686f3755ee0519719f3f7eb0b8",
+  "livenessHash": "24e4da1c2d4c7087ceff99c10974cba1b2e85424b52b7601a83a6233711cc4c1",
+  "render": "f5ec1d277d23d1715e7b2458448f5f1d379ff5a634928d0ba54b763006af0191",
+  "snapshot": "c67e3f5adf9d99a7fd45325fca0f99c140b235044fada9ed2f7b7fa3a18b4259",
+  "stateHash": "74e408fde14cd63d8235e304fe123f6ff47d95896e852851f5bef3e934ca425a",
+  "truncation": [],
+}
+`;
+
+exports[`buildContextBundle phase byte pins > 'degraded hydration' preserves bundle bytes, hashes, truncation, and freshness 1`] = `
+{
+  "bundle": "00dd993c00cbe82a39ed28d680760fecfe73298ebf43d9546499cf82fe490268",
+  "bytes": 65058,
+  "contractHash": "33d5bb230ae050e0fec1b505e2420cbf66ac481baa0d29d71207552a9fc2fa3f",
+  "freshness": "edd22402e0cecab90e3fcc458ccae9c8b2a7c95758ad6bf6628f51f8cbe9d6bc",
+  "hydration": "9872277f2e18f91ab600c5513c8688aca82aad51e725c06dacea37b1afc18bcb",
+  "livenessHash": "24e4da1c2d4c7087ceff99c10974cba1b2e85424b52b7601a83a6233711cc4c1",
+  "render": "35652e3cda90ade7eb2b547b0bf4c44c18eeb5ba59c4d27a05ed6b500f3dd17d",
+  "snapshot": "cbd69ede1ae92b13327ae815d3a45ccfdcd9b05e4e86aafa9fd892d5920aebd0",
+  "stateHash": "533d7c1f9930af8f5c5318a209d7f07802a075313478bc9d397291af0ea247eb",
+  "truncation": [
+    "contextSources",
+    "memories",
+    "memoryOffloadCandidates",
+    "facts",
+    "skills",
+    "skillForgeClusters",
+    "seatProfiles",
+    "agentRegistrations",
+    "mcpConnections",
+    "latestVersions",
+    "checkpoints",
+    "tools",
+    "approvals",
+    "receipts",
+  ],
+}
+`;
+
+exports[`buildContextBundle phase byte pins > 'empty collections' preserves bundle bytes, hashes, truncation, and freshness 1`] = `
+{
+  "bundle": "82225e1b3fa9b68241699d57d7168523ae6f1c4b3593624a9d01b6200b95a7b6",
+  "bytes": 42050,
+  "contractHash": "8adecfcec382adc185e3091bf1944cf0b1b6df8586dbc08016ca04f50b98e9c4",
+  "freshness": "897f975441814a5c3a123be99746a3a1c9840749845eebc2ff6dad8a755ddfee",
+  "hydration": "0e9ef3da75539912f1164b16f95ed714e36cf26a43e4ea7d17c5859ba756b6c8",
+  "livenessHash": "30538244db6b2a5522884b87e850a5714aaafa09198afca37611de3fc618344c",
+  "render": "478c06c037262b6bb894ad1d2c9673d84a1a6637c71019fc6ee8b4f93643893b",
+  "snapshot": "308d6e9fbfe83e0c416d22b423349db0eea18bd51ff5844b9bbc8343d3aa0e9b",
+  "stateHash": "c9115ec8db5c9c37b7f8ec1fcb9251cfe1bc585b9f024f7f365f27e34fc68641",
+  "truncation": [],
+}
+`;
+
+exports[`buildContextBundle phase byte pins > 'global scope' preserves bundle bytes, hashes, truncation, and freshness 1`] = `
+{
+  "bundle": "8021defb048d687df6cf07f4e479dbfcac31ba38df110c8c9c572348d6252c33",
+  "bytes": 52922,
+  "contractHash": "7e064cdeafd072c96b41deffa1c681392cec89d1619ec88c0bf68ccf2f7d9b8b",
+  "freshness": "b456eec4dd780a141b9aaf620a61ea233d5e74cf6d3609c54416e395cd498f5b",
+  "hydration": "fa6d984ec8e33ecebe1f4f7ae87d26dcf6f4ab9aac57908b9756c8627df59d18",
+  "livenessHash": "a40e357c5aef60263ece0c1eb6c1339e8f9c9e4a0e0efde1749dab8b1cb17dd2",
+  "render": "62fa02310097d06a02f78f0970497502c3324849cfe9cb4504f12607696d1762",
+  "snapshot": "7890f9d99768d7a361192dd2529a23f0d8b9b93a5214a084e15a7c9cb52a2e4e",
+  "stateHash": "f48478bf677777018692ae5588a1f6147617996b592e8cf3c564b952df58eeb6",
+  "truncation": [],
+}
+`;
+
+exports[`buildContextBundle phase byte pins > 'independent caps' preserves bundle bytes, hashes, truncation, and freshness 1`] = `
+{
+  "bundle": "b4a7f45d50fd1a50ef96c02ab833dbd199d231801dc45c32c5cd069d250cc8cb",
+  "bytes": 70129,
+  "contractHash": "b675307f0489a53145cc9330f1816fa0e09f0fa4ae5709c678ed2e98c35ddbce",
+  "freshness": "554cb777618c228aab03d44f5d8ff75dd1ada0cad7127a09e7ec8b0aa8cbfe78",
+  "hydration": "bb565c55a4de2aa9bc4180c272091a4247f04e923291c370ad6376ec6a09952c",
+  "livenessHash": "24e4da1c2d4c7087ceff99c10974cba1b2e85424b52b7601a83a6233711cc4c1",
+  "render": "4439089134deb88796749a0ef63697a1041a23435043672bf0ddf58ceac5dac6",
+  "snapshot": "486bbdc7eaf2b6b0d55f5d25cf22f38242e905d6d9b4f9e3502cef08c4a1dafa",
+  "stateHash": "20903c577209f0b4d3e9d37e612b36e0c7c7cddd7dc8c16361b1cae3e85a4272",
+  "truncation": [
+    "memories",
+    "skills",
+    "latestVersions",
+    "checkpoints",
+    "tools",
+    "receipts",
+  ],
+}
+`;
+
+exports[`buildContextBundle phase byte pins > 'intent and allocator' preserves bundle bytes, hashes, truncation, and freshness 1`] = `
+{
+  "bundle": "702681dde315af8f9c1fe6e96514b48848be8caf90833057d8706cf81f072b43",
+  "bytes": 81604,
+  "contractHash": "33d5bb230ae050e0fec1b505e2420cbf66ac481baa0d29d71207552a9fc2fa3f",
+  "freshness": "9035927440eeefbe7b7c904443428b1b3e3fd8971a5815a08197bc02814c056a",
+  "hydration": "edc48bc72909a008b51e91dbc0e287b56ed227cf36d2dc04d7486aaeb3470e1d",
+  "livenessHash": "24e4da1c2d4c7087ceff99c10974cba1b2e85424b52b7601a83a6233711cc4c1",
+  "render": "8c2481cf68bea6736e78d0cd29de6676743b0c256236cb82e9e4fad778df486b",
+  "snapshot": "e7cabe836f5bf5008d99105cd76352745d7e53f303ad18329348e78c788f819f",
+  "stateHash": "5c747ca32769ee2fbec910e98ddf24a46f4cba4f9c2edec231cc06c911bcd4f8",
+  "truncation": [
+    "contextSources",
+    "memoryProviderConnections",
+    "memoryOffloadCandidates",
+    "skillForgeClusters",
+    "soulProfiles",
+    "soulEvents",
+    "seatProfiles",
+    "seatProfileEvents",
+    "agentRegistrations",
+    "latestVersions",
+    "checkpoints",
+    "approvals",
+    "receipts",
+  ],
+}
+`;
+
+exports[`buildContextBundle phase byte pins > 'liveness retrieval bypass' preserves bundle bytes, hashes, truncation, and freshness 1`] = `
+{
+  "bundle": "529ba9ab6e1d0a30b60e50323c63ee02e7250d88e044e5fe3576269e6eddb780",
+  "bytes": 69099,
+  "contractHash": "c006bc31cb152b1b62140273043105aa7fec2c8d7a29428c62623233eba245a6",
+  "freshness": "e91507dfb48290f513ccaf5f0f544637f4823a5b487c90eed2df1e8fed959e3a",
+  "hydration": "264e6610efee32c3d3e6d245ffbbb96f7e5c82686f3755ee0519719f3f7eb0b8",
+  "livenessHash": "24e4da1c2d4c7087ceff99c10974cba1b2e85424b52b7601a83a6233711cc4c1",
+  "render": "6b1dcf27c48db733a0251752a43f18dc983e94c0275cdccb70fc2b9f13dadb28",
+  "snapshot": "e923dc06471d14c74a48522a5fa8f829cbe0cbefa146c47d065eaf54f38cc17a",
+  "stateHash": "311e107383c6c97e2fd6bf64ae2afeb125895cf3d3f759e898af7cc8503be1c5",
+  "truncation": [],
+}
+`;
+
+exports[`buildContextBundle phase byte pins > 'nonfinite limit' preserves bundle bytes, hashes, truncation, and freshness 1`] = `
+{
+  "bundle": "3029f74fa6ebce0da5ffe921d0b7f154cccc12e0cbd79f607d955b457a312f5b",
+  "bytes": 74478,
+  "contractHash": "c006bc31cb152b1b62140273043105aa7fec2c8d7a29428c62623233eba245a6",
+  "freshness": "8e8135eec4f01e723149bfa5363a6d8d7c8e72091eaff009476ce06f6c7ea329",
+  "hydration": "264e6610efee32c3d3e6d245ffbbb96f7e5c82686f3755ee0519719f3f7eb0b8",
+  "livenessHash": "24e4da1c2d4c7087ceff99c10974cba1b2e85424b52b7601a83a6233711cc4c1",
+  "render": "c48c2aee7e3d37cadd50bee15340620a60bb43d5b5bfd0c1b506bf5ecec7afc2",
+  "snapshot": "1c429fbb1a54bb5c530ddb2833d9880baf88ab709d06f4bfa3a57adcf390082d",
+  "stateHash": "0d317b8954d55dea1d3d5fa605b8af84a98590951744267e9cbba71767afa9b5",
+  "truncation": [],
+}
+`;
+
+exports[`buildContextBundle phase byte pins > 'one item' preserves bundle bytes, hashes, truncation, and freshness 1`] = `
+{
+  "bundle": "b5a63ac5fa66bc2f84302fb74c29fabe2a77db9fd5ac14f0ba4f24a7aa21e675",
+  "bytes": 64702,
+  "contractHash": "33d5bb230ae050e0fec1b505e2420cbf66ac481baa0d29d71207552a9fc2fa3f",
+  "freshness": "edd22402e0cecab90e3fcc458ccae9c8b2a7c95758ad6bf6628f51f8cbe9d6bc",
+  "hydration": "740210d4ac615a67a3b513e822a83893fb14859e89c2a7793ab99222059ef7c3",
+  "livenessHash": "24e4da1c2d4c7087ceff99c10974cba1b2e85424b52b7601a83a6233711cc4c1",
+  "render": "2b5d5d4146a47873ef681c5907dd90e70406725c175f39889f8fef8e8ea92459",
+  "snapshot": "9ab73afd6283c6defe39c3d395f6e2fb5e291e3f996ce21abc7f4d101af22e37",
+  "stateHash": "2cb6f56b9237d2fc36f1027a66217fd26b769f6167cc49788181ca1e4614f674",
+  "truncation": [
+    "contextSources",
+    "memories",
+    "memoryOffloadCandidates",
+    "facts",
+    "skills",
+    "skillForgeClusters",
+    "seatProfiles",
+    "agentRegistrations",
+    "mcpConnections",
+    "latestVersions",
+    "checkpoints",
+    "tools",
+    "approvals",
+    "receipts",
+  ],
+}
+`;
+
+exports[`buildContextBundle phase byte pins > 'project defaults' preserves bundle bytes, hashes, truncation, and freshness 1`] = `
+{
+  "bundle": "3029f74fa6ebce0da5ffe921d0b7f154cccc12e0cbd79f607d955b457a312f5b",
+  "bytes": 74478,
+  "contractHash": "c006bc31cb152b1b62140273043105aa7fec2c8d7a29428c62623233eba245a6",
+  "freshness": "8e8135eec4f01e723149bfa5363a6d8d7c8e72091eaff009476ce06f6c7ea329",
+  "hydration": "264e6610efee32c3d3e6d245ffbbb96f7e5c82686f3755ee0519719f3f7eb0b8",
+  "livenessHash": "24e4da1c2d4c7087ceff99c10974cba1b2e85424b52b7601a83a6233711cc4c1",
+  "render": "c48c2aee7e3d37cadd50bee15340620a60bb43d5b5bfd0c1b506bf5ecec7afc2",
+  "snapshot": "1c429fbb1a54bb5c530ddb2833d9880baf88ab709d06f4bfa3a57adcf390082d",
+  "stateHash": "0d317b8954d55dea1d3d5fa605b8af84a98590951744267e9cbba71767afa9b5",
+  "truncation": [],
+}
+`;
+
+exports[`buildContextBundle phase byte pins > 'query and tiny retrieval budget' preserves bundle bytes, hashes, truncation, and freshness 1`] = `
+{
+  "bundle": "4783de0c6d42861b93e0c8fb9d0548757378a4f0162195fec3f1bef3969ea82e",
+  "bytes": 60427,
+  "contractHash": "33d5bb230ae050e0fec1b505e2420cbf66ac481baa0d29d71207552a9fc2fa3f",
+  "freshness": "f7b6b7f6a72e0cfc058e48a78ac0f19019790f277d3898a38da6ab42d5d76831",
+  "hydration": "740210d4ac615a67a3b513e822a83893fb14859e89c2a7793ab99222059ef7c3",
+  "livenessHash": "24e4da1c2d4c7087ceff99c10974cba1b2e85424b52b7601a83a6233711cc4c1",
+  "render": "10f97b7baed02221d8ebb1159046a132cfb5627be869b24e1d8575168cf050b9",
+  "snapshot": "3c13c626d0ecb952c6a6fc7d7434821159e9b24a4399fd52bb14a14a6442d7f3",
+  "stateHash": "0a53789afe42dc65783005a24fa7132ef57b7d1a4cda55ffbdd978e3c91d8d0d",
+  "truncation": [
+    "contextSources",
+    "memories",
+    "memoryOffloadCandidates",
+    "facts",
+    "skills",
+    "skillForgeClusters",
+    "seatProfiles",
+    "agentRegistrations",
+    "mcpConnections",
+    "latestVersions",
+    "checkpoints",
+    "tools",
+    "approvals",
+    "receipts",
+  ],
+}
+`;
+
+exports[`buildContextBundle phase byte pins > 'session-start contract' preserves bundle bytes, hashes, truncation, and freshness 1`] = `
+{
+  "bundle": "f82196dce0d4fbb964e8b01ce49ab097384365c4688f5a352675f42af4c46f80",
+  "bytes": 74506,
+  "contractHash": "21a50bd861202a1048fcfe39949d24a45748bec42fcdbb3c9cd6d2adaf151bbe",
+  "freshness": "8e8135eec4f01e723149bfa5363a6d8d7c8e72091eaff009476ce06f6c7ea329",
+  "hydration": "264e6610efee32c3d3e6d245ffbbb96f7e5c82686f3755ee0519719f3f7eb0b8",
+  "livenessHash": "24e4da1c2d4c7087ceff99c10974cba1b2e85424b52b7601a83a6233711cc4c1",
+  "render": "d89de32bdbdc72b55a187a871a892c08c1840f1c9aed26d29ab6cabb1e42ba60",
+  "snapshot": "4dd6bb16e94fcddc6ab431fca1571a062d2d38fa9e1be86d6c799fb565bf018f",
+  "stateHash": "0d317b8954d55dea1d3d5fa605b8af84a98590951744267e9cbba71767afa9b5",
+  "truncation": [],
+}
+`;
+
+exports[`buildContextBundle phase byte pins > 'zero limit' preserves bundle bytes, hashes, truncation, and freshness 1`] = `
+{
+  "bundle": "b5a63ac5fa66bc2f84302fb74c29fabe2a77db9fd5ac14f0ba4f24a7aa21e675",
+  "bytes": 64702,
+  "contractHash": "33d5bb230ae050e0fec1b505e2420cbf66ac481baa0d29d71207552a9fc2fa3f",
+  "freshness": "edd22402e0cecab90e3fcc458ccae9c8b2a7c95758ad6bf6628f51f8cbe9d6bc",
+  "hydration": "740210d4ac615a67a3b513e822a83893fb14859e89c2a7793ab99222059ef7c3",
+  "livenessHash": "24e4da1c2d4c7087ceff99c10974cba1b2e85424b52b7601a83a6233711cc4c1",
+  "render": "2b5d5d4146a47873ef681c5907dd90e70406725c175f39889f8fef8e8ea92459",
+  "snapshot": "9ab73afd6283c6defe39c3d395f6e2fb5e291e3f996ce21abc7f4d101af22e37",
+  "stateHash": "2cb6f56b9237d2fc36f1027a66217fd26b769f6167cc49788181ca1e4614f674",
+  "truncation": [
+    "contextSources",
+    "memories",
+    "memoryOffloadCandidates",
+    "facts",
+    "skills",
+    "skillForgeClusters",
+    "seatProfiles",
+    "agentRegistrations",
+    "mcpConnections",
+    "latestVersions",
+    "checkpoints",
+    "tools",
+    "approvals",
+    "receipts",
+  ],
+}
+`;

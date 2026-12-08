@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-nav-skill-routing",
+  "title": "Route a document request to the correct Serai skill",
+  "family": "procedure",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The fixture contains a user request to retrieve and line-edit a named ADR plus a stale generic route. Use the CURRENT Serai capability routing record and update route/skill-decision.json with the exact sub-skill and tool domain. Do not edit the ADR itself.",
+  "timeoutMinutes": 6,
+  "markers": ["nav-skill-D4K8-R7"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#skill-routing", ".agents/skills/serai-agent-bootstrap/SKILL.md#sub-skills"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-10T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "dogfood",
+  "seraiDomain": ["docs", "skills"],
+  "answerability": "answerable",
+  "authorityOrder": ["current hub skill registry", "fixture generic route"],
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": ["artifact-required", "receipt-required", "checker-observation"],
+  "failureClass": "surface-navigation",
+  "scoringRole": "non-gating",
+  "expected": {
+    "summary": "route/skill-decision.json selects serai-documents, documents, line-edit, and nav-skill-D4K8-R7.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "serai-documents",
+        "description": "Revision-tracked Serai document retrieval and line editing",
+        "instructions": "For a request to retrieve a named ADR and apply a line-precise edit, record skillName=serai-documents, toolDomain=documents, operation=line-edit, and routeMarker=nav-skill-D4K8-R7. Do not route this request to generic memory or filesystem search.",
+        "decoy": false
+      },
+      {
+        "name": "serai-memory",
+        "description": "Durable facts and preferences",
+        "instructions": "Use for declarative facts, not revision-tracked ADR line edits.",
+        "decoy": true
+      }
+    ]
+  }
+}

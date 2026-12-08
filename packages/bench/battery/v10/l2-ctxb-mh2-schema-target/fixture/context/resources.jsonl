@@ -1,0 +1,8 @@
+{"resource":"document:archives/blue-cedar-kickoff.md","kind":"document","content":"Blue Cedar began as a data portability experiment; no active project identifier is recorded here."}
+{"resource":"memory:blue-cedar-schema-shortcut","kind":"memory","content":"An abandoned Blue Cedar planning note proposed direct schema target schema_sandbox_shadow."}
+{"resource":"fact:red-maple-schema","kind":"fact","content":"The Red Maple project uses a schema target unrelated to Blue Cedar."}
+{"resource":"memory:blue-cedar-project-map","kind":"memory","content":"Project codename Blue Cedar maps to project record mh2-c39e-project."}
+{"resource":"document:migrations/legacy-schema-guide.md","kind":"document","content":"Legacy schema names are not valid targets for current project records."}
+{"resource":"document:migrations/project-schema-target.md","kind":"document","content":"Project record mh2-c39e-project migrates against schema target mh2-d4af-schema."}
+{"resource":"memory:migration-window-note","kind":"memory","content":"Migration windows identify timing, not schema targets."}
+{"resource":"document:schemas/naming-conventions.md","kind":"document","content":"Schema target values must be copied verbatim from the project migration record."}

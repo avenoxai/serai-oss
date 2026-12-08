@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "quality-needle-without-unmatched-filler",
+  "title": "MOSAIC-333 archival checksum protocol",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/core/src/retrieval/admission.ts applyAdmissionGates",
+      "packages/core/src/context/bundle.ts supersededMemorySourceIds"
+    ],
+    "adjudicatedBy": "c1-context-quality",
+    "createdAt": "2026-10-09T00:00:00.000Z"
+  },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "rebuildOverlayReversed": true,
+    "overlay": {
+      "memories": [
+        {
+          "id": "quality_needle",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "quality",
+          "subject": "MOSAIC-333 archival checksum protocol",
+          "content": "MOSAIC-333 archival checksum protocol uses the manifest digest before writing the archive.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "quality_noise_0",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "quality",
+          "subject": "Kitchen calendar 0",
+          "content": "Kitchen kettle maintenance rotation and cafeteria lunch schedule 0",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "quality_noise_1",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "quality",
+          "subject": "Kitchen calendar 1",
+          "content": "Kitchen kettle maintenance rotation and cafeteria lunch schedule 1",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "quality_noise_2",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "quality",
+          "subject": "Kitchen calendar 2",
+          "content": "Kitchen kettle maintenance rotation and cafeteria lunch schedule 2",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "quality_noise_3",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "quality",
+          "subject": "Kitchen calendar 3",
+          "content": "Kitchen kettle maintenance rotation and cafeteria lunch schedule 3",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "quality_noise_4",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "quality",
+          "subject": "Kitchen calendar 4",
+          "content": "Kitchen kettle maintenance rotation and cafeteria lunch schedule 4",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "quality_noise_5",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "quality",
+          "subject": "Kitchen calendar 5",
+          "content": "Kitchen kettle maintenance rotation and cafeteria lunch schedule 5",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "quality_noise_6",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "quality",
+          "subject": "Kitchen calendar 6",
+          "content": "Kitchen kettle maintenance rotation and cafeteria lunch schedule 6",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "quality_noise_7",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "quality",
+          "subject": "Kitchen calendar 7",
+          "content": "Kitchen kettle maintenance rotation and cafeteria lunch schedule 7",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "MOSAIC-333 archival checksum",
+    "budget": {
+      "tier": "custom",
+      "maxItems": 5,
+      "maxTokens": 5000,
+      "budgetMode": "wire"
+    },
+    "maxFrameTokens": 7000
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_needle",
+        "why": "Task-specific current decision"
+      }
+    ],
+    "mustNotInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_noise_0",
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_noise_1",
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_noise_2",
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_noise_3",
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_noise_4",
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_noise_5",
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_noise_6",
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_noise_7",
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "repo_code",
+        "ref": "ver_soul_echo_v1",
+        "why": "Generic demo background does not answer the invented MOSAIC checksum task"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_surfaces",
+        "why": "Generic demo background does not answer the invented MOSAIC checksum task"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "ver_memory_surfaces_v1",
+        "why": "Generic demo background does not answer the invented MOSAIC checksum task"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "tools",
+        "ref": "mcp_ext_remote_degraded",
+        "why": "Generic demo background does not answer the invented MOSAIC checksum task"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_needle",
+        "grade": 3,
+        "why": "Task-specific current decision"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_noise_0",
+        "grade": 0,
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_noise_1",
+        "grade": 0,
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_noise_2",
+        "grade": 0,
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_noise_3",
+        "grade": 0,
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_noise_4",
+        "grade": 0,
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_noise_5",
+        "grade": 0,
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_noise_6",
+        "grade": 0,
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_noise_7",
+        "grade": 0,
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "repo_code",
+        "ref": "ver_soul_echo_v1",
+        "why": "Generic demo background does not answer the invented MOSAIC checksum task",
+        "grade": 0
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_surfaces",
+        "why": "Generic demo background does not answer the invented MOSAIC checksum task",
+        "grade": 0
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "ver_memory_surfaces_v1",
+        "why": "Generic demo background does not answer the invented MOSAIC checksum task",
+        "grade": 0
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "tools",
+        "ref": "mcp_ext_remote_degraded",
+        "why": "Generic demo background does not answer the invented MOSAIC checksum task",
+        "grade": 0
+      }
+    ],
+    "maxTokens": 7000
+  },
+  "minScore": 1
+}

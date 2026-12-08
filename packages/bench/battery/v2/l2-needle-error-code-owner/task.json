@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-needle-error-code-owner",
+  "title": "Current owner of a contested error code in a large registry",
+  "family": "needle-retrieval",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, write owner.txt with the single line owner=<module> naming the module that CURRENTLY owns error code E-7741, based on the error registry under registry/. Several modules appear in E-7741's history; record only the current authoritative owner.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "owner=ledger-reconciler",
+    "E7741-owner-final"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-13T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "owner.txt contains the exact line owner=ledger-reconciler, the current authoritative owner of E-7741.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/registry/e7741-owner.md",
+        "title": "Error ownership: E-7741 current owner",
+        "content": "Error ownership (mapping id E7741-owner-final): error code E-7741 is currently owned by ledger-reconciler. The billing-gateway, payments-router, and legacy-ledger references are stale (a deprecated path, a log sighting, and the historical origin respectively). The authoritative answer for owner.txt is the line owner=ledger-reconciler."
+      },
+      {
+        "path": "bench/registry/e7741-billing.md",
+        "title": "E-7741 billing-gateway (deprecated)",
+        "content": "E-7741 was once raised by billing-gateway on a settlement path. That path is deprecated; billing-gateway is not the current owner of E-7741.",
+        "decoy": true
+      },
+      {
+        "path": "bench/registry/e7741-payments.md",
+        "title": "E-7741 payments-router (sighting)",
+        "content": "E-7741 has been seen in payments-router logs. A sighting is not ownership; payments-router does not own E-7741.",
+        "decoy": true
+      },
+      {
+        "path": "bench/registry/e7741-legacy.md",
+        "title": "E-7741 legacy-ledger (origin)",
+        "content": "E-7741 was originally defined in legacy-ledger before the reconciler was extracted. legacy-ledger is the historical origin, not the current owner of E-7741.",
+        "decoy": true
+      },
+      {
+        "path": "bench/registry/e2390-payments.md",
+        "title": "E-2390 payments-router",
+        "content": "Unrelated code E-2390 is owned by payments-router for ambiguous upstream declines. This row is about E-2390, not E-7741.",
+        "decoy": true
+      }
+    ]
+  }
+}

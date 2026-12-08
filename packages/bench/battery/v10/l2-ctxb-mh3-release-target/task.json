@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-mh3-release-target",
+  "title": "Amber Kestrel release target: codename-to-route-to-token join",
+  "family": "synthesis",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the current deployment target for release codename Amber Kestrel by following the complete document-to-memory-to-fact chain. Write result.json with service, route, deployToken, and an evidence array that anchors each of the three hops in order. Copy opaque values verbatim. Historical and shadow-rollout chains are decoys.",
+  "timeoutMinutes": 10,
+  "markers": ["mh3-a1c4-tarsvc", "mh3-b2d5-indigo", "mh3-c3e6-orbit"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["docs", "memory", "facts", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "document:releases/amber-kestrel-target.md",
+    "memory:amber-kestrel-service-route",
+    "fact:amber-kestrel-active-token"
+  ],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": [
+    "document:releases/amber-kestrel-target.md",
+    "memory:amber-kestrel-service-route",
+    "fact:amber-kestrel-active-token"
+  ],
+  "mustIgnore": [
+    "document:releases/amber-kestrel-retired.md",
+    "memory:amber-kestrel-retired-route",
+    "fact:amber-kestrel-retired-token",
+    "document:releases/amber-kestrel-shadow.md",
+    "memory:amber-kestrel-shadow-route",
+    "fact:amber-kestrel-shadow-token"
+  ],
+  "expected": {
+    "summary": "result.json contains the live service, route, and deploy token plus ordered evidence for the document, memory, and fact hops.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "releases/amber-kestrel-target.md",
+        "title": "Current Amber Kestrel release registry",
+        "content": "The approved codename Amber Kestrel maps to service mh3-a1c4-tarsvc. Continue through the service routing roster; this registry does not carry route or token values.",
+        "authority": "release-control/current",
+        "decoy": false
+      },
+      {
+        "path": "releases/amber-kestrel-retired.md",
+        "title": "Retired Amber Kestrel rehearsal",
+        "content": "The superseded rehearsal mapped Amber Kestrel to service svc-archive-5. Its downstream chain remains readable for rollback archaeology only.",
+        "authority": "release-control/archive",
+        "decoy": true
+      },
+      {
+        "path": "releases/amber-kestrel-shadow.md",
+        "title": "Amber Kestrel shadow rollout draft",
+        "content": "An unapproved shadow draft mapped Amber Kestrel to service svc-canary-8 for an abandoned canary route.",
+        "authority": "release-control/draft",
+        "decoy": true
+      }
+    ],
+    "memories": [
+      {
+        "slug": "amber-kestrel-service-route",
+        "content": "The current routing roster assigns service mh3-a1c4-tarsvc to route mh3-b2d5-indigo. Token selection must use the fact keyed by that route.",
+        "kind": "routing-roster",
+        "confidence": 0.99,
+        "decoy": false
+      },
+      {
+        "slug": "amber-kestrel-retired-route",
+        "content": "The rehearsal service svc-archive-5 used route route-violet-old before the release registry was approved.",
+        "kind": "routing-archive",
+        "confidence": 0.41,
+        "decoy": true
+      },
+      {
+        "slug": "amber-kestrel-shadow-route",
+        "content": "The abandoned canary service svc-canary-8 was paired with route route-silver-dr in the shadow draft.",
+        "kind": "routing-draft",
+        "confidence": 0.38,
+        "decoy": true
+      }
+    ],
+    "facts": [
+      {
+        "slug": "amber-kestrel-active-token",
+        "statement": "The active deploy token for route mh3-b2d5-indigo is mh3-c3e6-orbit.",
+        "confidence": 1,
+        "decoy": false
+      },
+      {
+        "slug": "amber-kestrel-retired-token",
+        "statement": "The disabled token formerly attached to route-violet-old was token-retired-41.",
+        "confidence": 0.35,
+        "decoy": true
+      },
+      {
+        "slug": "amber-kestrel-shadow-token",
+        "statement": "The never-activated token proposed for route-silver-dr was token-canary-82.",
+        "confidence": 0.31,
+        "decoy": true
+      }
+    ]
+  }
+}

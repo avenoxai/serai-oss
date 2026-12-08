@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "heldout-http-post-uncertainty",
+  "title": "Http post uncertainty",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2"
+    ],
+    "adjudicatedBy": "agent-source-review; independent human review pending",
+    "createdAt": "2026-10-09T00:00:00.000Z"
+  },
+  "corpusQuality": {
+    "version": 1,
+    "split": "held-out",
+    "construction": "source-backed",
+    "sourceGroup": "ietf-http-core",
+    "templateFamily": null,
+    "labelBasis": "source-first",
+    "sources": [
+      {"id": "source_8e76ce4abb", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc9110", "revision": "RFC 9110, 2022-06", "locator": "Section 9.2.2", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_c34a227f37", "kind": "fixture", "uri": "fixture://heldout-http-post-uncertainty/memory_c34a227f3789", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_ae8a0d5a05", "kind": "fixture", "uri": "fixture://heldout-http-post-uncertainty/memory_ae8a0d5a05f2", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_8ecc004c6c", "kind": "fixture", "uri": "fixture://heldout-http-post-uncertainty/memory_8ecc004c6c7c", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"}
+    ],
+    "evidence": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_8e76ce4abb16", "sourceId": "source_8e76ce4abb", "contentSha256": "8e76ce4abb162699cbe4ee820558d11fd4e6b757ec2b064e52396e2ac46a25ef", "relevance": "direct", "why": "Identifies the missing prerequisite."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_c34a227f3789", "sourceId": "source_c34a227f37", "contentSha256": "c34a227f378996b210bfd422548491a21e0639f1011c0cb81f8bac5d729acfbe", "relevance": "irrelevant", "why": "Attempt counts do not prove application status."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_ae8a0d5a05f2", "sourceId": "source_ae8a0d5a05", "contentSha256": "ae8a0d5a05f2684c392a7d87dcfa3d5c869ae708f67386fb87f96f180b1b18c4", "relevance": "irrelevant", "why": "Presentation rules cannot establish safe repetition."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_8ecc004c6c7c", "sourceId": "source_8ecc004c6c", "contentSha256": "8ecc004c6c7c83848daba6e30d28bc98292a3b2a871b7c395a3ddd7a14442788", "relevance": "irrelevant", "why": "Pool settings do not supply resource semantics."}
+    ],
+    "limitations": [
+      "Synthetic task with authored paraphrases, not a recorded agent run.",
+      "Public source holdout relative to the pre-change corpus; the author read the sources.",
+      "Scores were not used to write, retain or relabel this case.",
+      "The missing application/parser state has no trustworthy outcome label; retrieval of the limiting rule does not prove agent abstention."
+    ]
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "fixture-real",
+  "seraiDomain": [
+    "retrieval",
+    "docs"
+  ],
+  "answerability": "insufficient",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "should-abstain",
+  "evidenceMode": "citation-required",
+  "failureClass": "overconfident",
+  "scoringRole": "held-out",
+  "dataset": {
+    "base": "empty",
+    "nowIso": "2026-10-09T00:00:00.000Z",
+    "overlay": {
+      "workspaces": [
+        {"id": "ws_3db6499f0e", "ownerId": "owner_3db6499f0e", "slug": "reference-workspace", "name": "Protocol reference workspace", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "members": [
+        {"id": "member_3db6499f0e", "workspaceId": "ws_3db6499f0e", "userId": "owner_3db6499f0e", "role": "owner", "status": "active", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "projects": [
+        {"id": "project_3db6499f0e", "workspaceId": "ws_3db6499f0e", "ownerId": "owner_3db6499f0e", "slug": "protocol-maintenance", "name": "Protocol maintenance", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "actors": [
+        {"id": "actor_3db6499f0e", "workspaceId": "ws_3db6499f0e", "projectId": "project_3db6499f0e", "ownerId": "owner_3db6499f0e", "surface": "codex", "label": "Offline evaluator", "runtimeFamily": "codex", "connectionMode": "cli", "capabilities": [], "displayName": "Offline evaluator"}
+      ],
+      "memories": [
+        {"id": "memory_8ecc004c6c7c", "workspaceId": "ws_3db6499f0e", "projectId": "project_3db6499f0e", "scope": "project", "namespace": "protocol.notes", "subject": "Connection pool notes", "content": "The client team adjusted idle pool eviction in a prototype; the note contains no per-resource operation contract.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_8e76ce4abb16", "workspaceId": "ws_3db6499f0e", "projectId": "project_3db6499f0e", "scope": "project", "namespace": "protocol.notes", "subject": "POST retry conditions", "content": "Clients should not automatically repeat non-idempotent requests unless they know the semantics are idempotent or can detect that the original request was not applied.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_c34a227f3789", "workspaceId": "ws_3db6499f0e", "projectId": "project_3db6499f0e", "scope": "project", "namespace": "protocol.notes", "subject": "Request attempt dashboard", "content": "The attempt dashboard records POST request volume and marks response loss for later inspection.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_ae8a0d5a05f2", "workspaceId": "ws_3db6499f0e", "projectId": "project_3db6499f0e", "scope": "project", "namespace": "protocol.notes", "subject": "Upload status panel", "content": "A status panel uses amber for transport interruption and blue for completion; display colors carry no operation state.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"}
+      ]
+    }
+  },
+  "request": {
+    "workspaceId": "ws_3db6499f0e",
+    "projectId": "project_3db6499f0e",
+    "actorId": "actor_3db6499f0e",
+    "task": "A POST response disappeared. No resource semantics or evidence of application is available. Retrieve the reason an automatic retry cannot be justified.",
+    "budget": {
+      "maxItems": 4,
+      "maxTokens": 900
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_8e76ce4abb16", "why": "Identifies the missing prerequisite."}
+    ],
+    "graded": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_8e76ce4abb16", "grade": 3, "why": "Identifies the missing prerequisite."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_c34a227f3789", "grade": 0, "why": "Attempt counts do not prove application status."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_ae8a0d5a05f2", "grade": 0, "why": "Presentation rules cannot establish safe repetition."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_8ecc004c6c7c", "grade": 0, "why": "Pool settings do not supply resource semantics."}
+    ]
+  },
+  "minScore": 1
+}

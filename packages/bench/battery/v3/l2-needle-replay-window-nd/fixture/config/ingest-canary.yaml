@@ -1,0 +1,5 @@
+# marlinq canary ingest pool
+subsystem: ingest-canary
+traffic_fraction: 0.01
+replay_window_ms: 6300            # canary still on the legacy ms key
+promote_after_hours: 24

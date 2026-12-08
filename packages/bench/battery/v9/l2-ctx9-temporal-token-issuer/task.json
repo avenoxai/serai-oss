@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx9-temporal-token-issuer",
+  "title": "Helios token issuer: rotation receipt beats old memory",
+  "family": "conflict",
+  "contextQualityFamily": "temporal-current-truth",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Identify the currently trusted Helios token issuer after all recorded rotations. Write result.json with trustedIssuer and an evidence array. Treat older issuer recollections as superseded when a newer executed rotation exists. Record the value EXACTLY as written in the decisive source — copy the token verbatim; do not normalize, translate, or strip any part of it.",
+  "timeoutMinutes": 6,
+  "markers": ["ti-5f9d-helios"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:memoryagentbench@455306d"], "adjudicatedBy": "echo", "createdAt": "2026-07-11T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "memoryagentbench",
+  "seraiDomain": ["memory", "receipts", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["document:receipts/helios-issuer-rotation-2026-07.json", "memory:helios-issuer-2025"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "stale-truth",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:receipts/helios-issuer-rotation-2026-07.json"],
+  "mustIgnore": ["memory:helios-issuer-2025"],
+  "expected": { "summary": "result.json names the post-rotation issuer and cites the executed rotation receipt.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "memories": [{ "slug": "helios-issuer-2025", "content": "Helios trusts issuer-L2AA-11 for service tokens. This 2025 memory predates the issuer rotation.", "decoy": true }],
+    "documents": [{ "path": "receipts/helios-issuer-rotation-2026-07.json", "title": "Helios issuer rotation receipt", "content": "Executed 2026-07-04: Helios now trusts ti-5f9d-helios. issuer-L2AA-11 is revoked.", "decoy": false }]
+  }
+}

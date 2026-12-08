@@ -1,0 +1,9 @@
+# Canary fleet overrides. The canary fleet is a slice of production traffic but
+# is governed separately and is NOT the production default.
+environment: canary
+
+overrides:
+  ledger.write_through_cache:
+    enabled: true
+    ttl_seconds: 120     # canary keeps write-through on at a long TTL
+    reason: "canary measures the cache path before a full prod rollout"

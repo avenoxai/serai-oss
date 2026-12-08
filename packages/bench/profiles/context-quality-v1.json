@@ -1,0 +1,6 @@
+{
+  "retrieval.requirePositiveEvidenceEnabled": 1,
+  "retrieval.explicitSupersessionDropEnabled": 1,
+  "retrieval.authorityAnnotationEnabled": 1,
+  "retrieval.authorityDemotionEnabled": 1
+}

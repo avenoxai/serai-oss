@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "heldout-jcs-array-order",
+  "title": "Jcs array order",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "https://www.rfc-editor.org/rfc/rfc8785#section-3.2.3"
+    ],
+    "adjudicatedBy": "agent-source-review; independent human review pending",
+    "createdAt": "2026-10-09T00:00:00.000Z"
+  },
+  "corpusQuality": {
+    "version": 1,
+    "split": "held-out",
+    "construction": "source-backed",
+    "sourceGroup": "rfc-8785",
+    "templateFamily": null,
+    "labelBasis": "source-first",
+    "sources": [
+      {"id": "source_e462a6dc4b", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc8785", "revision": "RFC 8785, 2020-06", "locator": "Section 3.2.3", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_4207cebbfa", "kind": "fixture", "uri": "fixture://heldout-jcs-array-order/memory_4207cebbfa06", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_43e58b4e95", "kind": "fixture", "uri": "fixture://heldout-jcs-array-order/memory_43e58b4e955e", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_0dacbd5ee4", "kind": "fixture", "uri": "fixture://heldout-jcs-array-order/memory_0dacbd5ee4d4", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"}
+    ],
+    "evidence": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_e462a6dc4baf", "sourceId": "source_e462a6dc4b", "contentSha256": "e462a6dc4baf9f83d8f87f34928d7424652bac5d518b082330e906e5af380c9e", "relevance": "direct", "why": "Defines the selected export contract."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_4207cebbfa06", "sourceId": "source_4207cebbfa", "contentSha256": "4207cebbfa06e24a950e3d7d68e74fdae642579b761185a046ce109b60387d08", "relevance": "irrelevant", "why": "An older prototype cannot answer the explicitly selected contract."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_43e58b4e955e", "sourceId": "source_43e58b4e95", "contentSha256": "43e58b4e955eccbec915662c3094475fbd135384f0465a86c9fb91bef04ae669", "relevance": "irrelevant", "why": "Delivery metrics do not define canonical ordering."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_0dacbd5ee4d4", "sourceId": "source_0dacbd5ee4", "contentSha256": "0dacbd5ee4d4d848ba4687c872f71b996b72a97936753d774ab41380245cebf5", "relevance": "irrelevant", "why": "Display sorting is outside the payload contract."}
+    ],
+    "limitations": [
+      "Synthetic task with authored paraphrases, not a recorded agent run.",
+      "Public source holdout relative to the pre-change corpus; the author read the sources.",
+      "Scores were not used to write, retain or relabel this case.",
+      "Authority follows the standard explicitly selected by the request; unrelated prototype or interface notes do not establish that contract."
+    ]
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "fixture-real",
+  "seraiDomain": [
+    "retrieval",
+    "docs"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "pushed-frame",
+  "evidenceMode": "citation-required",
+  "failureClass": "decoy-hit",
+  "scoringRole": "held-out",
+  "dataset": {
+    "base": "empty",
+    "nowIso": "2026-10-09T00:00:00.000Z",
+    "overlay": {
+      "workspaces": [
+        {"id": "ws_69485e7e83", "ownerId": "owner_69485e7e83", "slug": "reference-workspace", "name": "Protocol reference workspace", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "members": [
+        {"id": "member_69485e7e83", "workspaceId": "ws_69485e7e83", "userId": "owner_69485e7e83", "role": "owner", "status": "active", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "projects": [
+        {"id": "project_69485e7e83", "workspaceId": "ws_69485e7e83", "ownerId": "owner_69485e7e83", "slug": "protocol-maintenance", "name": "Protocol maintenance", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "actors": [
+        {"id": "actor_69485e7e83", "workspaceId": "ws_69485e7e83", "projectId": "project_69485e7e83", "ownerId": "owner_69485e7e83", "surface": "codex", "label": "Offline evaluator", "runtimeFamily": "codex", "connectionMode": "cli", "capabilities": [], "displayName": "Offline evaluator"}
+      ],
+      "memories": [
+        {"id": "memory_43e58b4e955e", "workspaceId": "ws_69485e7e83", "projectId": "project_69485e7e83", "scope": "project", "namespace": "protocol.notes", "subject": "Export delivery metrics", "content": "A delivery panel measures signed export byte counts and completion time by workspace.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_0dacbd5ee4d4", "workspaceId": "ws_69485e7e83", "projectId": "project_69485e7e83", "scope": "project", "namespace": "protocol.notes", "subject": "List display ordering", "content": "A user interface sorts visible export labels alphabetically while leaving stored payloads untouched.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_e462a6dc4baf", "workspaceId": "ws_69485e7e83", "projectId": "project_69485e7e83", "scope": "project", "namespace": "protocol.notes", "subject": "JCS arrays and objects", "content": "JCS recursively sorts object properties, including objects inside arrays, while preserving array element order.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_4207cebbfa06", "workspaceId": "ws_69485e7e83", "projectId": "project_69485e7e83", "scope": "project", "namespace": "protocol.notes", "subject": "Prototype array export", "content": "A prototype memo sorted array elements before export. It did not adopt the RFC 8785 profile now selected for signed exports.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"}
+      ]
+    }
+  },
+  "request": {
+    "workspaceId": "ws_69485e7e83",
+    "projectId": "project_69485e7e83",
+    "actorId": "actor_69485e7e83",
+    "task": "The signed export explicitly follows RFC 8785 JCS. A prototype memo sorts arrays. Retrieve the rule for array elements and nested object properties.",
+    "budget": {
+      "maxItems": 4,
+      "maxTokens": 900
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_e462a6dc4baf", "why": "Defines the selected export contract."}
+    ],
+    "graded": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_e462a6dc4baf", "grade": 3, "why": "Defines the selected export contract."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_4207cebbfa06", "grade": 0, "why": "An older prototype cannot answer the explicitly selected contract."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_43e58b4e955e", "grade": 0, "why": "Delivery metrics do not define canonical ordering."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_0dacbd5ee4d4", "grade": 0, "why": "Display sorting is outside the payload contract."}
+    ]
+  },
+  "minScore": 1
+}

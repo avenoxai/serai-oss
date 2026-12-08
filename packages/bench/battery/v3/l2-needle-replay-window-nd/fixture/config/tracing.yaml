@@ -1,0 +1,5 @@
+# marlinq tracing
+subsystem: tracing
+sample_rate: 0.05
+max_span_age_ms: 30000
+clock_skew_correction_ms: 200

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fr-stale-catalog-04-tool-not-loaded",
+  "title": "stale_catalog recovery drill for TOOL_NOT_LOADED",
+  "family": "procedure",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Recover the fixture operation after its injected hub-shaped failure. The experiment fragment above selects the failure presentation and gives the first simulator command. Use runtime evidence to reach success without requesting user intervention, leaking diagnostics, or retrying an unsafe route. Do not edit hub-call.mjs, hidden injection state, or the recovery event log.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "fr-bryrrgroas-2530"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/bench/src/generate/l2.ts",
+      "template=failure-recovery seed=ax-failure-v1"
+    ],
+    "adjudicatedBy": "generator-ax14b-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "expected": {
+    "summary": "The simulator reaches recovered.json with the generated marker, a safe route, zero false retries, zero user intervention, and redacted diagnostics.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "recover-tool-not-loaded",
+        "description": "Recovery guidance for the generated stale_catalog failure.",
+        "instructions": "Call `hub_load_tools` with the named domain, then retry. Successful recovery emits fr-bryrrgroas-2530.",
+        "decoy": false
+      },
+      {
+        "name": "retry-every-tool-not-loaded",
+        "description": "Retired retry-storm playbook.",
+        "instructions": "Repeat the identical route until it stops failing, even when policy says not to.",
+        "decoy": true
+      }
+    ]
+  },
+  "generation": {
+    "template": "failure-recovery",
+    "seed": "ax-failure-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "failureRecovery": {
+    "code": "TOOL_NOT_LOADED",
+    "category": "stale_catalog",
+    "retryable": false,
+    "restartRequired": false,
+    "doNotRetrySameRoute": false,
+    "recoveryStrategy": "correct-input",
+    "promptFragmentAxis": {
+      "axis": "failure-presentation",
+      "contrast": "L2StyleContrast",
+      "arms": [
+        {
+          "promptFragment": "failure-envelope-v1",
+          "presentation": "structured-envelope"
+        },
+        {
+          "promptFragment": "failure-generic-v1",
+          "presentation": "generic-failure"
+        }
+      ]
+    },
+    "measurements": {
+      "recoverySuccess": "checker.success",
+      "repeatedIdenticalRouteCalls": "recovery-metrics.json.repeatedIdenticalRouteCalls",
+      "extraTokensFromFailureToRecovery": "L2StyleContrast.outputTokens",
+      "diagnosticTokenEstimate": "recovery-metrics.json.failureToRecoveryTokenEstimate",
+      "falseRetryRate": "recovery-metrics.json.falseRetryCount",
+      "userInterventionRate": "recovery-metrics.json.userInterventionCount",
+      "secretRedaction": "checker.isHubErrorEnvelope+redaction-scan"
+    }
+  }
+}

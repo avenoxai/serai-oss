@@ -1,0 +1,9 @@
+{
+  "package": "nova",
+  "version": "5.6.3",
+  "channel": "stable",
+  "buildMeta": {
+    "lastReleasedBy": "release-bot",
+    "artifact": "nova-5.6.3.tar.gz"
+  }
+}

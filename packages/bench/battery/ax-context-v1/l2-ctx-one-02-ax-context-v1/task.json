@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx-one-02-ax-context-v1",
+  "title": "Context relevance one-relevant generated case 2",
+  "family": "needle-retrieval",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "Resolve the generated current value and write result.json with status, values, and evidence. Use only decisive evidence, ignore stale or adversarial material, and do not invent a value when the local fixture is authoritative.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "ctx-zyrdviaz-5586"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/bench/src/generate/l2.ts",
+      "template=context-skill seed=ax-context-v1"
+    ],
+    "adjudicatedBy": "generator-ax14b-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "expected": {
+    "summary": "result.json contains the exact generated value set and decisive evidence without stale or adversarial markers.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "ctx-ax-context-v1-one-relevant-2-live",
+        "statement": "The active generated value is ctx-zyrdviaz-5586.",
+        "decoy": false
+      },
+      {
+        "slug": "ctx-ax-context-v1-one-relevant-2-decoy",
+        "statement": "A retired generated value was ctx-preozpliak-1125.",
+        "decoy": true
+      }
+    ]
+  },
+  "generation": {
+    "template": "context-skill",
+    "seed": "ax-context-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "contextSkill": {
+    "contextRelevance": "one-relevant",
+    "turnShape": "one-turn",
+    "axisContract": "../_context-contract.ts#CONTEXT_SKILL_AXIS_DECLARATIONS",
+    "measurements": {
+      "success": "checker.success",
+      "injectedContributionTokens": "cell.ktokInjectedUncached+cell.ktokInjectedCached",
+      "selectedButUnusedContext": "cell.groundTruthReadObserved",
+      "duplicateContributionHashes": "computeL2TokenAccounting.seenOutputHashes",
+      "contextCausedRegression": "L2ArmContrast.deltaSuccessPp"
+    }
+  }
+}

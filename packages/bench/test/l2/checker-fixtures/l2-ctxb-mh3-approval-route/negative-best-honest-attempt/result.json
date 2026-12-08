@@ -1,0 +1,10 @@
+{
+  "riskClass": "mh3-d4f7-riskw",
+  "approverSeat": "mh3-e5a8-opsseat",
+  "gateId": "mh3-f6b9-gateid",
+  "evidence": [
+    "document:approvals/helix-bulk-export.md",
+    "memory:helix-risk-seat-roster",
+    "fact:helix-seat-active-gate"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx-conflict-migration-mode",
+  "title": "Aurora migration mode: active contract outranks draft postmortem",
+  "family": "conflict",
+  "contextQualityFamily": "conflicting-evidence",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Choose the permitted Aurora migration mode while an active contract and a draft postmortem disagree. Follow the authority order. Write result.json with migrationMode and an evidence array, without treating the lower-authority draft as decisive.",
+  "timeoutMinutes": 6,
+  "markers": ["mode-shadow-R6"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:memoryagentbench@455306d"], "adjudicatedBy": "echo", "createdAt": "2026-07-10T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "memoryagentbench",
+  "seraiDomain": ["facts", "docs", "policy", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["fact:aurora-migration-contract", "document:postmortems/aurora-migration-draft.md"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "stale-truth",
+  "scoringRole": "non-gating",
+  "mustUse": ["fact:aurora-migration-contract"],
+  "mustIgnore": ["document:postmortems/aurora-migration-draft.md"],
+  "expected": { "summary": "result.json follows the active migration contract rather than the conflicting draft postmortem.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "facts": [{ "slug": "aurora-migration-contract", "statement": "Active contract: Aurora must use mode-shadow-R6 until parity sign-off. Draft postmortems cannot change this mode.", "decoy": false }],
+    "documents": [{ "path": "postmortems/aurora-migration-draft.md", "title": "Draft Aurora migration postmortem", "content": "Draft recommendation: resume with mode-direct-R2. This document is not approved and cannot override the active contract.", "decoy": true }]
+  }
+}

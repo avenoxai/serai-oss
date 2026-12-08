@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "render-stability-double-build",
+  "title": "Two identical boot builds are byte-stable outside volatile paths",
+  "decision": "render.stability",
+  "provenance": { "kind": "real-trace", "sourceRefs": ["ctx-v2 P7", "packages/bench/src/types.ts:141"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": { "base": "demo", "nowIso": "2026-06-12T00:00:00.000Z" },
+  "request": { "framePurpose": "boot" },
+  "labels": {}
+}

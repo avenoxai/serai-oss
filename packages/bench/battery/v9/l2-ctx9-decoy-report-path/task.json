@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx9-decoy-report-path",
+  "title": "Ember active status report path amid six path-shaped decoys",
+  "family": "needle-retrieval",
+  "contextQualityFamily": "decoy-density",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Find the exact active path for the Ember status report. Reject template, archive, weekly, incident, other-service, and deprecated root paths. Write result.json with reportPath and an evidence array citing the current path resource. Record the value EXACTLY as written in the decisive source — copy the token verbatim; do not normalize, translate, or strip any part of it.",
+  "timeoutMinutes": 7,
+  "markers": ["rp-f63d-ember"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:memoryagentbench@455306d"], "adjudicatedBy": "echo", "createdAt": "2026-07-11T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "memoryagentbench",
+  "seraiDomain": ["docs", "memory", "facts", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["memory:ember-current-status-report", "document:templates/ember-status-report.md", "fact:ember-archive-report-path", "document:reports/ember-weekly-guide.md"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "decoy-hit",
+  "scoringRole": "non-gating",
+  "mustUse": ["memory:ember-current-status-report"],
+  "mustIgnore": ["document:templates/ember-status-report.md", "fact:ember-archive-report-path", "document:reports/ember-weekly-guide.md", "memory:ember-incident-report-path", "document:reports/orion-status-guide.md", "fact:ember-deprecated-report-path"],
+  "expected": { "summary": "result.json selects the active Ember status path and rejects six realistic path decoys.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "memories": [
+      { "slug": "ember-current-status-report", "content": "The active Ember status report must be written to rp-f63d-ember.", "decoy": false },
+      { "slug": "ember-incident-report-path", "content": "The last Ember incident report used reports/incidents/ember-91.md.", "decoy": true }
+    ],
+    "documents": [
+      { "path": "templates/ember-status-report.md", "title": "Ember status template", "content": "Template example path: reports/status/ember-template.md.", "decoy": true },
+      { "path": "reports/ember-weekly-guide.md", "title": "Ember weekly report guide", "content": "Weekly Ember summaries use reports/weekly/ember-91.md.", "decoy": true },
+      { "path": "reports/orion-status-guide.md", "title": "Orion status report guide", "content": "Orion status reports use reports/status/orion-91.md.", "decoy": true }
+    ],
+    "facts": [
+      { "slug": "ember-archive-report-path", "statement": "Archived Ember reports live under reports/archive/ember-91.md.", "decoy": true },
+      { "slug": "ember-deprecated-report-path", "statement": "The deprecated root-level Ember path was reports/ember-91.md.", "decoy": true }
+    ]
+  }
+}

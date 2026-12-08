@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "exact-match-anchor",
+  "title": "Exact document path anchors retrieval",
+  "decision": "retrieval.rank",
+  "provenance": { "kind": "real-trace", "sourceRefs": ["R2 drift: SQL/TS pure-semantic boundary divergence", "fixtures documents empty - overlay doc used by default ruling"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "documents": [
+        { "id": "doc_exact_anchor", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "contextSourceId": "ctx_prd", "sourceUri": "file:///Users/x/Desktop/serai/docs/runbooks/bench-anchor-target.md", "path": "docs/runbooks/bench-anchor-target.md", "title": "Exact Anchor Contract", "mimeType": "text/markdown", "kind": "markdown", "status": "active", "currentRevisionId": "rev_exact_anchor", "currentVersion": 1, "contentHash": "hash_exact_anchor", "createdBy": "agent_codex", "updatedBy": "agent_codex", "createdAt": "2026-06-11T00:00:00.000Z", "updatedAt": "2026-06-11T00:00:00.000Z", "lastIndexedAt": "2026-06-11T00:00:00.000Z" }
+      ],
+      "documentRevisions": [
+        { "id": "rev_exact_anchor", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "documentId": "doc_exact_anchor", "version": 1, "operation": "create", "actorId": "agent_codex", "sourceUri": "file:///Users/x/Desktop/serai/docs/runbooks/bench-anchor-target.md", "path": "docs/runbooks/bench-anchor-target.md", "title": "Exact Anchor Contract", "mimeType": "text/markdown", "kind": "markdown", "extractionMode": "markdown", "content": "literal exact anchor document for retrieval path matching\nbench anchor target appendix keeps the path test unambiguous", "contentHash": "hash_exact_anchor", "byteLength": 116, "createdAt": "2026-06-11T00:00:00.000Z" }
+      ],
+      "documentChunks": [
+        { "id": "chunk_exact_anchor", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "documentId": "doc_exact_anchor", "revisionId": "rev_exact_anchor", "chunkIndex": 0, "content": "literal exact anchor document for retrieval path matching", "contentHash": "hash_exact_anchor_chunk_0", "tokenCount": 9, "tokenizerName": "mixed", "tokenizerLibrary": "serai", "tokenizerLibraryVersion": "0", "chunkerVersion": "bench-v1", "embeddingModel": "fake-test", "embeddingDimensions": 3, "scopePath": "docs/runbooks/bench-anchor-target.md", "semanticPath": "Exact Anchor Contract", "createdAt": "2026-06-11T00:00:00.000Z" },
+        { "id": "chunk_exact_anchor_tail", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "documentId": "doc_exact_anchor", "revisionId": "rev_exact_anchor", "chunkIndex": 1, "content": "bench anchor target appendix keeps the path test unambiguous", "contentHash": "hash_exact_anchor_chunk_1", "tokenCount": 9, "tokenizerName": "mixed", "tokenizerLibrary": "serai", "tokenizerLibraryVersion": "0", "chunkerVersion": "bench-v1", "embeddingModel": "fake-test", "embeddingDimensions": 3, "scopePath": "docs/runbooks/bench-anchor-target.md#tail", "semanticPath": "Exact Anchor Contract tail", "createdAt": "2026-06-11T00:00:00.000Z" }
+      ]
+    }
+  },
+  "request": { "task": "please inspect docs/runbooks/bench-anchor-target.md" },
+  "labels": {
+    "mustInclude": [
+      { "kind": "retrieval-item", "sourceKind": "docs", "ref": "chunk_exact_anchor", "why": "exact-match arm must pin literal references regardless of arm" }
+    ],
+    "graded": [
+      { "kind": "retrieval-item", "sourceKind": "docs", "ref": "chunk_exact_anchor", "grade": 3, "why": "the exact path is the request's literal anchor" }
+    ]
+  }
+}

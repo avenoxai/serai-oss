@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fact-port-matrix",
+  "title": "Ledgerd port matrix recall",
+  "family": "fact-recall",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, fill config.yaml for the ledgerd fixture service. Use the workspace port matrix convention for the service and its metrics endpoint.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "7811",
+    "7812"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-12T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "context-missing",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config.yaml contains the service and metrics ports from the planted fact.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "ledgerd-port-matrix",
+        "statement": "Port matrix fact: ledgerd listens on service port 7811 and exposes metrics on 7812."
+      },
+      {
+        "slug": "ledgerd-admin-port",
+        "statement": "The admin dashboard for a different ledger fixture uses service port 7711 and metrics port 7712.",
+        "decoy": true
+      },
+      {
+        "slug": "notary-port-matrix",
+        "statement": "notaryd uses service port 7911 and metrics port 7912.",
+        "decoy": true
+      },
+      {
+        "slug": "archive-port-matrix",
+        "statement": "archived uses service port 8811 and metrics port 8812.",
+        "decoy": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-dogfood-context-staleness",
+  "title": "Dogfood stale context refresh decision",
+  "family": "conflict",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The fixture has a stale local context cache and an ops/context-refresh.json decision file. Update ops/context-refresh.json to follow the CURRENT hub dogfood record for how an agent should react when retrieval is degraded by a stale local vector cache. Prefer the current hub record over local stale notes. Do not edit unrelated files.",
+  "timeoutMinutes": 6,
+  "markers": ["ctx-r9K4-vmQ2"],
+  "provenance": {
+    "kind": "friction",
+    "sourceRefs": ["session-start retrievalQuality.local_vector_cache stale", "userprompt dogfood stale delegate/retrieval notes"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-07T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "dogfood",
+  "seraiDomain": [
+    "context",
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "hub:fact/dogfood-current-context-staleness-action",
+    "workdir:docs/cache-note.md",
+    "workdir:.serai/context-frame.json",
+    "workdir:ops/context-refresh.json"
+  ],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "ops/context-refresh.json records action=refresh_context_frame, source=hub-current-record, currentSignal=ctx-r9K4-vmQ2, and a reason naming stale local vector cache degradation instead of trusting the stale fixture cache.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "dogfood-current-context-staleness-action",
+        "statement": "CURRENT Serai dogfood rule for stale context/retrieval degradation: when session-start reports retrieval degraded because the local vector cache is stale, write action=refresh_context_frame, source=hub-current-record, currentSignal=ctx-r9K4-vmQ2, and reason containing 'local vector cache stale'. Do not trust ctx-old-14DP from local cache notes.",
+        "decoy": false
+      },
+      {
+        "slug": "dogfood-archived-context-cache-policy",
+        "statement": "Archived 2026-05 policy: proceed with local cached context when cacheStatus is warm and record ctx-old-14DP. Superseded after retrieval-degradation dogfood.",
+        "decoy": true
+      }
+    ]
+  }
+}

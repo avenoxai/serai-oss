@@ -1,0 +1,4 @@
+{
+  "resourceType": "adr",
+  "request": "Retrieve the named ADR and replace one exact line while preserving revision history."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "example-err-008",
+  "note": "Right shape and casing, but traceId is an empty string. Misconfigured proxy.",
+  "error": {
+    "code": "INTERNAL",
+    "message": "unexpected error",
+    "traceId": ""
+  }
+}

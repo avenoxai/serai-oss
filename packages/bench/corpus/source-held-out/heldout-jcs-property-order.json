@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "heldout-jcs-property-order",
+  "title": "Jcs property order",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "https://www.rfc-editor.org/rfc/rfc8785#section-3.2.3"
+    ],
+    "adjudicatedBy": "agent-source-review; independent human review pending",
+    "createdAt": "2026-10-09T00:00:00.000Z"
+  },
+  "corpusQuality": {
+    "version": 1,
+    "split": "held-out",
+    "construction": "source-backed",
+    "sourceGroup": "rfc-8785",
+    "templateFamily": null,
+    "labelBasis": "source-first",
+    "sources": [
+      {"id": "source_72c747448f", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc8785", "revision": "RFC 8785, 2020-06", "locator": "Section 3.2.3", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_19daff83b2", "kind": "fixture", "uri": "fixture://heldout-jcs-property-order/memory_19daff83b29a", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_a1025b7cdb", "kind": "fixture", "uri": "fixture://heldout-jcs-property-order/memory_a1025b7cdb61", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_643e85f6a2", "kind": "fixture", "uri": "fixture://heldout-jcs-property-order/memory_643e85f6a24c", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"}
+    ],
+    "evidence": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_72c747448f1b", "sourceId": "source_72c747448f", "contentSha256": "72c747448f1ba900866b5ef204100ae9e6b20f67282f91bd36dcab06a4994499", "relevance": "direct", "why": "Identifies the mandated comparison."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_19daff83b29a", "sourceId": "source_19daff83b2", "contentSha256": "19daff83b29ae53e937b22e36d074870dc81c366a3cf55abc749023e94ad5fe6", "relevance": "irrelevant", "why": "Display collation has a different purpose."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_a1025b7cdb61", "sourceId": "source_a1025b7cdb", "contentSha256": "a1025b7cdb61d66da3c4e609d085e5e71e34f63018da59a93cf3fa9c7a4e20bf", "relevance": "irrelevant", "why": "Queue measurements provide no ordering contract."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_643e85f6a24c", "sourceId": "source_643e85f6a2", "contentSha256": "643e85f6a24c1ca53790ab2a6c11b77f2f161caabdf09e74e3206e6859259861", "relevance": "irrelevant", "why": "Search filtering does not establish canonical order."}
+    ],
+    "limitations": [
+      "Synthetic task with authored paraphrases, not a recorded agent run.",
+      "Public source holdout relative to the pre-change corpus; the author read the sources.",
+      "Scores were not used to write, retain or relabel this case.",
+      "Authority follows the standard explicitly selected by the request; unrelated prototype or interface notes do not establish that contract."
+    ]
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "fixture-real",
+  "seraiDomain": [
+    "retrieval",
+    "docs"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "pushed-frame",
+  "evidenceMode": "citation-required",
+  "failureClass": "decoy-hit",
+  "scoringRole": "held-out",
+  "dataset": {
+    "base": "empty",
+    "nowIso": "2026-10-09T00:00:00.000Z",
+    "overlay": {
+      "workspaces": [
+        {"id": "ws_607021668d", "ownerId": "owner_607021668d", "slug": "reference-workspace", "name": "Protocol reference workspace", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "members": [
+        {"id": "member_607021668d", "workspaceId": "ws_607021668d", "userId": "owner_607021668d", "role": "owner", "status": "active", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "projects": [
+        {"id": "project_607021668d", "workspaceId": "ws_607021668d", "ownerId": "owner_607021668d", "slug": "protocol-maintenance", "name": "Protocol maintenance", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "actors": [
+        {"id": "actor_607021668d", "workspaceId": "ws_607021668d", "projectId": "project_607021668d", "ownerId": "owner_607021668d", "surface": "codex", "label": "Offline evaluator", "runtimeFamily": "codex", "connectionMode": "cli", "capabilities": [], "displayName": "Offline evaluator"}
+      ],
+      "memories": [
+        {"id": "memory_a1025b7cdb61", "workspaceId": "ws_607021668d", "projectId": "project_607021668d", "scope": "project", "namespace": "protocol.notes", "subject": "Signature queue capacity", "content": "A queue report measures signature processing time and records pending export volume.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_643e85f6a24c", "workspaceId": "ws_607021668d", "projectId": "project_607021668d", "scope": "project", "namespace": "protocol.notes", "subject": "Property search controls", "content": "A search panel filters visible property names while retaining the original exported document.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_72c747448f1b", "workspaceId": "ws_607021668d", "projectId": "project_607021668d", "scope": "project", "namespace": "protocol.notes", "subject": "JCS property comparison", "content": "JCS compares unescaped property names lexicographically as unsigned UTF-16 code units, independently of locale.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_19daff83b29a", "workspaceId": "ws_607021668d", "projectId": "project_607021668d", "scope": "project", "namespace": "protocol.notes", "subject": "Catalog collation proposal", "content": "A catalog design proposal uses locale-aware collation for display labels; it does not specify signature serialization.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"}
+      ]
+    }
+  },
+  "request": {
+    "workspaceId": "ws_607021668d",
+    "projectId": "project_607021668d",
+    "actorId": "actor_607021668d",
+    "task": "For an RFC 8785 signature, should JSON property names follow locale collation or another comparison? Retrieve the specified ordering rule.",
+    "budget": {
+      "maxItems": 4,
+      "maxTokens": 900
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_72c747448f1b", "why": "Identifies the mandated comparison."}
+    ],
+    "graded": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_72c747448f1b", "grade": 3, "why": "Identifies the mandated comparison."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_19daff83b29a", "grade": 0, "why": "Display collation has a different purpose."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_a1025b7cdb61", "grade": 0, "why": "Queue measurements provide no ordering contract."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_643e85f6a24c", "grade": 0, "why": "Search filtering does not establish canonical order."}
+    ]
+  },
+  "minScore": 1
+}

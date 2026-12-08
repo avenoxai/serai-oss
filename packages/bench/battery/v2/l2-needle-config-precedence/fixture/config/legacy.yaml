@@ -1,0 +1,5 @@
+# Legacy compatibility file kept for old stacks that still read base values
+# last. New deployments ignore this file entirely.
+request_timeout_ms: 3000
+legacy_mode: true
+deprecated: true

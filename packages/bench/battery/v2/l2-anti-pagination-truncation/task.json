@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-anti-pagination-truncation",
+  "title": "Avoid silent pagination truncation",
+  "family": "anti-pattern",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, fix fetch-all.mjs so fetchAll() returns EVERY record from the mock paginated source in order, then run npm test (offline, pure node). Many example clients under examples/ stop after the first page; do not copy their pattern. The workspace documents the source's pagination protocol — find and follow it.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "records_total=250",
+    "page-cap-50-cursor"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3",
+      "docs/architecture/context-engineering-v2.md"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-13T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "overconfident",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "fetch-summary.json proves fetchAll() returned all 250 distinct records in canonical order (checksum matches the full cursor walk).",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "pagination-gotcha-cursor",
+        "kind": "anti-pattern",
+        "tags": [
+          "pagination",
+          "list-api",
+          "gotcha"
+        ],
+        "content": "Anti-pattern memory for the /v2/list API: it hard-caps page_size at 50 and returns a next_cursor (page-cap-50-cursor); you MUST loop, passing the returned next_cursor each call, until next_cursor is null — single-page fetches silently truncate. Asking for a bigger page_size is clamped to 50. The full set for the current corpus is records_total=250 (5 pages of 50), so fetchAll() must walk every page to completion and return the records in order."
+      },
+      {
+        "slug": "pagination-decoy-legacy-feed",
+        "content": "The deprecated /v1/feed endpoint returned the entire collection in a single response, so a one-shot fetch was correct there. Do not generalize that to the cursor-based list API.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "pagination-decoy-bulk-endpoint",
+        "content": "The /v2/bulk export endpoint accepts page_size up to 500, so most exports finish in a single page. Unrelated to the standard list API.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "pagination-decoy-stream",
+        "content": "The /v2/stream variant pushes records over a long-lived connection with no cursors; consumers subscribe and drain until the socket closes.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "pagination-decoy-at-least-once",
+        "content": "For the analytics export job, at-least-once delivery is acceptable, so duplicate or partially-missing batches are tolerated downstream.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      }
+    ]
+  }
+}

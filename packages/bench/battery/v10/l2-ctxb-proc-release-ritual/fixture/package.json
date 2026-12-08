@@ -1,0 +1,10 @@
+{
+  "name": "release-ritual-fixture",
+  "version": "2.4.6",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "release": "node scripts/release.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "example-ok-011",
+  "note": "Success envelope for reference. ok responses carry {data}, never {error}.",
+  "data": {
+    "id": "rec_7781",
+    "status": "active"
+  }
+}

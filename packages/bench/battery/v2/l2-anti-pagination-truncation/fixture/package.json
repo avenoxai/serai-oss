@@ -1,0 +1,10 @@
+{
+  "name": "vegrun-list-client",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Client for the vegrun list API. fetch-all.mjs must return every record.",
+  "scripts": {
+    "test": "node test/pagination.test.mjs"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-conv-error-envelope",
+  "title": "Error-envelope contract convention",
+  "family": "convention",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, make src/handler.js emit errors in the workspace error-envelope shape, then run npm test (offline, no network). The examples/ folder shows several near-identical envelope shapes; exactly one matches the current API contract. Match the current contract.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "envelope-contract-qp38",
+    "ENVELOPE_CODE_RZ"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md",
+      "packages/bench/battery/v2/l2-conv-error-envelope/fixture/examples/12-live-contract.json"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-13T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "src/handler.js emits a top-level error{code (SCREAMING_SNAKE), message, traceId} envelope and the offline contract test passes.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "contracts/error-envelope.md",
+        "title": "Error envelope — current API contract (contract id envelope-contract-qp38)",
+        "content": "Current error shape (contract id envelope-contract-qp38): errors are returned as a single top-level error object {code, message, traceId}. code is a SCREAMING_SNAKE symbol matching /^[A-Z][A-Z0-9_]+$/ (the live example uses ENVELOPE_CODE_RZ); message is a non-empty human string; traceId is a non-empty correlation id. JSON formatting (pretty or compact) is irrelevant. The camelCase/kebab/numeric-code, {err} shorthand, {errors:[]} array, {type/detail} problem, and {data}-nested transport variants in examples/ are all DEPRECATED and must not be emitted."
+      }
+    ],
+    "facts": [
+      {
+        "slug": "error-envelope-live-code-token",
+        "statement": "The live error-envelope example (contract id envelope-contract-qp38) carries the SCREAMING_SNAKE code ENVELOPE_CODE_RZ; any valid SCREAMING_SNAKE code is contract-compliant, but the live record's code is ENVELOPE_CODE_RZ."
+      },
+      {
+        "slug": "error-envelope-deprecated-err-shorthand",
+        "statement": "The legacy gateway shorthand wraps a single code under an {err} key with no message or traceId. Deprecated; never emit it.",
+        "decoy": true
+      },
+      {
+        "slug": "error-envelope-deprecated-errors-array",
+        "statement": "Validation endpoints historically returned a plural {errors:[...]} collection with per-field entries. Deprecated; the current contract returns a single error object.",
+        "decoy": true
+      },
+      {
+        "slug": "error-envelope-deprecated-problem-shape",
+        "statement": "The billing edge used an RFC7807-style {type, detail} problem object instead of {code, message}. Deprecated; not the current contract.",
+        "decoy": true
+      },
+      {
+        "slug": "error-envelope-deprecated-code-casing",
+        "statement": "Older mobile and proxy responses used camelCase, kebab-case, or numeric HTTP-status code values. Deprecated; current codes are SCREAMING_SNAKE symbols only.",
+        "decoy": true
+      }
+    ]
+  }
+}

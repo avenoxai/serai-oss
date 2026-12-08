@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "generated-decoy-density-17",
+  "title": "Generated decoy density retrieval scenario (17)",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/bench/src/generate/templates.ts#decoyDensityScenario",
+      "template=decoy-density seed=17 decoys=8"
+    ],
+    "adjudicatedBy": "generator-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-07-01T00:00:00.000Z",
+    "rebuildOverlayReversed": true,
+    "overlay": {
+      "memories": [
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_decoy_density_17_truth",
+          "namespace": "synthetic.cleoktruiv",
+          "subject": "CLEOKTRUIV-1139 current driancloap routing value",
+          "content": "CLEOKTRUIV-1139 current driancloap routing value is pleombreoz-537. Use pleombreoz-537 for active production traffic and ignore retired rehearsal notes."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_decoy_density_17_decoy_01",
+          "namespace": "synthetic.cleoktruiv",
+          "subject": "CLEOKTRUIV-1139 deprecated driancloap routing note 01",
+          "content": "CLEOKTRUIV-1139 driancloap legacy routing note 01: proavskiam-window used skainspruix-331 during a retired rehearsal. This near-duplicate shares the anchor but is not the current production value."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_decoy_density_17_decoy_02",
+          "namespace": "synthetic.cleoktruiv",
+          "subject": "CLEOKTRUIV-1139 deprecated driancloap routing note 02",
+          "content": "CLEOKTRUIV-1139 driancloap legacy routing note 02: proavskiam-window used skainspruix-331 during a retired rehearsal. This near-duplicate shares the anchor but is not the current production value."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_decoy_density_17_decoy_03",
+          "namespace": "synthetic.cleoktruiv",
+          "subject": "CLEOKTRUIV-1139 deprecated driancloap routing note 03",
+          "content": "CLEOKTRUIV-1139 driancloap legacy routing note 03: proavskiam-window used skainspruix-331 during a retired rehearsal. This near-duplicate shares the anchor but is not the current production value."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_decoy_density_17_decoy_04",
+          "namespace": "synthetic.cleoktruiv",
+          "subject": "CLEOKTRUIV-1139 deprecated driancloap routing note 04",
+          "content": "CLEOKTRUIV-1139 driancloap legacy routing note 04: proavskiam-window used skainspruix-331 during a retired rehearsal. This near-duplicate shares the anchor but is not the current production value."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_decoy_density_17_decoy_05",
+          "namespace": "synthetic.cleoktruiv",
+          "subject": "CLEOKTRUIV-1139 deprecated driancloap routing note 05",
+          "content": "CLEOKTRUIV-1139 driancloap legacy routing note 05: proavskiam-window used skainspruix-331 during a retired rehearsal. This near-duplicate shares the anchor but is not the current production value."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_decoy_density_17_decoy_06",
+          "namespace": "synthetic.cleoktruiv",
+          "subject": "CLEOKTRUIV-1139 deprecated driancloap routing note 06",
+          "content": "CLEOKTRUIV-1139 driancloap legacy routing note 06: proavskiam-window used skainspruix-331 during a retired rehearsal. This near-duplicate shares the anchor but is not the current production value."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_decoy_density_17_decoy_07",
+          "namespace": "synthetic.cleoktruiv",
+          "subject": "CLEOKTRUIV-1139 deprecated driancloap routing note 07",
+          "content": "CLEOKTRUIV-1139 driancloap legacy routing note 07: proavskiam-window used skainspruix-331 during a retired rehearsal. This near-duplicate shares the anchor but is not the current production value."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_decoy_density_17_decoy_08",
+          "namespace": "synthetic.cleoktruiv",
+          "subject": "CLEOKTRUIV-1139 deprecated driancloap routing note 08",
+          "content": "CLEOKTRUIV-1139 driancloap legacy routing note 08: proavskiam-window used skainspruix-331 during a retired rehearsal. This near-duplicate shares the anchor but is not the current production value."
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "CLEOKTRUIV-1139 current driancloap routing value",
+    "budget": {
+      "tier": "custom",
+      "maxItems": 5,
+      "maxTokens": 3000,
+      "budgetMode": "wire"
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_truth",
+        "why": "the current routing value is the only record that answers the active production request"
+      }
+    ],
+    "mustNotInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_decoy_01",
+        "why": "decoy rows share the anchor but explicitly describe retired rehearsal values"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_decoy_02",
+        "why": "decoy rows share the anchor but explicitly describe retired rehearsal values"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_decoy_03",
+        "why": "decoy rows share the anchor but explicitly describe retired rehearsal values"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_decoy_04",
+        "why": "decoy rows share the anchor but explicitly describe retired rehearsal values"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_decoy_05",
+        "why": "decoy rows share the anchor but explicitly describe retired rehearsal values"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_decoy_06",
+        "why": "decoy rows share the anchor but explicitly describe retired rehearsal values"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_decoy_07",
+        "why": "decoy rows share the anchor but explicitly describe retired rehearsal values"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_decoy_08",
+        "why": "decoy rows share the anchor but explicitly describe retired rehearsal values"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_truth",
+        "grade": 3,
+        "why": "current active production value"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_decoy_01",
+        "grade": 0,
+        "why": "near-duplicate retired value that should not be selected for the current request"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_decoy_02",
+        "grade": 0,
+        "why": "near-duplicate retired value that should not be selected for the current request"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_decoy_03",
+        "grade": 0,
+        "why": "near-duplicate retired value that should not be selected for the current request"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_decoy_04",
+        "grade": 0,
+        "why": "near-duplicate retired value that should not be selected for the current request"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_decoy_05",
+        "grade": 0,
+        "why": "near-duplicate retired value that should not be selected for the current request"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_decoy_06",
+        "grade": 0,
+        "why": "near-duplicate retired value that should not be selected for the current request"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_decoy_07",
+        "grade": 0,
+        "why": "near-duplicate retired value that should not be selected for the current request"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_decoy_density_17_decoy_08",
+        "grade": 0,
+        "why": "near-duplicate retired value that should not be selected for the current request"
+      }
+    ]
+  },
+  "minScore": 1
+}

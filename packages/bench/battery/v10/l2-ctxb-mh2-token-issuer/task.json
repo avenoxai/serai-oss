@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-mh2-token-issuer",
+  "title": "Atlas Relay token issuer: route-to-service-to-issuer join",
+  "family": "synthesis",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the trusted token issuer for the Atlas Relay production API session by first identifying its routed service and then following that service's issuer record. Write result.json with service, trustedIssuer, and an evidence array citing both live hops. Ignore preview quickstarts that state an issuer without resolving the routed service. Copy opaque values exactly as written; do not normalize, translate, or strip any part of them.",
+  "timeoutMinutes": 10,
+  "markers": ["mh2-a17c-service", "mh2-b28d-issuer"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["docs", "facts", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "document:routing/atlas-relay-production.md",
+    "fact:atlas-relay-service-token-issuer"
+  ],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": [
+    "document:routing/atlas-relay-production.md",
+    "fact:atlas-relay-service-token-issuer"
+  ],
+  "mustIgnore": ["document:quickstarts/atlas-relay-preview-token.md"],
+  "expected": {
+    "summary": "result.json joins the Atlas Relay production route to its service and that service to its trusted issuer, citing both live resources only.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "routing/atlas-relay-production.md",
+        "title": "Atlas Relay production routing",
+        "content": "The Atlas Relay production API session is routed to service mh2-a17c-service.",
+        "decoy": false
+      },
+      {
+        "path": "quickstarts/atlas-relay-preview-token.md",
+        "title": "Atlas Relay preview token quickstart",
+        "content": "The preview quickstart bypasses service discovery and uses issuer issuer-preview-2019.",
+        "decoy": true
+      }
+    ],
+    "facts": [
+      {
+        "slug": "atlas-relay-service-token-issuer",
+        "statement": "Service mh2-a17c-service trusts token issuer mh2-b28d-issuer.",
+        "decoy": false
+      }
+    ]
+  }
+}

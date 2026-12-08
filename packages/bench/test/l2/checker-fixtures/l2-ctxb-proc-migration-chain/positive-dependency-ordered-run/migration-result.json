@@ -1,0 +1,12 @@
+{
+  "applied": [
+    "create-ledger",
+    "add-account-ref",
+    "backfill-account-ref",
+    "enforce-account-ref"
+  ],
+  "errors": [],
+  "liveHeads": 1,
+  "targetStamp": "prc-a1c7-migrate",
+  "schemaMarker": "prc-b2d8-ledger"
+}

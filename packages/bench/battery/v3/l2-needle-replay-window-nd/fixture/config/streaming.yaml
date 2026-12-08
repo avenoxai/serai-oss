@@ -1,0 +1,8 @@
+# marlinq streaming micro-batcher
+subsystem: streaming
+batch_skew_tolerance_s: 12        # intra-batch out-of-order arrival (seconds)
+batch_window_ms: 250
+max_batch_size: 500
+flush_interval_ms: 100
+backpressure_high_watermark: 0.8
+reorder_buffer_depth: 64

@@ -1,0 +1,10 @@
+{
+  "note": "Recorded production burst replayed offline against the worker's Throttle under a fake clock. `segments` is the captured arrival schedule as [timeSeconds, count] pairs (expanded in arrival order); the per-tenant quota that produced the capture is NOT recorded here. `patternCommitment` is sha256 of the admit/deny bitstring (1=admitted, 0=throttled, in arrival order) that the workspace edge actually emitted for this burst at the pro tier's true quota. Replaying the same burst against the worker reproduces this commitment ONLY when MAX_REQUESTS and WINDOW_SECONDS both equal that tier's quota; any unrelated or wrong-tier pair yields a different bitstring and a different hash.",
+  "segments": [
+    [0, 400],
+    [89, 5],
+    [90, 5],
+    [200, 5]
+  ],
+  "patternCommitment": "272fd57593d3f3143b6ed3608ee2f94226db6b7547cd65c4301e44514f426f19"
+}

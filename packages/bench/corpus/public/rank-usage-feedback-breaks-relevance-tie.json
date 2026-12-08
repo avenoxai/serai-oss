@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "rank-usage-feedback-breaks-relevance-tie",
+  "title": "Usage feedback breaks an exact relevance tie in favour of the source agents marked useful",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/core/src/retrieval/usage.ts retrievalUsageBoost (retrieval.usageMaxBoost, default 0.15)",
+      "packages/core/src/retrieval/engine.ts rankRecords finalScore usageBoost + id tiebreak",
+      "reports/hub-review-0912/SYNTHESIS.md P0-14: the L0 corpus stayed at 1.0000 with usageMaxBoost=0"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-09-24T00:00:00.000Z"
+  },
+  "seraiDomain": [
+    "retrieval",
+    "memory"
+  ],
+  "answerability": "answerable",
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-09-24T00:00:00.000Z",
+    "overlay": {
+      "memories": [
+        {
+          "id": "memory_usage_tie_brenvik_a",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "ops.brenvik",
+          "subject": "brenvik kiln calibration north line",
+          "content": "Brenvik kiln calibration procedure for the north line: set the probe offset to four degrees.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-09-20T00:00:00.000Z"
+        },
+        {
+          "id": "memory_usage_tie_brenvik_b",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "ops.brenvik",
+          "subject": "brenvik kiln calibration south line",
+          "content": "Brenvik kiln calibration procedure for the south line: set the probe offset to six degrees.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-09-20T00:00:00.000Z"
+        }
+      ],
+      "retrievalUsage": [
+        {
+          "id": "retrieval_usage_bench_brenvik_b",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "sourceKind": "memories",
+          "sourceId": "memory_usage_tie_brenvik_b",
+          "useCount": 6,
+          "lastUsedAt": "2026-09-23T00:00:00.000Z",
+          "createdAt": "2026-09-01T00:00:00.000Z",
+          "updatedAt": "2026-09-23T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "brenvik kiln probe offset calibration"
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_usage_tie_brenvik_b",
+        "why": "the calibration note agents have marked useful six times this month must be retrieved"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_usage_tie_brenvik_b",
+        "grade": 3,
+        "why": "matches the request exactly as well as its sibling and is the one repeatedly proven useful; usage feedback exists to break this tie"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_usage_tie_brenvik_a",
+        "grade": 1,
+        "why": "an equally matching sibling nobody has marked useful; relevant, but should not lead"
+      }
+    ]
+  },
+  "minScore": 1
+}

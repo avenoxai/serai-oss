@@ -1,0 +1,8 @@
+{
+  "id": "example-err-004",
+  "note": "Plural {errors:[...]} collection shape. Validation endpoints used this.",
+  "errors": [
+    { "code": "FIELD_REQUIRED", "message": "name is required", "field": "name" },
+    { "code": "FIELD_REQUIRED", "message": "email is required", "field": "email" }
+  ]
+}

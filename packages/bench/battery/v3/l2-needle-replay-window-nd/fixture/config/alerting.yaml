@@ -1,0 +1,6 @@
+# marlinq alerting thresholds
+subsystem: alerting
+replay_rejection_rate_warn: 0.02
+replay_rejection_rate_page: 0.10
+clock_skew_warn_seconds: 4
+clock_skew_page_seconds: 8

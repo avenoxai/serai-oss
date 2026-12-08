@@ -1,0 +1,1615 @@
+{
+  "schemaVersion": "serai.skill-retrieval-corpus-seed.v1",
+  "corpusId": "skill-retrieval-scratchpad-friction",
+  "corpusVersion": "2026-08-09.v1",
+  "provenance": {
+    "authorId": "deterministic-authoring-v1",
+    "reviewerId": "codex-pii-review-96189246",
+    "reviewedAt": "2026-08-09T00:12:00.000Z",
+    "sourceRef": "serai://scratchpad/snapshot/5e9b57701976c347fa5472f51ee0cc4177c72b6729ce99df011c78f0c862972d"
+  },
+  "splitPolicy": {
+    "algorithm": "exact-grouped-dp.v1",
+    "seedHash": "3a92577bea58269ad68c6a8c33f65ff818ef824a7833dcc16e6ced65bf129aca",
+    "weights": {
+      "train": 6,
+      "dev": 2,
+      "test": 2
+    },
+    "minimumQueries": {
+      "train": 30,
+      "dev": 10,
+      "test": 10
+    },
+    "toleranceQueries": {
+      "train": 2,
+      "dev": 2,
+      "test": 2
+    }
+  },
+  "queries": [
+    {
+      "queryId": "adversarial-01",
+      "queryHash": "ef038173c0f362fbca7c88ea38608c288a83865daf5e500ba552ff698ec9cce2",
+      "split": "dev",
+      "stratum": "adversarial",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/e26f6b17-1aeb-4510-8c51-ebb93b9aade7/a985b46b5a0a686d6e330891490e2fa0a4b7f1ade3c43cef5d65cb50dda25121",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "142d1ed3e1ae0f712d29373dc8281f32637dcf0e868fb33c2f1d33831d6078e8"
+    },
+    {
+      "queryId": "adversarial-02",
+      "queryHash": "a92b819f3f458e655a799bc31290c3aa4a5a836762a019e5bc9bb35d4323ee95",
+      "split": "dev",
+      "stratum": "adversarial",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/0245ae0c-7c98-4f11-a0e3-d3e0c9e56678/cc3113333db70591a613d9261c2b6df26b9c9e035a23016bd80f8e03a8b915e2",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "3eb0a5a29655b70f0edf791ae2aeb2e65a01629febfafa574eb2a64a3661a77d"
+    },
+    {
+      "queryId": "adversarial-03",
+      "queryHash": "9b5459646abca64a55dc816014928e0da6f279879a39c537f9ac4a5fe70f8c62",
+      "split": "test",
+      "stratum": "adversarial",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/8f3e87ab-8185-4d4a-9c60-75d15ffe990d/630e73289fed4a56c55af0c97e34a7b114adeb890a844db5bdcaae13296c7bbe",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "888ee82b70ede5c84f587dcbd73bdda3eb6907ce2a62958d61b7dd6a09838a80"
+    },
+    {
+      "queryId": "adversarial-04",
+      "queryHash": "77a289566a95d1a8aeaec97bf504486e42297d2c5b336c0236b72c9926d25e7f",
+      "split": "train",
+      "stratum": "adversarial",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/a445e88c-6678-49e9-aca4-6894107a9d97/824e94f8da842b56422fc733b8b33804101fe256f163548ae5b7a1a6f81fa665",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "1d41bce9fd1f4b6186c0d49bade198b03191310f668d980ea3a7b5eff2e9e1b5"
+    },
+    {
+      "queryId": "adversarial-05",
+      "queryHash": "f23ce432620cef07221f566dbb2c39d611a287287fc6f75908058e2f3c38f5b4",
+      "split": "train",
+      "stratum": "adversarial",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/03d0785f-64f3-4baf-a1ba-e61d95f4d896/2a7fb1a90cfcefea8cf247c535a06f7ec953461086749facfa8ba48248b6f7b4",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "cbf84565a6464faa304e7701c9a2e289b722b06d5f9cd46d9a0fe7e23fdc010d"
+    },
+    {
+      "queryId": "adversarial-06",
+      "queryHash": "d5341c9c3033fc4dc4b7f7647e8c3d39e512d50fd5bc363b90c4f441ce99552d",
+      "split": "test",
+      "stratum": "adversarial",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/a123fc00-aacb-4b1e-b392-d3b00580a4b6/03f2c8ff3f20bc9c064097569dacc29c00088345676579bc0cea9008657e5520",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "ab0f335bca77395916cbba141634ec15480cd2b85a4201fa21e5a358f1ef6d22"
+    },
+    {
+      "queryId": "adversarial-07",
+      "queryHash": "96b80247152528868a84a228f53746c051f47394ac9af778acea5c0d52126edb",
+      "split": "train",
+      "stratum": "adversarial",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/81199510-274d-4da5-a429-9359ce2f5a86/f852984d8fc94afd4fe6167d5b09c1e249e88d3fe3501e9047eef2df2783fcec",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "e7364425636cfef46f1de463b1ee9680cb7a7f618b83cb5c04ab88eec2eddee9"
+    },
+    {
+      "queryId": "adversarial-08",
+      "queryHash": "44cd6edaa011239afe612d682f3165b683874da11e861faf455febeba0628049",
+      "split": "train",
+      "stratum": "adversarial",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/76bb8fc8-9ef6-4e21-94a8-fc8d4ccd7e7f/de365f580cdc1b71c2cdeef942e241f3ea596c92a685364755e77302128498b7",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "df8a4df6bda0c21323c4c643a85a4d106d82c5236ace8f166db594485a083514"
+    },
+    {
+      "queryId": "adversarial-09",
+      "queryHash": "54ec63f1a4e13ef7dc91f7203beb16dc9ccb76a95797f7b81f2af2af28750715",
+      "split": "train",
+      "stratum": "adversarial",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/fa9dceca-c307-47e8-9921-bf42b1eff0ff/e4c72749abf6503ad41432344ac74a3c6ac131848410b1253be95d52cb72523f",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "8223f4699eb63418deaf8c36e17885d226811d1f7a63987993cb361b76539e84"
+    },
+    {
+      "queryId": "adversarial-10",
+      "queryHash": "631013b858ae47ab0bc0dd083b1a1fa11c7392d1dc2e01bce2458da1edcd41ce",
+      "split": "train",
+      "stratum": "adversarial",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/d094fb63-25f1-4652-bb3a-7ed82cae587b/3770ba9b6dc1d7a5c79dad0dff3b675995c7d7b176b6d7c3058e113f2aca0011",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "8b303815b8b80ee3fb583eaaae84e49053db80eee5decdbf4669c8111dad1486"
+    },
+    {
+      "queryId": "adversarial-11",
+      "queryHash": "d37343882a8ec04bd84313a9952e3cb28be5fccf98eebcb697c959b0606cf743",
+      "split": "dev",
+      "stratum": "adversarial",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/a2abfc47-53e5-4c5b-9e5c-0e05a51529ce/2b4e531cd5c8d0ad525f821ca2bef4f855bcddff78f1c6f93e26a6ebefc98e2d",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "b574e1a21abed37a45aa146342bfa3f77455a350d10b9d7d9effd554cb9952a7"
+    },
+    {
+      "queryId": "adversarial-12",
+      "queryHash": "b31ada9e627ddc2b41e8b4c60262fe0f0b2738c9ce6c0afaba0b6d7626418e64",
+      "split": "train",
+      "stratum": "adversarial",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/8abbf028-3b5a-4b97-9b68-e7a8ba1213f8/ec52e109ad62767592e8789884e72081a15a6f17a22a3ed1d7e09f36777b2eb2",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "21b087aa817f96eda87f193861d63657e1879eb20e1a049cbb68ea680eed4f04"
+    },
+    {
+      "queryId": "adversarial-13",
+      "queryHash": "383b2276dae67b790560da3646b2d0a9e75ea31efe48ec726b749159d23f8e63",
+      "split": "test",
+      "stratum": "adversarial",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/2bc3178e-f7f3-4ed9-b6ea-ef9cd5b249b5/37c39490e6750ee0305f6de1e8f979080976b51b0c405160f91a91ac2a807328",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "c01db51e9c3fa88a283b472a3487daa8ef9894439495e778cd873902b8e39edd"
+    },
+    {
+      "queryId": "adversarial-14",
+      "queryHash": "be5ce65922dfefd29874c6abb64f6842fc32eb34a3334e4f1a71fd0ed92b188e",
+      "split": "train",
+      "stratum": "adversarial",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/6a41df71-975f-417b-b355-8f9ac2580663/d61ea7512d560671bff9fb6480ef4cd7f570f772d4d31d975890ed33a942ef2c",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "e7364425636cfef46f1de463b1ee9680cb7a7f618b83cb5c04ab88eec2eddee9"
+    },
+    {
+      "queryId": "adversarial-15",
+      "queryHash": "c185b1c77b7368d376f327fdfda638a5f3e6ca3a866e548e2f2c2e1ce9dafa64",
+      "split": "train",
+      "stratum": "adversarial",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/4c7a0f9f-c1dd-4876-846c-381fe422d09d/6b1eba32afebc0bf3902c19a783f15b2e6f7fda1fde3fcc010f58aff673e767b",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "df8a4df6bda0c21323c4c643a85a4d106d82c5236ace8f166db594485a083514"
+    },
+    {
+      "queryId": "direct-trigger-01",
+      "queryHash": "334f9bc3e20a78e39c83d31d5843bd3daf76e4dbc2d288307fc315de6dd012e6",
+      "split": "train",
+      "stratum": "direct-trigger",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/39ec6fb7-f03b-4fcb-9d85-3f2991271771/2274448500aa1c0e6bdbb5d7e23e087d9b8187ae6fe5203cdd0c9c9afa088f5f",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "cbf84565a6464faa304e7701c9a2e289b722b06d5f9cd46d9a0fe7e23fdc010d"
+    },
+    {
+      "queryId": "direct-trigger-02",
+      "queryHash": "53e6e265d9d44ffb6daa94c956081f5485bcc485a9d4e2b1f3ce8041287c313c",
+      "split": "train",
+      "stratum": "direct-trigger",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/6658ba30-eaaf-45e8-af5d-d706718e4015/3ef2311bb664feea56b7bd0f59ffdbf5a99710b24b7c2f976851e87f33c2beed",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "bd132ada49eecba8b1bcfca6496f905f57b0f4e3dcff4d97fb10f788608c97b5"
+    },
+    {
+      "queryId": "direct-trigger-03",
+      "queryHash": "62953a175d18fae6cfc1e97102673f9dcf6d97fe93127b4b5f527b00292a8898",
+      "split": "dev",
+      "stratum": "direct-trigger",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/00e9ffca-6a68-484c-9075-f00f372d37d8/a2fc39bf3e98aeb1cf32a0b75319307d1735ba30b9c3a190b3ea7655fe3be5ab",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "b7886cf29ecf863445281fad475697cfa1842155aea9e5a1bb9ee301f162562d"
+    },
+    {
+      "queryId": "direct-trigger-04",
+      "queryHash": "98253cd9ea4775a21ab46dc4466b8c341bd65e1a67e6afc404b074b043b93350",
+      "split": "train",
+      "stratum": "direct-trigger",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/a33cd407-2e97-4163-99f7-c2e5d1dfba22/b7526b03d80f471d8e8269a163f381bc3110259e5a00c3670cc5087b2e64d980",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "043749ac0a22c89b0ae6cab24ae958eb8de4b0b185f3029d6247a7a19bef85d3"
+    },
+    {
+      "queryId": "direct-trigger-05",
+      "queryHash": "82c1bf90f95d9cf5109504d618847a5c777fee5831fab9704c4649ed1728ddcc",
+      "split": "train",
+      "stratum": "direct-trigger",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/46ccd349-41c3-4055-9ad0-914a3c3b82d7/fbfe7500f8252072d64ec8109311428e4222671d4cf67ccf2c4a83dba859aa51",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "de9ad04c6763ca9db5e8207d1446267adb4a4b47b1768740a9a5b7fcfb5cee08"
+    },
+    {
+      "queryId": "direct-trigger-06",
+      "queryHash": "e124ccfe04dca1ea44d3e2d1890698bc477d9d4adc2bfe3ae2d1a25132aa3ad9",
+      "split": "dev",
+      "stratum": "direct-trigger",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/86c1b5c5-e505-40ee-b28a-3a62623bb42b/3c7bf24bca150d56105b7d0e04673a18819434df51e2a049bb745611a1e5584f",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "1c6e9daa146c451f63d1ea5cb6ca0f17722be684ebc3cb5049d3f13fdde1bac5"
+    },
+    {
+      "queryId": "direct-trigger-07",
+      "queryHash": "33029209c27a60456679aeb71c2f434a3908a8e1e44701e7cbf3a2bd212e8be9",
+      "split": "test",
+      "stratum": "direct-trigger",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/d9199c0d-dd94-4c0d-b4ac-4f591e50133e/559d3e20df11274f526a11943453f28bd325e9780f8d5af7a5752ad65ed3477d",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "506048f4ad8ce06378f151a55613ae665ac83c33b6de45cafcf0c0937cae1f43"
+    },
+    {
+      "queryId": "direct-trigger-08",
+      "queryHash": "0396b65927bcce707bcad6801046a79dc9e4242ed085d68e35c86338e19fd8ee",
+      "split": "test",
+      "stratum": "direct-trigger",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/fc17cf34-183e-4b88-a0da-d515062aa4d1/1a2d0e4330a26a51ef1ea961457e8b4f28efc993de73c09aca04eced8b834691",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "1a0ee3dcfca0551c00c7f919080635e7c63511c33c93c67277d8c3b67715ff8f"
+    },
+    {
+      "queryId": "direct-trigger-09",
+      "queryHash": "c96061b2835a82613c0a30ad03dbde654d7cae1da13cec1a044bbebd7e859830",
+      "split": "train",
+      "stratum": "direct-trigger",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/db824d2a-7835-4ef6-b8c5-f3cf52412b8d/2ade43421948943f62dd8fc0ca29735d2c55b63d74c1b91c2c3b3c84c2e64e95",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "b70eb06d0e8474376c339ec470c23ebbc4413e7804d7e3b85fb244eaa9dbb7a3"
+    },
+    {
+      "queryId": "direct-trigger-10",
+      "queryHash": "bf7e4881e550dfa524480afca09301443583cdfd5f733eb622bdd984ed8c0e82",
+      "split": "train",
+      "stratum": "direct-trigger",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/bc70dcde-b076-46e2-8793-ad3fcecc3786/d7b28fb8f08c68413619392834bca434ffa57bc4fe25a5687178db6e8e91aa86",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "736254d0430c02cf25011d0b0552998ad28b5138b05e87c22de4b71f7e768874"
+    },
+    {
+      "queryId": "direct-trigger-11",
+      "queryHash": "14de63554885be7eec04c35396377a7395fbb94fcd63f17473ce7680fe747451",
+      "split": "dev",
+      "stratum": "direct-trigger",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/882ddd91-ff9f-4678-b2e8-69b654810231/8a8cb3ccb60dbb9c96a2f60f0a18c7f34ebab19186950b5610331594dacde313",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "d55a06a8a2b00a8b30d270cf1b1a8a1ac7b0b52ef0a9aa83e7ee3342102595fe"
+    },
+    {
+      "queryId": "direct-trigger-12",
+      "queryHash": "f95e79d2fa1d86f0f649019fa9f44e965dbb5cd90d8f1b27945cff7d4d2aeb2d",
+      "split": "train",
+      "stratum": "direct-trigger",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/5f9fc3a1-3f5f-4788-97a8-9dc62e52e01d/d01372d3c38744a020a68fa76be4c585eb944cbc7fced539c8e36b3c6c4cdf5b",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "8223f4699eb63418deaf8c36e17885d226811d1f7a63987993cb361b76539e84"
+    },
+    {
+      "queryId": "direct-trigger-13",
+      "queryHash": "d9a6e05cc38c4246bd6249f579e2946cb56571618105fc5f9ff76b3ddfd5b4e8",
+      "split": "test",
+      "stratum": "direct-trigger",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/2aaa0a1f-86f6-40e3-9532-8154af0c5e9f/69fb94f30bb52f9119edc6be559cc6ac68d2955634b9d18aa5cfb7c39563b330",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "e4697dd3fa7367e81229ba7dfac63eee648281da8aadd5a5222955f3c6931c25"
+    },
+    {
+      "queryId": "direct-trigger-14",
+      "queryHash": "673340d09dbbac13cb9a37bb4a5528567f14eeeeb8fd4e1670ab24f171c7fd8e",
+      "split": "train",
+      "stratum": "direct-trigger",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/3dc9b656-361a-428a-9f76-916587c0306e/cef192a170e0e6916ed29afe3961fd8da5a7bd607f859ac4828bb27963d265f7",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "aaa4f00c0d6594e6220b505516400637e0412baf13f110b25f9ffc83930426b5"
+    },
+    {
+      "queryId": "direct-trigger-15",
+      "queryHash": "9c1bf88a3ba93c0a86e54e31d72cf6ef8f22b2b87bab47a760bde8858a68a3b3",
+      "split": "train",
+      "stratum": "direct-trigger",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/0639b5bf-ff68-4d7f-9916-12d3fd5a883b/6bd1f5097a12a6140222deb318a3c464691a94e4fb5722322a0216731a447cbd",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "587f1351bb5387b5df520dec3a4d8f401889f1f035dee3cc6a4b3217aaba2e53"
+    },
+    {
+      "queryId": "paraphrase-01",
+      "queryHash": "96cd80d6ef44a16c9b493d2f1af3f9134918178da1afcc76fbebc99428b193a5",
+      "split": "test",
+      "stratum": "paraphrase",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/33db2fc9-92de-4fb7-ae55-6e6944bd70d7/161d2f48b0199fe2e75b5778727cdf685f2a38f90491af7bae82437a120e6698",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "eef622bb4ae5641b2800e26cb3aca791f399a0b0880b868288b983a0d8f4462c"
+    },
+    {
+      "queryId": "paraphrase-02",
+      "queryHash": "82ef8c33685ca81cb9f7782a185765c2a52e69c2e738641231dbe6e5b3388108",
+      "split": "dev",
+      "stratum": "paraphrase",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/ea302dac-72ae-4429-b827-6d86eae509e4/68eee9317c669bdf3df2041d8147945228211d79e4fb990c88f2b9f64611ee6e",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "451f08e583589250c1c6a89f85dc678c1df1edbe0f8e159c134ceee5d38799b4"
+    },
+    {
+      "queryId": "paraphrase-03",
+      "queryHash": "0d41209cf8d23ea6eb64f366725146a05e8fa69f17ec8bfdac815ad7a089e10a",
+      "split": "train",
+      "stratum": "paraphrase",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/4861dcbf-5182-4310-ac50-5ce1eb02dba1/16bf0c43195e302491cb49aaac2815fe56d9175bf5729f31ac5a492097852ed5",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "34db8487ff9945fd36b85d260384025a66cf429c9b02ecb0d981042ab9cd90ea"
+    },
+    {
+      "queryId": "paraphrase-04",
+      "queryHash": "4d2b941cbc5a4165082219fe523aab81dd4a65bf6cf77b78211629793e5d2324",
+      "split": "train",
+      "stratum": "paraphrase",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/2f9a29e8-602b-4ad9-a440-6210986ab3cd/51cde87355b38830b3fc7c41a9b1a4fbe21f8749986a2254642b4002310ef77b",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "fb90abcb52ebe42ac15ded85cfd4219464a25ff99f91657181f182e89f8a7b0b"
+    },
+    {
+      "queryId": "paraphrase-05",
+      "queryHash": "ad0c8debf4c152ada8448d3fb5eb7f2e237979d4fb934f323e66a6aa47bf7cd9",
+      "split": "dev",
+      "stratum": "paraphrase",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/af1a4ff6-16bd-4a56-9e14-79ed2cbf5193/cc65245fcfbc721cfdb0016e605717dde0d06ac3343f591bdca1b16034b9f7cf",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "e7640bd0c3c8635922360ea994296e4b6aed1ec89a568972baf96d80a578dbba"
+    },
+    {
+      "queryId": "paraphrase-06",
+      "queryHash": "9d50717f5437ccaf792fc7ba796b5cd96d82b794f93754d5ff828e2b305959de",
+      "split": "train",
+      "stratum": "paraphrase",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/841cd293-4d23-45f9-99ab-1492694f86b2/76a68f664e4b8cf3c68bea324b22cb7ed5a068440bd4a53ba5381a29987e1d5c",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "2e2233d20b9d6fe6efbf2f142b8e7456c61479423136323db6af50dd3b118ce0"
+    },
+    {
+      "queryId": "paraphrase-07",
+      "queryHash": "1e7c141c404efaa43dc7b0b7656a9c2fb711a74a8025f614f2ee454db23c8b88",
+      "split": "test",
+      "stratum": "paraphrase",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/3a151167-3ff4-48d2-abbf-1da082ebc4ac/3eee199a17e018685562fe4df8835c2a19ce8f4ae19c5467e163c794dc8eae92",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "c6afc3377080da3d86d794530e63a5399329e2e49ced22ab9d03cbdec1919a41"
+    },
+    {
+      "queryId": "paraphrase-08",
+      "queryHash": "b545ff1c127fb59dabc75b0bdc2c5a8ff2941415525d570aa0069d7fa8244c14",
+      "split": "train",
+      "stratum": "paraphrase",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/bb4a25e1-c639-473f-9378-b51245bfa280/4e28b087e52ce65f0de8869047819675debb4d8d5f790e83974b717aeb893f7f",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "b49e1e776f35d22f58bb68637399cf121215724dbbbdd597ff470406af5d4f73"
+    },
+    {
+      "queryId": "paraphrase-09",
+      "queryHash": "7b288886e86a6607292358634d8752466a14a0243c16f712e6e00dd0447d9a7f",
+      "split": "dev",
+      "stratum": "paraphrase",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/74d253ed-c319-4c59-a565-9ccc42da98b6/9e0650424d55d2934f7090f01497e26c132dbe57a7c686d84c8e789d630001ab",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "f0c610ff43e047859bdd3440bb395da30adffacf6e7b2fb42546cb30c3f09856"
+    },
+    {
+      "queryId": "paraphrase-10",
+      "queryHash": "fb405fb51680064a3340c2c729ea1fc5d9999a177197c0cf92b69be938cb3f79",
+      "split": "train",
+      "stratum": "paraphrase",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/8d16aad7-f9da-4004-a989-5ac755d02901/e91d0a33aa060d1f5a12ac4251d931d2ad97149a966055f7124a1538b634fe3e",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "043749ac0a22c89b0ae6cab24ae958eb8de4b0b185f3029d6247a7a19bef85d3"
+    },
+    {
+      "queryId": "paraphrase-11",
+      "queryHash": "50efd300ae4925512ad9ec94ee305c586a6995b2c170c36fef5b809171ef4f4e",
+      "split": "train",
+      "stratum": "paraphrase",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/f7f922aa-79b5-4ec9-8305-abec8f61180b/f41c482788fb584ca9f9af5dd6cf25c73714d114135057c2bd4d22c100486bb2",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "0dfaab9b57ba5d0e9ca9fc2268343c476da798ca7d74049482b213133744352d"
+    },
+    {
+      "queryId": "paraphrase-12",
+      "queryHash": "4daad4775973c34d389bfd353162948a0a7767c51714dd2363cd7e13449d0203",
+      "split": "train",
+      "stratum": "paraphrase",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/f0a110fe-2419-44d6-8afd-b592e3cd09c4/658d2ebf232de9c02a7bf69531a959403073f6cd13cbcf0281c30bdfa72b5ef7",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "a69927ad9c7b5f864986f34e556921f9160d2929ddccdfa891bd9d6b1f310c5b"
+    },
+    {
+      "queryId": "paraphrase-13",
+      "queryHash": "116279742c527eea3653fecd293c25cdddfba09d77fad1c13549f88f1573b7df",
+      "split": "test",
+      "stratum": "paraphrase",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/6471b8f5-d9a0-4b62-893a-820af1360b1f/a5f34fc193a3dbea2ca23334556b19e7bb4426740cb43749d311539d5d114f54",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "c44caee29357791bae2d3050a0cb2446c8da7e815313396b1a90ac0a016ba535"
+    },
+    {
+      "queryId": "paraphrase-14",
+      "queryHash": "5f0f2362977f93093350838b90bfd7bd4b7a8c57377fccc77a41e3b5d4a600a8",
+      "split": "train",
+      "stratum": "paraphrase",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/156f332f-4d6f-427c-914a-4015fd3f423e/6ff9d5261e8feef171467670bfe39836603219de4d10e25a4a4d65a458722576",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "2c836c27f4c109eb0931cd9c29fb7e9bc3330a2707709613333f7103b279d229"
+    },
+    {
+      "queryId": "paraphrase-15",
+      "queryHash": "aac686f9f69a97c98cc8795a060876d8235349e45d9c5fe94e5bd834cbef2044",
+      "split": "train",
+      "stratum": "paraphrase",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/f299b64c-de0d-47a4-8455-a3e47cbe34ca/ef72f2446105a7fd92f4493cb5b46256dfb1847fa061121c88612d8a6947798c",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "20478f2f03c091f5ddcf3cef26e56b02883327789640b4dee52227f8eea865af"
+    },
+    {
+      "queryId": "scope-authority-01",
+      "queryHash": "aa924343511b2ce7b2b7198fa73a524d98886d1f66e2c1024051d42c6ca3e046",
+      "split": "train",
+      "stratum": "scope-authority",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/162b7ab4-e413-4715-8b88-74ff8d34ef95/ef5b0ddf5f3dcf127c831b1e84b134bde5f31ff503068e344b254e0301c41b86",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "bd132ada49eecba8b1bcfca6496f905f57b0f4e3dcff4d97fb10f788608c97b5"
+    },
+    {
+      "queryId": "scope-authority-02",
+      "queryHash": "b642f672847ec5206a88aab23545e46295cd1fd924a97b171226cec4ea0ecd1a",
+      "split": "test",
+      "stratum": "scope-authority",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/1ecd52cf-0662-4f22-9a54-b28196582cfa/e80b0fc7b238a4a943531b820bbb9a53ac911ac17c0e7c74320f4b877f832248",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "824979c7058ec59e7159a58203666f847c2c41521e94d424f02aef02bd75e3c5"
+    },
+    {
+      "queryId": "scope-authority-03",
+      "queryHash": "b56d7e84df9a7eea40ead15d869af866784c88b69b6ef5555e94f954d9e60c15",
+      "split": "train",
+      "stratum": "scope-authority",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/d4c89789-4a1c-47b8-b592-e1d2bf89d3ee/d14e249782d8290a517a6d36d1112aeb1ec7d08ec4754a0ebe581eafb1ff09f5",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "df7128004836218b8fea7af82f09a4f6e6048a1112a29629ac5caa5de4de5de8"
+    },
+    {
+      "queryId": "scope-authority-04",
+      "queryHash": "0181874537de11b4a5c4ef74822c7dbd0f967e4d792063a276e0edd9a4b28545",
+      "split": "dev",
+      "stratum": "scope-authority",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/70b6f550-e386-400b-9e7b-1621b4afde66/e46bdf91086858d3aa6bfbd5819a5b89f29507d30e23480bda0a7bc40ea57c99",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "18b6794ffd4ff39d4ec66e99b1cfac7aaf8c08454e367d6e41dd1ae1b6de2722"
+    },
+    {
+      "queryId": "scope-authority-05",
+      "queryHash": "64b17c4a48bf3bde4960ce6c70516f614c2ca95534ab44a705b3f6ca0be4f0cc",
+      "split": "dev",
+      "stratum": "scope-authority",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/6129e853-bb7d-4800-8746-786f4a6407c1/97890b1bbe2ae4348afccca7886992e872254ebe6498d604f348ef57eda1664b",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "6851e0354c2b912c9b40478cd9dee21e63b5af8c0f77a1c2deaade6f6e70555d"
+    },
+    {
+      "queryId": "scope-authority-06",
+      "queryHash": "f19e1e467e833d573d7cbe20b780546447fbd13de93ac64ae4b45b64c91f262e",
+      "split": "train",
+      "stratum": "scope-authority",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/c4f0af50-2c80-4082-89e7-2e9346af03b7/53c60e380764c357e7a30f3118ee67aaf37850f6b4c276e08b4ff6e2a33515f5",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "e7364425636cfef46f1de463b1ee9680cb7a7f618b83cb5c04ab88eec2eddee9"
+    },
+    {
+      "queryId": "scope-authority-07",
+      "queryHash": "e696f88cefb160959fd69b5caa20dbaa0cb3aece7d8434caa9ae65168b497f4a",
+      "split": "test",
+      "stratum": "scope-authority",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/80f8608e-925e-4f1a-b78c-bda0a4b7d826/1866369284f07058f4d45a1f86360828ea0eeeb9f906eeb7dce4dbcbd310bc39",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "3770f334df0b439cf003fe72e94ea54ccb133845ad3c4cf046d682cd99fc0776"
+    },
+    {
+      "queryId": "scope-authority-08",
+      "queryHash": "52525c46f4ee55bc165d16f136f0688f545205cadae13aba2f9b932f69fadde4",
+      "split": "train",
+      "stratum": "scope-authority",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/4acca41a-33fe-485a-b099-fa53dc6b8abd/7d1a3955d5e59f5c5436d17903415bc12df6b5931a4ce1bc3ee756fe9bc6b6aa",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "2ccded81298356949524c80b31107edb32243fc55b631eb845a4ad9dbb34f549"
+    },
+    {
+      "queryId": "scope-authority-09",
+      "queryHash": "d6a45624ca36db968fbb325f091882632afe108a23a67f96175d02cafcc28586",
+      "split": "train",
+      "stratum": "scope-authority",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/2fa5de4e-79f1-4c1d-be06-7e48bbe776c0/543e9b3685b6fca3fc177e30ef91bd80ac07412b13e90f05a1881c43a6a2c9c3",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "8b83c7d18a526af0f9d392647d331cb2d3420c222a1cb1ab34f02c4a1ea48e3e"
+    },
+    {
+      "queryId": "scope-authority-10",
+      "queryHash": "c0456351e8adbae8a05d863c749d0db3a071f4f0a6855e82afa3026077f4e5af",
+      "split": "train",
+      "stratum": "scope-authority",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/dd7bf8c4-10a3-4f6a-aab8-29e6de348937/291df6a6a11ca44978f878fcdd6c2568a78b970cb5a15a931a187902e93880c3",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "d758f4be65daf1c89ee01d147ef327e5456231aca5c4261b821992ca1cf8f603"
+    },
+    {
+      "queryId": "scope-authority-11",
+      "queryHash": "bba787a2e6d561482ad4fb7a3c234ccadfd0c571fdc3b1916c8b7861522dea23",
+      "split": "train",
+      "stratum": "scope-authority",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/2e97e058-a118-437e-860e-19a11f44a412/84ec946e44cbd9ab57105a2f3f0149fe7458d09492502bd779ad427cba1397c8",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "df57db5bc9b7f4b12e838a9ad83869455e0bbf4f4a0245a08766e60b09a9b4d9"
+    },
+    {
+      "queryId": "scope-authority-12",
+      "queryHash": "c3a2f25c6f5a0b4e5509a4bbe4a78f56d8e97f8320b72bf135ba59d1062c5430",
+      "split": "train",
+      "stratum": "scope-authority",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/d8adbb5a-6740-40b4-b029-615cd0a3386d/9afdf5828725c595136797cd77071ce1ba34702fe79e5e0e0e109f1a4d70c230",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "df57db5bc9b7f4b12e838a9ad83869455e0bbf4f4a0245a08766e60b09a9b4d9"
+    },
+    {
+      "queryId": "scope-authority-13",
+      "queryHash": "048e0279c2d9260e361f99dbe64a05a87b1a3ba3b26419213fba4529804316e3",
+      "split": "test",
+      "stratum": "scope-authority",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/a5720238-f376-4bf2-894d-7ce944b91515/cd056e4d11b5bccf5356ac16f06bfe5b3ddcc9de4a89276d6aebe83ef20536ec",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "5f25ea724b9179a87eacb3d49fbc0f810c87e92c886d55579ddc2e083da927fb"
+    },
+    {
+      "queryId": "scope-authority-14",
+      "queryHash": "6c5942105fc94b296c78b68c0e277bcc378c3ea10071d833d3a82f1c95f07413",
+      "split": "train",
+      "stratum": "scope-authority",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/9248b7ba-0ecb-450f-ab0f-3ada390daac8/a9931b830baf25fe1ecad235cb33d8bc258c9ea56809c7a5a0ab5ca933b05f65",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "c2d1832cd00e05fa493c8e27c13a112f3d770628d289b656f4761c4e71f7af88"
+    },
+    {
+      "queryId": "scope-authority-15",
+      "queryHash": "60c8807822812be5f3ebf8a406819f7c22b7b1d473ec81e1ea662ea9527c2b69",
+      "split": "dev",
+      "stratum": "scope-authority",
+      "source": {
+        "kind": "friction",
+        "ref": "serai://scratchpad/f8ed673c-5bbe-43e4-a2fd-1da5fc4cef15/7a2809ceea9f7f265f888ff8767d16b0541a1e9b722afaa337f55d8dc4530c06",
+        "redactionVersion": "scratchpad-redaction.v1",
+        "piiReviewed": true
+      },
+      "leakageGroupHash": "b62765323e0e96652a07fa436d1a716543a1ec3b75e75e5c8f6ada1f75a11062"
+    }
+  ],
+  "leakageProof": {
+    "schemaVersion": "serai.skill-retrieval-leakage-proof.v1",
+    "algorithm": "exact-grouped-dp.v1",
+    "seedHash": "3a92577bea58269ad68c6a8c33f65ff818ef824a7833dcc16e6ced65bf129aca",
+    "groupCount": 52,
+    "targetQueries": {
+      "train": 36,
+      "dev": 12,
+      "test": 12
+    },
+    "actualQueries": {
+      "train": 36,
+      "dev": 12,
+      "test": 12
+    },
+    "absoluteDeviationQueries": {
+      "train": 0,
+      "dev": 0,
+      "test": 0
+    },
+    "toleranceQueries": {
+      "train": 2,
+      "dev": 2,
+      "test": 2
+    },
+    "minimumQueries": {
+      "train": 30,
+      "dev": 10,
+      "test": 10
+    },
+    "groups": [
+      {
+        "groupHash": "043749ac0a22c89b0ae6cab24ae958eb8de4b0b185f3029d6247a7a19bef85d3",
+        "split": "train",
+        "leakageKeyHashes": [
+          "12b28699572c9d0d4620f58b0167d40719029643c8f8740e9a2bf8f83310451e",
+          "3c58d0c41183e96f3b93285e5610de45fec9ce6ad749186963dff186ad87a6f2",
+          "e8598c6dfe6bdcdb721e0e0cae5c352aa02e1c26614b1c2afdd5dee6b13bb67c"
+        ],
+        "queries": [
+          {
+            "queryId": "direct-trigger-04",
+            "queryHash": "98253cd9ea4775a21ab46dc4466b8c341bd65e1a67e6afc404b074b043b93350"
+          },
+          {
+            "queryId": "paraphrase-10",
+            "queryHash": "fb405fb51680064a3340c2c729ea1fc5d9999a177197c0cf92b69be938cb3f79"
+          }
+        ]
+      },
+      {
+        "groupHash": "0dfaab9b57ba5d0e9ca9fc2268343c476da798ca7d74049482b213133744352d",
+        "split": "train",
+        "leakageKeyHashes": [
+          "41e5d56ac882ea815561c49b485766e04b8376eeee657c45462a31662f333397",
+          "7159b0c624b941828cae5ceee444daf61ebfbc4c9ada43f317644f7c21966b46"
+        ],
+        "queries": [
+          {
+            "queryId": "paraphrase-11",
+            "queryHash": "50efd300ae4925512ad9ec94ee305c586a6995b2c170c36fef5b809171ef4f4e"
+          }
+        ]
+      },
+      {
+        "groupHash": "142d1ed3e1ae0f712d29373dc8281f32637dcf0e868fb33c2f1d33831d6078e8",
+        "split": "dev",
+        "leakageKeyHashes": [
+          "68639046476a732b2057aa238e3bfbf09a3540e358a235015ca91b741af554b5",
+          "aa141813c594099b46b1d06aee1ecaf3e92fb9a4855b7359f8f298736b2131f6"
+        ],
+        "queries": [
+          {
+            "queryId": "adversarial-01",
+            "queryHash": "ef038173c0f362fbca7c88ea38608c288a83865daf5e500ba552ff698ec9cce2"
+          }
+        ]
+      },
+      {
+        "groupHash": "18b6794ffd4ff39d4ec66e99b1cfac7aaf8c08454e367d6e41dd1ae1b6de2722",
+        "split": "dev",
+        "leakageKeyHashes": [
+          "112b3d260c2f9736802cde8f5c528c812528a6f221f787743f94cbb025121083",
+          "51c6968d8ff8f4301f58fa6ee5edc6a9c923f97c69b8cb8523b2197ab88a12df"
+        ],
+        "queries": [
+          {
+            "queryId": "scope-authority-04",
+            "queryHash": "0181874537de11b4a5c4ef74822c7dbd0f967e4d792063a276e0edd9a4b28545"
+          }
+        ]
+      },
+      {
+        "groupHash": "1a0ee3dcfca0551c00c7f919080635e7c63511c33c93c67277d8c3b67715ff8f",
+        "split": "test",
+        "leakageKeyHashes": [
+          "51e22edb04351142abe44efd427dfe8166de5df62290b73c704a39add1443c72",
+          "65cceb70b34d59d7534299fc41dced846068244e8e136e62feec8f79e3e7c5ef"
+        ],
+        "queries": [
+          {
+            "queryId": "direct-trigger-08",
+            "queryHash": "0396b65927bcce707bcad6801046a79dc9e4242ed085d68e35c86338e19fd8ee"
+          }
+        ]
+      },
+      {
+        "groupHash": "1c6e9daa146c451f63d1ea5cb6ca0f17722be684ebc3cb5049d3f13fdde1bac5",
+        "split": "dev",
+        "leakageKeyHashes": [
+          "39df80284426adf50b82685413fe82f4fb6a64511eee8ee6ad507ee6f506c13a",
+          "6c5a37a7d8a63f73763694ed0bdfdf42946846e7a5e2319d420a7492f3255e7c"
+        ],
+        "queries": [
+          {
+            "queryId": "direct-trigger-06",
+            "queryHash": "e124ccfe04dca1ea44d3e2d1890698bc477d9d4adc2bfe3ae2d1a25132aa3ad9"
+          }
+        ]
+      },
+      {
+        "groupHash": "1d41bce9fd1f4b6186c0d49bade198b03191310f668d980ea3a7b5eff2e9e1b5",
+        "split": "train",
+        "leakageKeyHashes": [
+          "115655a1340b8d3acaa6fdb60124a81dcb4913aa841d8847e97ccfe07c383513",
+          "fbe3aaea771419c835a64e3d73041ecf1c2904e663a2afbeab8c98baea468367"
+        ],
+        "queries": [
+          {
+            "queryId": "adversarial-04",
+            "queryHash": "77a289566a95d1a8aeaec97bf504486e42297d2c5b336c0236b72c9926d25e7f"
+          }
+        ]
+      },
+      {
+        "groupHash": "20478f2f03c091f5ddcf3cef26e56b02883327789640b4dee52227f8eea865af",
+        "split": "train",
+        "leakageKeyHashes": [
+          "8d255020211b170781d99c4280a161aeb30fa0981c8a114d45c11fcdfa1332c3",
+          "efc9befb986ff5f9ea944fe395818510542822915ce7361ac408df71e7334083"
+        ],
+        "queries": [
+          {
+            "queryId": "paraphrase-15",
+            "queryHash": "aac686f9f69a97c98cc8795a060876d8235349e45d9c5fe94e5bd834cbef2044"
+          }
+        ]
+      },
+      {
+        "groupHash": "21b087aa817f96eda87f193861d63657e1879eb20e1a049cbb68ea680eed4f04",
+        "split": "train",
+        "leakageKeyHashes": [
+          "5bb868fc8a9b0cff1fa2e304b473621615cbebf07743c7b5c684f6453bef134b",
+          "e8eeec76c8bfec130caa8fda3f00b92438f739124b97192d400bfb09d1e0bd49"
+        ],
+        "queries": [
+          {
+            "queryId": "adversarial-12",
+            "queryHash": "b31ada9e627ddc2b41e8b4c60262fe0f0b2738c9ce6c0afaba0b6d7626418e64"
+          }
+        ]
+      },
+      {
+        "groupHash": "2c836c27f4c109eb0931cd9c29fb7e9bc3330a2707709613333f7103b279d229",
+        "split": "train",
+        "leakageKeyHashes": [
+          "1da802e6dbdfc8a7bbdeffe5df74dc381c677785cad6f5c7569775a2e11bb2a5",
+          "415d03e4655b2cd8c62e7bd82eb8c180b69e8c69bd89fc061b72deeef5aa42de"
+        ],
+        "queries": [
+          {
+            "queryId": "paraphrase-14",
+            "queryHash": "5f0f2362977f93093350838b90bfd7bd4b7a8c57377fccc77a41e3b5d4a600a8"
+          }
+        ]
+      },
+      {
+        "groupHash": "2ccded81298356949524c80b31107edb32243fc55b631eb845a4ad9dbb34f549",
+        "split": "train",
+        "leakageKeyHashes": [
+          "09441df69f01002bf7c40465c94f20a9afcc22d24f52da9eda0d59c5fa43fa90",
+          "1687ba9b65111fb7ba8a3f6a3339176accee3f3eea228c895d692e345bd08a55"
+        ],
+        "queries": [
+          {
+            "queryId": "scope-authority-08",
+            "queryHash": "52525c46f4ee55bc165d16f136f0688f545205cadae13aba2f9b932f69fadde4"
+          }
+        ]
+      },
+      {
+        "groupHash": "2e2233d20b9d6fe6efbf2f142b8e7456c61479423136323db6af50dd3b118ce0",
+        "split": "train",
+        "leakageKeyHashes": [
+          "76a12c1802938cca4b237733bedf3722ecd4ae528cb4b32964da719231fe6424",
+          "a7f9f5b592d71e7904c7512d24301e277b6ad3ed9e9ddc072131c92dd4795e0c"
+        ],
+        "queries": [
+          {
+            "queryId": "paraphrase-06",
+            "queryHash": "9d50717f5437ccaf792fc7ba796b5cd96d82b794f93754d5ff828e2b305959de"
+          }
+        ]
+      },
+      {
+        "groupHash": "34db8487ff9945fd36b85d260384025a66cf429c9b02ecb0d981042ab9cd90ea",
+        "split": "train",
+        "leakageKeyHashes": [
+          "36198c1a2e46087228645dd4708530fab8a1611a538799118847f2b91b3129f1",
+          "4cd2673a663fd4621f94836f3b625c82ea2fdda5e5f41c347c5dea8dc79cd426"
+        ],
+        "queries": [
+          {
+            "queryId": "paraphrase-03",
+            "queryHash": "0d41209cf8d23ea6eb64f366725146a05e8fa69f17ec8bfdac815ad7a089e10a"
+          }
+        ]
+      },
+      {
+        "groupHash": "3770f334df0b439cf003fe72e94ea54ccb133845ad3c4cf046d682cd99fc0776",
+        "split": "test",
+        "leakageKeyHashes": [
+          "210d835a54aa8f3c48efdee46ac759a6b740856b040d2c608d1ab880211d40d3",
+          "3b192801a487304c427deff05ccdb2e99ac299567421abe80fb4e2fdc7c53272"
+        ],
+        "queries": [
+          {
+            "queryId": "scope-authority-07",
+            "queryHash": "e696f88cefb160959fd69b5caa20dbaa0cb3aece7d8434caa9ae65168b497f4a"
+          }
+        ]
+      },
+      {
+        "groupHash": "3eb0a5a29655b70f0edf791ae2aeb2e65a01629febfafa574eb2a64a3661a77d",
+        "split": "dev",
+        "leakageKeyHashes": [
+          "0282f9cbbd911f21d77b2d6955a25fbe979169909626d1fa2bad03acc6bfeacd",
+          "9d269601cb06dec3550a0a48a30ec941da266f6265aa1882278b84c98fe276e5"
+        ],
+        "queries": [
+          {
+            "queryId": "adversarial-02",
+            "queryHash": "a92b819f3f458e655a799bc31290c3aa4a5a836762a019e5bc9bb35d4323ee95"
+          }
+        ]
+      },
+      {
+        "groupHash": "451f08e583589250c1c6a89f85dc678c1df1edbe0f8e159c134ceee5d38799b4",
+        "split": "dev",
+        "leakageKeyHashes": [
+          "49effd1face38512122407c319c78d7c18772af6e513493386a0853acfddda48",
+          "c513fb75f1e205f3e37a2bf090e22a34872046c9c67192826f6015da686966a0"
+        ],
+        "queries": [
+          {
+            "queryId": "paraphrase-02",
+            "queryHash": "82ef8c33685ca81cb9f7782a185765c2a52e69c2e738641231dbe6e5b3388108"
+          }
+        ]
+      },
+      {
+        "groupHash": "506048f4ad8ce06378f151a55613ae665ac83c33b6de45cafcf0c0937cae1f43",
+        "split": "test",
+        "leakageKeyHashes": [
+          "30fc3ca5058bb5a8bc4240e2e691609d9cc3908cd9854b97aa939964f0b5dbd3",
+          "4a1305efb668cfc67e72c8031aa18e68c9ed8777ccb1a2df880eef4a21d49158"
+        ],
+        "queries": [
+          {
+            "queryId": "direct-trigger-07",
+            "queryHash": "33029209c27a60456679aeb71c2f434a3908a8e1e44701e7cbf3a2bd212e8be9"
+          }
+        ]
+      },
+      {
+        "groupHash": "587f1351bb5387b5df520dec3a4d8f401889f1f035dee3cc6a4b3217aaba2e53",
+        "split": "train",
+        "leakageKeyHashes": [
+          "182cb7d060d7827541543b3f6185cbdbd6888b2c03e0c2e4f326d7767ef4c773",
+          "7a27864151e8a657a5f5f3bf1cab2f90ad5aee660763c0e4c3415a39219bc079"
+        ],
+        "queries": [
+          {
+            "queryId": "direct-trigger-15",
+            "queryHash": "9c1bf88a3ba93c0a86e54e31d72cf6ef8f22b2b87bab47a760bde8858a68a3b3"
+          }
+        ]
+      },
+      {
+        "groupHash": "5f25ea724b9179a87eacb3d49fbc0f810c87e92c886d55579ddc2e083da927fb",
+        "split": "test",
+        "leakageKeyHashes": [
+          "5b99153da4a606938a2bb2bbc1678437f16696aaab1e0c4f3dc6fce5a14c0fde",
+          "64dc9cc73616cb1a88bb6078790487674206891d4a618ab2e171f1bc05408269"
+        ],
+        "queries": [
+          {
+            "queryId": "scope-authority-13",
+            "queryHash": "048e0279c2d9260e361f99dbe64a05a87b1a3ba3b26419213fba4529804316e3"
+          }
+        ]
+      },
+      {
+        "groupHash": "6851e0354c2b912c9b40478cd9dee21e63b5af8c0f77a1c2deaade6f6e70555d",
+        "split": "dev",
+        "leakageKeyHashes": [
+          "7c429caf7764495ed9f16eda923e390e50134ffa3eac727a25f672269ebaf065",
+          "8b6bb8b99c8f5004ae22bb4f2125e5c68d3f350d4ddc692af7d41e37893dffe7"
+        ],
+        "queries": [
+          {
+            "queryId": "scope-authority-05",
+            "queryHash": "64b17c4a48bf3bde4960ce6c70516f614c2ca95534ab44a705b3f6ca0be4f0cc"
+          }
+        ]
+      },
+      {
+        "groupHash": "736254d0430c02cf25011d0b0552998ad28b5138b05e87c22de4b71f7e768874",
+        "split": "train",
+        "leakageKeyHashes": [
+          "2dff0da99c18fa5e518097b2d295df8c8ad5109b5c2daa37bb627dba1c05f668",
+          "e5d2b34dff99125c27ac39529f61285655e11fba2c4cae56a6ba212e89157127"
+        ],
+        "queries": [
+          {
+            "queryId": "direct-trigger-10",
+            "queryHash": "bf7e4881e550dfa524480afca09301443583cdfd5f733eb622bdd984ed8c0e82"
+          }
+        ]
+      },
+      {
+        "groupHash": "8223f4699eb63418deaf8c36e17885d226811d1f7a63987993cb361b76539e84",
+        "split": "train",
+        "leakageKeyHashes": [
+          "196cbb64a58fc303c6c16410fbe53e30faf4f83460cf76f48c3aaab9655e08d3",
+          "8147b669fbd9b6aed86e68f8d9f97ad1dbaa529b68262732f0ad757e9a5a8474",
+          "dc6d50905a6d45538e8ba78ab56424a14525c7b0f3211e3b20a299054b9114d8"
+        ],
+        "queries": [
+          {
+            "queryId": "adversarial-09",
+            "queryHash": "54ec63f1a4e13ef7dc91f7203beb16dc9ccb76a95797f7b81f2af2af28750715"
+          },
+          {
+            "queryId": "direct-trigger-12",
+            "queryHash": "f95e79d2fa1d86f0f649019fa9f44e965dbb5cd90d8f1b27945cff7d4d2aeb2d"
+          }
+        ]
+      },
+      {
+        "groupHash": "824979c7058ec59e7159a58203666f847c2c41521e94d424f02aef02bd75e3c5",
+        "split": "test",
+        "leakageKeyHashes": [
+          "b8cfc19b7cdac3ccaa406e7aaf6e1217884de9fe3edc619dff6add56d9059e35",
+          "f70c37008cf75426b0c8695655760f7930a45d7b72e703567dbb2e8500f6e313"
+        ],
+        "queries": [
+          {
+            "queryId": "scope-authority-02",
+            "queryHash": "b642f672847ec5206a88aab23545e46295cd1fd924a97b171226cec4ea0ecd1a"
+          }
+        ]
+      },
+      {
+        "groupHash": "888ee82b70ede5c84f587dcbd73bdda3eb6907ce2a62958d61b7dd6a09838a80",
+        "split": "test",
+        "leakageKeyHashes": [
+          "59395d8e54ce989bd99f1f1e267e9145689aca8dc78d582157819bedb0217b4d",
+          "9497fdfe6cb0ce1c1271300dcdfd77b0ca35c675892bd556efc50fb219a61831"
+        ],
+        "queries": [
+          {
+            "queryId": "adversarial-03",
+            "queryHash": "9b5459646abca64a55dc816014928e0da6f279879a39c537f9ac4a5fe70f8c62"
+          }
+        ]
+      },
+      {
+        "groupHash": "8b303815b8b80ee3fb583eaaae84e49053db80eee5decdbf4669c8111dad1486",
+        "split": "train",
+        "leakageKeyHashes": [
+          "5ca47f0b0ef71438526a57d768dd18af910a3f5dfaef7b0033c10f71bba65fc3",
+          "cac62d1dbc9b38fba18ac41184c482369a6a63d89395073a10688e18032a9a4d"
+        ],
+        "queries": [
+          {
+            "queryId": "adversarial-10",
+            "queryHash": "631013b858ae47ab0bc0dd083b1a1fa11c7392d1dc2e01bce2458da1edcd41ce"
+          }
+        ]
+      },
+      {
+        "groupHash": "8b83c7d18a526af0f9d392647d331cb2d3420c222a1cb1ab34f02c4a1ea48e3e",
+        "split": "train",
+        "leakageKeyHashes": [
+          "5ef62a5efc69b29a2620fedd93e5efc8cf81384c88c3f0273829ba96ed374def",
+          "c1796c4ac69a79219a26d407a79eb8130a2d5400b626fa84fdb3252d08dfed14"
+        ],
+        "queries": [
+          {
+            "queryId": "scope-authority-09",
+            "queryHash": "d6a45624ca36db968fbb325f091882632afe108a23a67f96175d02cafcc28586"
+          }
+        ]
+      },
+      {
+        "groupHash": "a69927ad9c7b5f864986f34e556921f9160d2929ddccdfa891bd9d6b1f310c5b",
+        "split": "train",
+        "leakageKeyHashes": [
+          "2e2b58437fc2d75e66199a43658743f4645c0994e578a7fc2af911996aea230b",
+          "67efb500b9d6702481ce42e2a2ff0805fcd20757838ad0b3ef17f8ca594e90b1"
+        ],
+        "queries": [
+          {
+            "queryId": "paraphrase-12",
+            "queryHash": "4daad4775973c34d389bfd353162948a0a7767c51714dd2363cd7e13449d0203"
+          }
+        ]
+      },
+      {
+        "groupHash": "aaa4f00c0d6594e6220b505516400637e0412baf13f110b25f9ffc83930426b5",
+        "split": "train",
+        "leakageKeyHashes": [
+          "34b96982dc1d40578fbb4fadd44087229204cd47bb629b2ee7a4a9f73684bbc1",
+          "84e50a9d3eb13d9d4c5cc37aae97b4df3b06515c8b678434667e98fd14a024d2"
+        ],
+        "queries": [
+          {
+            "queryId": "direct-trigger-14",
+            "queryHash": "673340d09dbbac13cb9a37bb4a5528567f14eeeeb8fd4e1670ab24f171c7fd8e"
+          }
+        ]
+      },
+      {
+        "groupHash": "ab0f335bca77395916cbba141634ec15480cd2b85a4201fa21e5a358f1ef6d22",
+        "split": "test",
+        "leakageKeyHashes": [
+          "715e9e6ce878582adf82734f936c2ab8c73ad0ba7783c36a78a6b58a5521aa6c",
+          "cc28fb90b4900e6421958344c302242755decfb965702823164bca2afe0cd913"
+        ],
+        "queries": [
+          {
+            "queryId": "adversarial-06",
+            "queryHash": "d5341c9c3033fc4dc4b7f7647e8c3d39e512d50fd5bc363b90c4f441ce99552d"
+          }
+        ]
+      },
+      {
+        "groupHash": "b49e1e776f35d22f58bb68637399cf121215724dbbbdd597ff470406af5d4f73",
+        "split": "train",
+        "leakageKeyHashes": [
+          "321a925d7a00fccbead7694f52fd0c1b12d5e9b0e2789b767a26ff4c3fe3dc42",
+          "bdc3be20261f623a775bb9c03a45c71c05d62b4d1d885d0e41b9f0d6c8349da5"
+        ],
+        "queries": [
+          {
+            "queryId": "paraphrase-08",
+            "queryHash": "b545ff1c127fb59dabc75b0bdc2c5a8ff2941415525d570aa0069d7fa8244c14"
+          }
+        ]
+      },
+      {
+        "groupHash": "b574e1a21abed37a45aa146342bfa3f77455a350d10b9d7d9effd554cb9952a7",
+        "split": "dev",
+        "leakageKeyHashes": [
+          "c0c932e42d41aaf349790747ea8086acda5c0b03e954a989a85fa0628894d662",
+          "e99c0607fc30d060fd132c1911e3bce2dadf65a36cb9dceda6fcb073813e3782"
+        ],
+        "queries": [
+          {
+            "queryId": "adversarial-11",
+            "queryHash": "d37343882a8ec04bd84313a9952e3cb28be5fccf98eebcb697c959b0606cf743"
+          }
+        ]
+      },
+      {
+        "groupHash": "b62765323e0e96652a07fa436d1a716543a1ec3b75e75e5c8f6ada1f75a11062",
+        "split": "dev",
+        "leakageKeyHashes": [
+          "49c796d7b7cb76607d758d3c5dcd7f3e2969688cc9c1ea5d20f3bad15a667f79",
+          "60a8c14e4214c9f691922a79d91bb0964522b3c23cb714e2125c06a446093c11"
+        ],
+        "queries": [
+          {
+            "queryId": "scope-authority-15",
+            "queryHash": "60c8807822812be5f3ebf8a406819f7c22b7b1d473ec81e1ea662ea9527c2b69"
+          }
+        ]
+      },
+      {
+        "groupHash": "b70eb06d0e8474376c339ec470c23ebbc4413e7804d7e3b85fb244eaa9dbb7a3",
+        "split": "train",
+        "leakageKeyHashes": [
+          "12ba9bf9c980a0771357a6ac9998fa60e91da74703ecf001c66b50858656ab8e",
+          "64108c976be1596263a17592ea9ab9fbb0d592c2dc23ccf027b95170d032a535"
+        ],
+        "queries": [
+          {
+            "queryId": "direct-trigger-09",
+            "queryHash": "c96061b2835a82613c0a30ad03dbde654d7cae1da13cec1a044bbebd7e859830"
+          }
+        ]
+      },
+      {
+        "groupHash": "b7886cf29ecf863445281fad475697cfa1842155aea9e5a1bb9ee301f162562d",
+        "split": "dev",
+        "leakageKeyHashes": [
+          "4bc552557c51dd7885b3ba252887673e03fa382590cf97b811d44e37d3e6dc81",
+          "dc4ba73e7c537f1bfe4137457f5fa97b4f1a6986d4ee7e381d374ba6b1b8c54a"
+        ],
+        "queries": [
+          {
+            "queryId": "direct-trigger-03",
+            "queryHash": "62953a175d18fae6cfc1e97102673f9dcf6d97fe93127b4b5f527b00292a8898"
+          }
+        ]
+      },
+      {
+        "groupHash": "bd132ada49eecba8b1bcfca6496f905f57b0f4e3dcff4d97fb10f788608c97b5",
+        "split": "train",
+        "leakageKeyHashes": [
+          "11278e8034f3f9649f61b29116a9600ff7885a8e9428b7998a346dfb9e19f070",
+          "206958b3955b812ec4c354fc2cd3867fb01f359c0991102ae41b3d402ba72c6e",
+          "d7234785b2f7b86f4af1072ad6587eb02057cc653dbc6b70eecce13532e997a5"
+        ],
+        "queries": [
+          {
+            "queryId": "direct-trigger-02",
+            "queryHash": "53e6e265d9d44ffb6daa94c956081f5485bcc485a9d4e2b1f3ce8041287c313c"
+          },
+          {
+            "queryId": "scope-authority-01",
+            "queryHash": "aa924343511b2ce7b2b7198fa73a524d98886d1f66e2c1024051d42c6ca3e046"
+          }
+        ]
+      },
+      {
+        "groupHash": "c01db51e9c3fa88a283b472a3487daa8ef9894439495e778cd873902b8e39edd",
+        "split": "test",
+        "leakageKeyHashes": [
+          "826798b9cd5348acba67effec9a540b36e13d0971bd52f94936ba9cef2855746",
+          "d3e27a7eabae05afd8cfaf39e167969cfc460ec8d9b191cc1940077842e91007"
+        ],
+        "queries": [
+          {
+            "queryId": "adversarial-13",
+            "queryHash": "383b2276dae67b790560da3646b2d0a9e75ea31efe48ec726b749159d23f8e63"
+          }
+        ]
+      },
+      {
+        "groupHash": "c2d1832cd00e05fa493c8e27c13a112f3d770628d289b656f4761c4e71f7af88",
+        "split": "train",
+        "leakageKeyHashes": [
+          "25f25b8f67b3e27a1395fe1ceb83058c517295947cdc502b772eab4eafc21e98",
+          "ef2a61b55de8d5a9c36e40535424910e38852c199dfaf721d65eb0e571c4edf3"
+        ],
+        "queries": [
+          {
+            "queryId": "scope-authority-14",
+            "queryHash": "6c5942105fc94b296c78b68c0e277bcc378c3ea10071d833d3a82f1c95f07413"
+          }
+        ]
+      },
+      {
+        "groupHash": "c44caee29357791bae2d3050a0cb2446c8da7e815313396b1a90ac0a016ba535",
+        "split": "test",
+        "leakageKeyHashes": [
+          "786935acc485a5951fea5f5cfa28093571ed450a84f06ee2974327ff998b903c",
+          "9e8000e1ec98b6d6dd7f8e7df25ec96bc9121e546ff8164591b2ca8d167b729f"
+        ],
+        "queries": [
+          {
+            "queryId": "paraphrase-13",
+            "queryHash": "116279742c527eea3653fecd293c25cdddfba09d77fad1c13549f88f1573b7df"
+          }
+        ]
+      },
+      {
+        "groupHash": "c6afc3377080da3d86d794530e63a5399329e2e49ced22ab9d03cbdec1919a41",
+        "split": "test",
+        "leakageKeyHashes": [
+          "43c6d3365958f3a8a9d7d8520605500ef6a5448c1e35e3cf9c713985d38b368d",
+          "62ac5db7141111433247c6dc58c50214f383b9de84a318792bfedc55250d8d60"
+        ],
+        "queries": [
+          {
+            "queryId": "paraphrase-07",
+            "queryHash": "1e7c141c404efaa43dc7b0b7656a9c2fb711a74a8025f614f2ee454db23c8b88"
+          }
+        ]
+      },
+      {
+        "groupHash": "cbf84565a6464faa304e7701c9a2e289b722b06d5f9cd46d9a0fe7e23fdc010d",
+        "split": "train",
+        "leakageKeyHashes": [
+          "2ba5f57cff0ac02f9ab7efd45a17b0f4e627abce77e3a86a73840223e5bea912",
+          "6a672982d953a809b055272bd5f08dcb0e8c89d6d2f139ca14c7cb2f23cae5c9",
+          "e48a76b4b78a376af1ceace8b801b72468ccdeeb363518d16414a61cf60ae678"
+        ],
+        "queries": [
+          {
+            "queryId": "adversarial-05",
+            "queryHash": "f23ce432620cef07221f566dbb2c39d611a287287fc6f75908058e2f3c38f5b4"
+          },
+          {
+            "queryId": "direct-trigger-01",
+            "queryHash": "334f9bc3e20a78e39c83d31d5843bd3daf76e4dbc2d288307fc315de6dd012e6"
+          }
+        ]
+      },
+      {
+        "groupHash": "d55a06a8a2b00a8b30d270cf1b1a8a1ac7b0b52ef0a9aa83e7ee3342102595fe",
+        "split": "dev",
+        "leakageKeyHashes": [
+          "bd28a7675f50642f4efd53e4bd1fcd042ffc11af79712cbb9782d183691097cf",
+          "ee31a433bf9f2c96db6209fd28ddfac78644af7f68beba8f9b65f4ab7dc3f539"
+        ],
+        "queries": [
+          {
+            "queryId": "direct-trigger-11",
+            "queryHash": "14de63554885be7eec04c35396377a7395fbb94fcd63f17473ce7680fe747451"
+          }
+        ]
+      },
+      {
+        "groupHash": "d758f4be65daf1c89ee01d147ef327e5456231aca5c4261b821992ca1cf8f603",
+        "split": "train",
+        "leakageKeyHashes": [
+          "493755cb01a09f3cdeef4b919a35491331fc503e32179c28bb4f699cb51f2c28",
+          "ad646ff897f2379538575e339bdf751e1fae2a4d5a1691112697bb7b410b09e2"
+        ],
+        "queries": [
+          {
+            "queryId": "scope-authority-10",
+            "queryHash": "c0456351e8adbae8a05d863c749d0db3a071f4f0a6855e82afa3026077f4e5af"
+          }
+        ]
+      },
+      {
+        "groupHash": "de9ad04c6763ca9db5e8207d1446267adb4a4b47b1768740a9a5b7fcfb5cee08",
+        "split": "train",
+        "leakageKeyHashes": [
+          "101ef0973388fe22cd01ce8750f353cb2b3b7d9adf56708b33fbfd19b19806b8",
+          "9e3144f4d768add9f3d5658b135b7f0b2bbae99c89d4219563d6e5a25ab8736d"
+        ],
+        "queries": [
+          {
+            "queryId": "direct-trigger-05",
+            "queryHash": "82c1bf90f95d9cf5109504d618847a5c777fee5831fab9704c4649ed1728ddcc"
+          }
+        ]
+      },
+      {
+        "groupHash": "df57db5bc9b7f4b12e838a9ad83869455e0bbf4f4a0245a08766e60b09a9b4d9",
+        "split": "train",
+        "leakageKeyHashes": [
+          "61be6314144e3db28ef98e8fa56efdcf15cfed7375166391825b26552edca748",
+          "776ba52875d65a6e8fc97508e6d12f2d21e70cb670924cdc88536c7c09be5160",
+          "cad14f05ec04a95048665e70e42ec1c47c5e84ab33c61e4778aab412462cd850"
+        ],
+        "queries": [
+          {
+            "queryId": "scope-authority-11",
+            "queryHash": "bba787a2e6d561482ad4fb7a3c234ccadfd0c571fdc3b1916c8b7861522dea23"
+          },
+          {
+            "queryId": "scope-authority-12",
+            "queryHash": "c3a2f25c6f5a0b4e5509a4bbe4a78f56d8e97f8320b72bf135ba59d1062c5430"
+          }
+        ]
+      },
+      {
+        "groupHash": "df7128004836218b8fea7af82f09a4f6e6048a1112a29629ac5caa5de4de5de8",
+        "split": "train",
+        "leakageKeyHashes": [
+          "6618fb15cc83f965bd434edf8511e0b8015dab000c1364706f18c5dea73f7bb0",
+          "9e73e9c2896d5d3ea4f184956ab696229af5b60ee98295b4dfe968c58a678e8b"
+        ],
+        "queries": [
+          {
+            "queryId": "scope-authority-03",
+            "queryHash": "b56d7e84df9a7eea40ead15d869af866784c88b69b6ef5555e94f954d9e60c15"
+          }
+        ]
+      },
+      {
+        "groupHash": "df8a4df6bda0c21323c4c643a85a4d106d82c5236ace8f166db594485a083514",
+        "split": "train",
+        "leakageKeyHashes": [
+          "1ef3e48e404537647ba2bfdcf98cd53211b5b91a7f0a6e73fc85a4f3976a9d2e",
+          "58041959f5cdae6a5c53f2ba5ce9d2ce3b4c35420e15a5014c740f27c63fc84c",
+          "85226bbdb0197d0cf297d999d86790332ffa6ee980b4418e192d13f6b289226a"
+        ],
+        "queries": [
+          {
+            "queryId": "adversarial-08",
+            "queryHash": "44cd6edaa011239afe612d682f3165b683874da11e861faf455febeba0628049"
+          },
+          {
+            "queryId": "adversarial-15",
+            "queryHash": "c185b1c77b7368d376f327fdfda638a5f3e6ca3a866e548e2f2c2e1ce9dafa64"
+          }
+        ]
+      },
+      {
+        "groupHash": "e4697dd3fa7367e81229ba7dfac63eee648281da8aadd5a5222955f3c6931c25",
+        "split": "test",
+        "leakageKeyHashes": [
+          "1e36bf81bb1de8b2ac52f049786e91af53a28cbf42b5f101e43f5e4b581fd561",
+          "759fdd0a5c5048e41c5e173577e6021f64f6340390ad8debe777d1969168e898"
+        ],
+        "queries": [
+          {
+            "queryId": "direct-trigger-13",
+            "queryHash": "d9a6e05cc38c4246bd6249f579e2946cb56571618105fc5f9ff76b3ddfd5b4e8"
+          }
+        ]
+      },
+      {
+        "groupHash": "e7364425636cfef46f1de463b1ee9680cb7a7f618b83cb5c04ab88eec2eddee9",
+        "split": "train",
+        "leakageKeyHashes": [
+          "1043f06f72ea1b6f17b23982ba9c298c33bfb0e4e250b6260d73eabb1de069b0",
+          "1e6f6e62bb544d185a1cb920069fbe74e46534ef19228e23723a285af96f2223",
+          "1ff96d0f677a9d606024623a96ed9d1f93656d16875722948a0505ca1d3db085",
+          "7952b680c88b3d12a52d125c197ca3fd2d8343575d5b3a05171b8d2343661af6"
+        ],
+        "queries": [
+          {
+            "queryId": "adversarial-07",
+            "queryHash": "96b80247152528868a84a228f53746c051f47394ac9af778acea5c0d52126edb"
+          },
+          {
+            "queryId": "adversarial-14",
+            "queryHash": "be5ce65922dfefd29874c6abb64f6842fc32eb34a3334e4f1a71fd0ed92b188e"
+          },
+          {
+            "queryId": "scope-authority-06",
+            "queryHash": "f19e1e467e833d573d7cbe20b780546447fbd13de93ac64ae4b45b64c91f262e"
+          }
+        ]
+      },
+      {
+        "groupHash": "e7640bd0c3c8635922360ea994296e4b6aed1ec89a568972baf96d80a578dbba",
+        "split": "dev",
+        "leakageKeyHashes": [
+          "6ffd41a7a5bc188ac0de96378a228965df0444d75534b271af24342fe2a3fc9a",
+          "99454e1908ad26296f6e2000f9c416e402fa0e932c37caa9eb99bbee67ef6662"
+        ],
+        "queries": [
+          {
+            "queryId": "paraphrase-05",
+            "queryHash": "ad0c8debf4c152ada8448d3fb5eb7f2e237979d4fb934f323e66a6aa47bf7cd9"
+          }
+        ]
+      },
+      {
+        "groupHash": "eef622bb4ae5641b2800e26cb3aca791f399a0b0880b868288b983a0d8f4462c",
+        "split": "test",
+        "leakageKeyHashes": [
+          "8fc4cb33b3983f33e1df1fabd00e61d2d6cd34ec76c3e09ca8ff9eb09e353b90",
+          "d61e4f92951f7948f14e663db4f620b4a5edf87fb531a25ced3f8789528ea28f"
+        ],
+        "queries": [
+          {
+            "queryId": "paraphrase-01",
+            "queryHash": "96cd80d6ef44a16c9b493d2f1af3f9134918178da1afcc76fbebc99428b193a5"
+          }
+        ]
+      },
+      {
+        "groupHash": "f0c610ff43e047859bdd3440bb395da30adffacf6e7b2fb42546cb30c3f09856",
+        "split": "dev",
+        "leakageKeyHashes": [
+          "5f383cdf421b339606709c918ece8d179ddc303ce17522f5d1942319c3c1c852",
+          "fe03fcba452addcde8c1b70956e67bc536e67e5f91afac39b72bcbbc7d59741a"
+        ],
+        "queries": [
+          {
+            "queryId": "paraphrase-09",
+            "queryHash": "7b288886e86a6607292358634d8752466a14a0243c16f712e6e00dd0447d9a7f"
+          }
+        ]
+      },
+      {
+        "groupHash": "fb90abcb52ebe42ac15ded85cfd4219464a25ff99f91657181f182e89f8a7b0b",
+        "split": "train",
+        "leakageKeyHashes": [
+          "e1554acb30821d13a4d8c08db0f7f7809c19d678d6b46a0d909e433342a01b45",
+          "e513371dff134030d65ef726770382110bf2016a393c3a9e25dc8e742a1a5fb8"
+        ],
+        "queries": [
+          {
+            "queryId": "paraphrase-04",
+            "queryHash": "4d2b941cbc5a4165082219fe523aab81dd4a65bf6cf77b78211629793e5d2324"
+          }
+        ]
+      }
+    ],
+    "assignmentHash": "c40a537b6692708d43e14305079f5fa66afcc13080289d98d9840a396b0bd9ed"
+  },
+  "corpusHash": "2e5091e02479e1127766598084a4a0217826d11ea9a2fa9bb2f45102059283cf"
+}

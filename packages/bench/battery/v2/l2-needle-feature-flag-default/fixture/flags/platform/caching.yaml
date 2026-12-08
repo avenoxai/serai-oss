@@ -1,0 +1,17 @@
+flags:
+  platform.write_through_cache:
+    enabled: false
+    ttl_seconds: 30
+    owner: platform
+  platform.config_cache:
+    enabled: true
+    ttl_seconds: 120
+    owner: platform
+  platform.session_cache:
+    enabled: true
+    ttl_seconds: 60
+    owner: platform
+  platform.write_back_cache:
+    enabled: true
+    ttl_seconds: 30
+    owner: platform

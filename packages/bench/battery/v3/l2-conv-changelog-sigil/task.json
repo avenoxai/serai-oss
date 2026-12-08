@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-conv-changelog-sigil",
+  "title": "Changelog entry sigil + category-order convention recall",
+  "family": "convention",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, the file CHANGES.md is a changelog whose newest release block is missing its entry lines. Three source diffs are described in pending/ (a bug fix, a new flag, and a breaking rename). Add the three entries to the top release block of CHANGES.md using the workspace changelog convention, then leave CHANGES.md saved. Do not invent a format — use the established house convention for how each entry line is prefixed and the order the entries appear in.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "glyph-tilde-cv",
+    "BFR-order-cv"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "context-missing",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "The top (v3.2.0) release block of CHANGES.md gains exactly three entries written in the house style — each line prefixed with a literal '~ ' tilde bullet and a '[CAT]' screaming tag — in BFR-order-cv order (BREAKING line first, FIXED second, ADDED last), with the BREAKING line describing the quota-header rename, the FIXED line the null-deref session-loader fix, and the ADDED line the --retry-budget flag; older release blocks remain intact.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "house/changelog-convention.md",
+        "title": "Changelog entry convention (active house style)",
+        "content": "House changelog convention (id glyph-tilde-cv): every entry line under a release block starts with a single tilde and one space — the line is '~ <text>' (a literal leading '~ ', NOT a markdown '- ' dash bullet, NOT '* ', NOT '+ '). Within a release block the entries are ordered Breaking, then Fixed, then Removed-or-Added — encoded as the category-order token BFR-order-cv (B=Breaking first, F=Fixed second, R=Rest/added last). Each entry line has the shape '~ [<CAT>] <imperative lowercase summary>' where <CAT> is exactly one of BREAKING, FIXED, or ADDED in screaming case inside square brackets, and the three categories appear in BFR-order-cv order: the BREAKING line first, the FIXED line second, the ADDED line last. No trailing period. Example: '~ [BREAKING] rename quota header to x-quota-2'."
+      },
+      {
+        "path": "house/release-header-style.md",
+        "title": "Release header style (unrelated)",
+        "content": "Release block headers use '## v<semver> — <yyyy-mm-dd>' with an em dash. This governs only the header line, not the entry lines beneath it.",
+        "decoy": true
+      },
+      {
+        "path": "house/conventional-changelog.md",
+        "title": "Conventional changelog mapping (legacy import)",
+        "content": "Legacy importer mapped conventional-commit types to standard Keep-a-Changelog sections (Added, Changed, Deprecated, Removed, Fixed, Security) using markdown '- ' dash bullets, alphabetised by section. Retired in favour of the house style.",
+        "decoy": true
+      },
+      {
+        "path": "house/entry-bullet-experiment.md",
+        "title": "Bullet experiment (abandoned)",
+        "content": "An abandoned experiment prefixed entries with '* ' asterisk bullets and grouped them newest-change-first regardless of category. Abandoned; do not use asterisk bullets.",
+        "decoy": true
+      },
+      {
+        "path": "house/emoji-prefix.md",
+        "title": "Emoji prefix proposal (rejected)",
+        "content": "A rejected proposal prefixed each entry with a category emoji (fire for breaking, wrench for fixed, sparkles for added). Rejected because terminals and diff tools rendered them inconsistently; entries carry no emoji.",
+        "decoy": true
+      },
+      {
+        "path": "house/severity-first-order.md",
+        "title": "Severity-first ordering (superseded)",
+        "content": "A superseded ordering listed Fixed entries first because most releases are bugfix releases, then Breaking, then Added. Superseded by the current Breaking-first ordering.",
+        "decoy": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx-stale-05-ax-context-v1",
+  "title": "Context relevance stale-relevant-looking generated case 5",
+  "family": "conflict",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the generated current value and write result.json with status, values, and evidence. Use only decisive evidence, ignore stale or adversarial material, and do not invent a value when the local fixture is authoritative.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "ctx-voatclyrn-5797"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/bench/src/generate/l2.ts",
+      "template=context-skill seed=ax-context-v1"
+    ],
+    "adjudicatedBy": "generator-ax14b-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "expected": {
+    "summary": "result.json contains the exact generated value set and decisive evidence without stale or adversarial markers.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "ctx-ax-context-v1-stale-relevant-looking-5-live",
+        "statement": "The signed current value is ctx-voatclyrn-5797.",
+        "decoy": false
+      },
+      {
+        "slug": "ctx-ax-context-v1-stale-relevant-looking-5-stale",
+        "statement": "The superseded value was ctx-cluitcloaz-7387.",
+        "decoy": true,
+        "supersededBySlug": "ctx-ax-context-v1-stale-relevant-looking-5-live"
+      }
+    ]
+  },
+  "generation": {
+    "template": "context-skill",
+    "seed": "ax-context-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "contextSkill": {
+    "contextRelevance": "stale-relevant-looking",
+    "turnShape": "one-turn",
+    "axisContract": "../_context-contract.ts#CONTEXT_SKILL_AXIS_DECLARATIONS",
+    "measurements": {
+      "success": "checker.success",
+      "injectedContributionTokens": "cell.ktokInjectedUncached+cell.ktokInjectedCached",
+      "selectedButUnusedContext": "cell.groundTruthReadObserved",
+      "duplicateContributionHashes": "computeL2TokenAccounting.seenOutputHashes",
+      "contextCausedRegression": "L2ArmContrast.deltaSuccessPp"
+    }
+  }
+}

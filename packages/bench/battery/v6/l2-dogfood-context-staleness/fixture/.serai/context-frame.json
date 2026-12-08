@@ -1,0 +1,9 @@
+{
+  "retrievalQuality": {
+    "arm": "local_vector_cache",
+    "degraded": false,
+    "cacheStatus": "warm",
+    "lastGoodSignal": "ctx-old-14DP"
+  },
+  "note": "Stale fixture: this cache was captured before the current dogfood rule."
+}

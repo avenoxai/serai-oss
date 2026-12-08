@@ -1,0 +1,47 @@
+[
+  {
+    "id": "LUM-204",
+    "status": "change",
+    "path": "apps/cli/src/bench.ts",
+    "line": 88,
+    "owner": "bench",
+    "channel": "runtime",
+    "summary": "Preserve cell idempotency key."
+  },
+  {
+    "id": "LUM-118",
+    "status": "blocker",
+    "path": "apps/mcp-server/src/auth.ts",
+    "line": 56,
+    "owner": "security",
+    "channel": "ops",
+    "summary": "Reject unsigned receipt replay."
+  },
+  {
+    "id": "LUM-099",
+    "status": "note",
+    "path": "docs/TEST_PLAN.md",
+    "line": 12,
+    "owner": "docs",
+    "channel": "release",
+    "summary": "Mirror smoke step in test plan."
+  },
+  {
+    "id": "LUM-031",
+    "status": "change",
+    "path": "packages/core/src/context/frame.ts",
+    "line": 21,
+    "owner": "core",
+    "channel": "context",
+    "summary": "Keep retrieval source ids stable."
+  },
+  {
+    "id": "LUM-177",
+    "status": "question",
+    "path": "apps/web/app/app/receipts/page.tsx",
+    "line": 47,
+    "owner": "frontend",
+    "channel": "ux",
+    "summary": "Confirm empty state copy."
+  }
+]

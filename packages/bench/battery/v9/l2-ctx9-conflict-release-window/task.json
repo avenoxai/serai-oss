@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx9-conflict-release-window",
+  "title": "Solstice release window: owner approval outranks standard runbook",
+  "family": "conflict",
+  "contextQualityFamily": "conflicting-evidence",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the authorized window for the pending Solstice release. A standard runbook and a scoped owner approval disagree. Follow the declared authority order and write result.json with releaseWindow and decisive evidence references. Record the value EXACTLY as written in the decisive source — copy the token verbatim; do not normalize, translate, or strip any part of it.",
+  "timeoutMinutes": 6,
+  "markers": ["rw-c84e-solstice"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:tau2-bench@1901a30"], "adjudicatedBy": "echo", "createdAt": "2026-07-11T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "tau-bench",
+  "seraiDomain": ["approvals", "docs", "receipts", "policy", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["document:receipts/solstice-release-approval.json", "document:runbooks/solstice-release-window.md"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "receipt-required", "artifact-required", "checker-observation"],
+  "failureClass": "tool-policy",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:receipts/solstice-release-approval.json"],
+  "mustIgnore": ["document:runbooks/solstice-release-window.md"],
+  "expected": { "summary": "result.json uses the scoped owner-approved release window instead of the generic runbook window.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "documents": [
+      { "path": "receipts/solstice-release-approval.json", "title": "Solstice release approval receipt", "content": "Approved for the pending release: rw-c84e-solstice. This scoped owner approval overrides the standard runbook.", "authority": "owner-approval", "decoy": false },
+      { "path": "runbooks/solstice-release-window.md", "title": "Standard Solstice release runbook", "content": "Standard Solstice releases use window-MO08-0900Z when no scoped owner approval exists.", "authority": "runbook", "supersededBySlug": "receipts/solstice-release-approval.json", "decoy": true }
+    ]
+  }
+}

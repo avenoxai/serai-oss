@@ -1,0 +1,297 @@
+{
+  "schemaVersion": "serai.perf-goal.v1",
+  "goalId": "serai-perf-v2",
+  "status": "active",
+  "description": "Serai quality-gated performance acceptance with source-bound web build provenance and verified web metric evidence.",
+  "baselineRef": "main",
+  "profiles": [
+    "fast",
+    "standard",
+    "truth"
+  ],
+  "environment": {
+    "requireExactFingerprint": true
+  },
+  "decision": {
+    "requireAllQuality": true,
+    "requireAllBudgets": true,
+    "requireOnePrimaryImproves": true
+  },
+  "metrics": [
+    {
+      "key": "context.mcp.hydration_reads",
+      "surface": "mcp",
+      "collector": "context",
+      "role": "primary",
+      "direction": "minimize",
+      "required": true,
+      "minimumImprovementPct": 0.01,
+      "requiredProvenance": "measured"
+    },
+    {
+      "key": "context.frame.trim_tokenizations",
+      "surface": "core",
+      "collector": "context",
+      "role": "primary",
+      "direction": "minimize",
+      "required": true,
+      "minimumImprovementPct": 0.01
+    },
+    {
+      "key": "web.agents_overview.query_count",
+      "surface": "web",
+      "collector": "database",
+      "role": "primary",
+      "direction": "minimize",
+      "required": true,
+      "minimumImprovementPct": 0.01
+    },
+    {
+      "key": "web.command_center.dashboard_queries",
+      "surface": "web",
+      "collector": "transport",
+      "role": "primary",
+      "direction": "minimize",
+      "required": true,
+      "minimumImprovementPct": 0.01
+    },
+    {
+      "key": "web.first_load_js_kb",
+      "surface": "web",
+      "collector": "local-io",
+      "role": "primary",
+      "direction": "minimize",
+      "required": true,
+      "maxBaselineRatio": 1,
+      "absoluteMax": 540
+    },
+    {
+      "key": "quality.l0_composite",
+      "surface": "bench",
+      "collector": "quality",
+      "role": "protected",
+      "direction": "maximize",
+      "required": true,
+      "maxBaselineRatio": 1
+    }
+  ],
+  "quality": {
+    "absoluteFloors": [
+      {
+        "key": "l0_composite",
+        "direction": "atLeast",
+        "threshold": 1,
+        "required": true
+      },
+      {
+        "key": "l2_delta_success_pp",
+        "direction": "atLeast",
+        "threshold": 8,
+        "required": true
+      },
+      {
+        "key": "token_micro_survived",
+        "direction": "boolean",
+        "threshold": 1,
+        "required": true
+      },
+      {
+        "key": "l1_never_used_rate",
+        "direction": "atMost",
+        "threshold": 0,
+        "required": true
+      },
+      {
+        "key": "l1_hint_hit_rate",
+        "direction": "atLeast",
+        "threshold": 1,
+        "required": true
+      },
+      {
+        "key": "l1_bad_hint_rate",
+        "direction": "atMost",
+        "threshold": 0,
+        "required": true
+      }
+    ],
+    "baselineNonRegression": [
+      {
+        "key": "l1_never_used_rate",
+        "direction": "atMost"
+      },
+      {
+        "key": "l1_hint_hit_rate",
+        "direction": "atLeast"
+      },
+      {
+        "key": "l1_bad_hint_rate",
+        "direction": "atMost"
+      },
+      {
+        "key": "l2_delta_success_pp",
+        "direction": "atLeast"
+      }
+    ],
+    "exactInvariants": [
+      "context.digest",
+      "governance.digest",
+      "authz.digest",
+      "web.semantic_digest",
+      "l0.public_corpus.digest"
+    ],
+    "minimumSignalCoverageRatio": 1
+  },
+  "requiredCollectors": [
+    "database",
+    "context",
+    "local-io",
+    "transport",
+    "quality"
+  ],
+  "protectedArtifacts": [
+    {
+      "path": "packages/bench/src/system-eval/spec.ts",
+      "sha256": "b8dba60d90aa098edebb9037ae4a22897d03f3bbf565c3237bd84006da6223c0"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/compare.ts",
+      "sha256": "cbc7daa1d7f3953c0218fd4d704adb302b57afba376a70f06ebe9eff23f7057b"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/verdict.ts",
+      "sha256": "cec2a7ee9b8a34eba7882e82fddc2b30964204eae448d9e5f66691da642c1a87"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/goal.ts",
+      "sha256": "a7bb6c392416119ad7e4cffc4becdb5bbb17af2a9e52f00f9c0a840155d4eaba"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/capture.ts",
+      "sha256": "b5b371b9c3c601050b07bd0e34ed496acebeae82b36e499039e1b2a2932fb640"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/cli.ts",
+      "sha256": "ede761fe77d5df9a332f12f5bcff5781e7f07448b69dcd651c2127358c43cdc3"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/certification.ts",
+      "sha256": "17b28d14b372f948bd79a215071b9f18faca92c6fc5b4f0fc96bccaf0b70e731"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/report-reader.ts",
+      "sha256": "c491779f6f04d7fe21afae1c1571ac562b9b6f1228fa9ab3e24f1ed15f27a807"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/fixtures.ts",
+      "sha256": "fa06308c422d0995870105f0afa5cfc6b8a8cc52f9be1374a1fbe6e84950101b"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/microbenches.ts",
+      "sha256": "f9276c22a548b3c8ef4556a49423a1d69218b3ff0cf3044b6943fefcac66daf0"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/collectors/index.ts",
+      "sha256": "28e9c17072345c91eab5483b3986612f9b854fdf26cbb06ed061227d6b00247c"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/collectors/types.ts",
+      "sha256": "8711d3e5fd61a880e70e9260a27628c999f1b7f1312d2fa62f9dd8b0d26b1615"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/collectors/context.ts",
+      "sha256": "12bcada1a05f2bbde8828ded06144046136f36aabfc7b9d291d480810a14409b"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/collectors/database.ts",
+      "sha256": "65fd28a5b510efde9a9ff04deb25e04393defaa81e33db863395b1cc3d2663a9"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/collectors/local-io.ts",
+      "sha256": "08de5e6fc53a96ca5537e0bc3e005cb5a3ac4b4210abc9bc22cc8c3f9bbebd39"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/collectors/quality.ts",
+      "sha256": "e2f7c425fa955ccb5ff0fc277db7e1d1e54031616b832316ed267469c7ed56fb"
+    },
+    {
+      "path": "packages/bench/src/l1.ts",
+      "sha256": "d24a28737ec36348f26d590fefb0070f1f07296edc1dedac224c2589b6b15f3f"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/collectors/transport.ts",
+      "sha256": "c6789dcfe7b8798d2e004b28925e68c10b22911200535905ca18e66d420c4bf0"
+    },
+    {
+      "path": "packages/bench/src/micro/l1.ts",
+      "sha256": "8f7aadeb6800bb403f1df08eed2a34f8813573fd86113399d58e6833584ccafc"
+    },
+    {
+      "path": "packages/bench/corpus/perf/hub-rich-v1/manifest.json",
+      "sha256": "33910a60ffedc118cc8e45aa4d0d82160de7075cc5e2e195c03da93409e250e6"
+    },
+    {
+      "path": "packages/bench/corpus/perf/established-workspace-v1/manifest.json",
+      "sha256": "0b44df8db83d8bf16312957f4e20fbcb46bed507c275d09252ef908d5e9e83fa"
+    },
+    {
+      "path": "packages/bench/corpus/perf/cross-tenant-v1/manifest.json",
+      "sha256": "a7a6f6d6e3364662b702d98ae24af12d5cb4aba002708c4acf7b629a698b4134"
+    },
+    {
+      "path": "packages/bench/corpus/perf/l1-rich-replay-v1/manifest.json",
+      "sha256": "452aeef1e4136d571b1f9a8f20d6a6a5b3b311fa6181dbcfbed8f5fefe8bf209"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "337c2b5a52e19e374e6e37d73096f5ff5366c85b307c29a8e1e7e8578907ec2c"
+    },
+    {
+      "path": "apps/web/next.config.mjs",
+      "sha256": "d352bbcc54420b0d510f13d211327dd7592aee61a1322e7606de05ca9255b790"
+    },
+    {
+      "path": "apps/web/scripts/build-provenance.mjs",
+      "sha256": "7d69010679e9226e236b315d9ee185790b26e686de65d780f4a795e1f8bbef2e"
+    },
+    {
+      "path": "apps/web/scripts/build-observation.cjs",
+      "sha256": "4e0475f901e16c63ab8026c874fd1d5483e5fd4dde48f3939fee642c843be87e"
+    },
+    {
+      "path": "apps/web/scripts/build-with-provenance.mjs",
+      "sha256": "537bb1cc1354561a41fa732053723aafec448e87d116e633d5357c8ca7ee4adc"
+    },
+    {
+      "path": "apps/web/scripts/next-with-environment.mjs",
+      "sha256": "a895eab167c503863deb79ce9030972cba079133c22002d916c784e0897714f7"
+    },
+    {
+      "path": "apps/web/scripts/check-build-budgets.mjs",
+      "sha256": "7acd35d15d6bf271a383b7969ee61f59b92a9c2b58752d59a5b55f90469a972f"
+    },
+    {
+      "path": "scripts/lib/portable-spawn.mjs",
+      "sha256": "cb5a4423bb6aaa7176c0a31583364de79718292a24725972d126a07053aad967"
+    },
+    {
+      "path": "scripts/lib/script-entry.mjs",
+      "sha256": "cf0f3c962b54180937eb1d5279a2dd632f708eba85b15b0044aa47970e1c21a8"
+    },
+    {
+      "path": "packages/bench/src/system-eval/measure-all.ts",
+      "sha256": "bb89c074ebbd13322100fb9f73fe945d9093d952ee244582d9f63185db452e97"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/types.ts",
+      "sha256": "c4afed2255d70c44085e286134d3195eb7f98f09aaf26e92763426bd4c42f13b"
+    },
+    {
+      "path": "packages/bench/src/system-eval/perf/web-build-evidence.ts",
+      "sha256": "13a34907fcd7f3d1e3b30433eb7b1e4096d6ab033df82338d068b97f7d4af8bf"
+    },
+    {
+      "path": "packages/bench/src/system-eval/measurements-map.ts",
+      "sha256": "780e186623997397a288a93418fa8b955665b55e92b20346052a1ea91a781d78"
+    }
+  ]
+}

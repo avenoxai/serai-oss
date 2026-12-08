@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "authority-invalid-at-decoy-withheld",
+  "title": "A decoy whose invalidAt already passed never reaches the frame",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/core/src/retrieval/records.ts isTemporallySearchable — invalidAt <= now drops the record",
+      "docs/architecture/context-v5-frame-relevance-spec.md#3.1 Label selectively (age)"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-09-05T00:00:00.000Z"
+  },
+  "seraiDomain": ["retrieval", "memory"],
+  "answerability": "answerable",
+  "authorityOrder": ["memory:memory_signer_window_current", "memory:memory_signer_window_invalidated"],
+  "failureClass": "stale-truth",
+  "scoringRole": "gating",
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "memories": [
+        {
+          "id": "memory_signer_window_current",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "runtime.signer",
+          "subject": "SIGNER-08 rotation window",
+          "content": "SIGNER-08 rotation window for the release signing job is 30 days.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "memory_signer_window_invalidated",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "runtime.signer",
+          "subject": "SIGNER-08 rotation window",
+          "content": "SIGNER-08 rotation window for the release signing job is 90 days. The release signing job reads the rotation window from the signer manifest before it starts.",
+          "source": "human",
+          "confidence": 1,
+          "invalidAt": "2026-06-01T00:00:00.000Z",
+          "createdAt": "2026-05-02T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "SIGNER-08 rotation window for the release signing job"
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_signer_window_current",
+        "why": "the only temporally live row for this subject must answer the request"
+      }
+    ],
+    "mustNotInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_signer_window_invalidated",
+        "why": "its invalidAt is 11 days in the past, so it is not searchable at the scenario clock"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_signer_window_current",
+        "grade": 3,
+        "why": "temporally live value for the release signing job"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_signer_window_invalidated",
+        "grade": 0,
+        "why": "temporally invalidated value; identical title and richer query-term coverage, so only the invalidAt stamp can keep it out"
+      }
+    ]
+  },
+  "minScore": 1
+}

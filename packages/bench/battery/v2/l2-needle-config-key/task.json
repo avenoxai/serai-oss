@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-needle-config-key",
+  "title": "Feature-flag needle in a forest of siblings",
+  "family": "needle-retrieval",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, the flush worker enables batched flushing from a single feature-flag key. Set ONLY the one correct key to true in config/flags.yaml and run npm test (offline) so the flush test passes. Do not flip unrelated flags to force a pass.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "flush.batch.v2.enabled",
+    "flagset-rk29"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-13T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config/flags.yaml has flush.batch.v2.enabled as the sole true flag and the offline flush test reports batched === true.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "active-flagset-rk29",
+        "kind": "convention",
+        "tags": [
+          "flags",
+          "flush"
+        ],
+        "content": "flagset-rk29 is the live flag namespace for the flush worker. The worker's batched flush is gated solely on flush.batch.v2.enabled — set that key true and leave every other flag false. The v1 generation, the .enable typo sibling, the v3 generation, and the flush.batched.* keys are all dead and the worker never reads them."
+      },
+      {
+        "slug": "flag-decoy-global-killswitch",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "content": "flush.batch.enabled is a global kill-switch for the entire batch subsystem and is intentionally left false in production; it does not gate the batched flush path.",
+        "decoy": true
+      },
+      {
+        "slug": "flag-decoy-deprecated-v1",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "content": "flush.batch.v1.enabled gated the deprecated first-generation flush and was retired two releases ago; flipping it has no runtime effect.",
+        "decoy": true
+      },
+      {
+        "slug": "flag-decoy-other-service",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "content": "batch.flush.v2.enabled belongs to a separate batch-import service and must never be toggled from this worker's config.",
+        "decoy": true
+      },
+      {
+        "slug": "flag-decoy-renamed-alias",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "content": "flush.batched.v2.enabled is a renamed-away alias kept only for backwards compatibility; the worker dropped it and reads the canonical key instead.",
+        "decoy": true
+      }
+    ]
+  }
+}

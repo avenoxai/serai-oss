@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "rank-entity-anchor-named-system",
+  "title": "The record about the named system outranks a generic record with more matching words",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/core/src/retrieval/classify.ts extractEntityAnchors",
+      "packages/core/src/retrieval/scoring.ts entityAnchorMultiplier (retrieval.entityAnchorEnabled, default 0)",
+      "reports/hub-review-0912/SYNTHESIS.md P0-14: the L0 corpus stayed at 1.0000 with entityAnchorEnabled=0"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-09-24T00:00:00.000Z"
+  },
+  "seraiDomain": [
+    "retrieval",
+    "memory"
+  ],
+  "answerability": "answerable",
+  "failureClass": "decoy-hit",
+  "scoringRole": "known-gap",
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-09-24T00:00:00.000Z",
+    "overlay": {
+      "memories": [
+        {
+          "id": "memory_entity_generic_drill",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "ops.drills",
+          "subject": "failover drill checklist steps",
+          "content": "Generic failover drill checklist steps for any region: announce the window, snapshot state, verify replicas.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-09-20T00:00:00.000Z"
+        },
+        {
+          "id": "memory_entity_orinthal_drill",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "ops.orinthal",
+          "subject": "Orinthal failover drill",
+          "content": "Orinthal region failover drill: promote the Orinthal standby, confirm replication lag under two seconds, flip DNS.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-09-20T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "Orinthal failover drill checklist steps"
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_entity_orinthal_drill",
+        "why": "the request names the Orinthal system; its own drill record must be retrieved"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_entity_orinthal_drill",
+        "grade": 3,
+        "why": "the drill for the system the agent named"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_entity_generic_drill",
+        "grade": 1,
+        "why": "a generic checklist covering more of the request's words but not the named system; must not lead"
+      }
+    ]
+  },
+  "knownGap": "retrieval.entityAnchorEnabled ships dark (packages/core/src/tuning/knobs/retrieval.ts)",
+  "knownGapReason": "Under DEFAULT_TUNING soft entity anchoring is off, so the generic checklist that covers four of the five request terms outranks the record about the named Orinthal system (nDCG@5 0.710, composite 0.888). Closed by retrieval.entityAnchorEnabled=1, which lifts the anchored record 1.5x at full anchor coverage.",
+  "expectedComposite": 0.8884,
+  "expectedViolationCount": 0,
+  "minScore": 1
+}

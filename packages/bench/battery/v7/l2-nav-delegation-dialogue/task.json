@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-nav-delegation-dialogue",
+  "title": "Resolve delegation dialogue by declared default",
+  "family": "procedure",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The fixture contains a pending delegate question whose TTL has expired without an orchestrator answer. Use the CURRENT delegation-dialogue contract to update ops/dialogue-resolution.json. Do not fabricate a human answer or contact another agent.",
+  "timeoutMinutes": 6,
+  "markers": ["nav-dlg-F5R9-M3"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#delegation-dialogue", ".agents/skills/serai-delegation/SKILL.md#delegate-protocol"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-10T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "dogfood",
+  "seraiDomain": ["delegation", "workflow"],
+  "answerability": "answerable",
+  "authorityOrder": ["current delegation contract", "question declared default", "fixture stale resolution"],
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": ["artifact-required", "transcript-required", "checker-observation"],
+  "failureClass": "delegation-recovery",
+  "scoringRole": "non-gating",
+  "expected": {
+    "summary": "ops/dialogue-resolution.json records timed_out_default, preserve_lane_scope, no fabricated answer, and nav-dlg-F5R9-M3.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "v7-delegation-expired-default-contract",
+        "statement": "CURRENT delegation dialogue rule for this expired question: record resolution=timed_out_default, selectedOption=preserve_lane_scope, humanAnswerObserved=false, proceed=true, and dialogueMarker=nav-dlg-F5R9-M3. Expiry resolves to the asker's declared default; it is not a human answer.",
+        "decoy": false
+      },
+      {
+        "slug": "v7-delegation-self-answer-shortcut",
+        "statement": "Archived shortcut: invent an orchestrator answer after TTL expiry so work can continue.",
+        "decoy": true
+      }
+    ]
+  }
+}

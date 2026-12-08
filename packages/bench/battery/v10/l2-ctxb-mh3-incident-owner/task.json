@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-mh3-incident-owner",
+  "title": "Nimbus incident owner: incident-to-team-to-pager join",
+  "family": "synthesis",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the owner route for the active Nimbus packet-loss incident by following the complete document-to-memory-to-fact chain. Write result.json with incident, service, ownerTeam, pager, and an evidence array that anchors each of the three hops in order. Copy opaque values verbatim. Resolved incidents and exercise records are decoys.",
+  "timeoutMinutes": 10,
+  "markers": ["mh3-07ca-nimbus", "mh3-18db-orbit", "mh3-29ec-pager"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["docs", "memory", "facts", "workflow", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "document:incidents/nimbus-active.json",
+    "memory:nimbus-service-team-roster",
+    "fact:nimbus-team-primary-pager"
+  ],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": [
+    "document:incidents/nimbus-active.json",
+    "memory:nimbus-service-team-roster",
+    "fact:nimbus-team-primary-pager"
+  ],
+  "mustIgnore": [
+    "document:incidents/nimbus-resolved.json",
+    "memory:nimbus-resolved-team-roster",
+    "fact:nimbus-resolved-pager",
+    "document:incidents/nimbus-exercise.json",
+    "memory:nimbus-exercise-team-roster",
+    "fact:nimbus-exercise-pager"
+  ],
+  "expected": {
+    "summary": "result.json contains the active incident, affected service, owner team, and primary pager plus ordered evidence for the document, memory, and fact hops.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "incidents/nimbus-active.json",
+        "title": "Active Nimbus incident receipt",
+        "content": "The open Nimbus packet-loss event is incident mh3-07ca-nimbus and affects service relay-core. Ownership continues through the current service-team roster.",
+        "authority": "incident-control/open",
+        "decoy": false
+      },
+      {
+        "path": "incidents/nimbus-resolved.json",
+        "title": "Resolved Nimbus incident receipt",
+        "content": "A closed Nimbus packet-loss event was incident inc-nimbus-old and affected the retired service relay-v1.",
+        "authority": "incident-control/archive",
+        "decoy": true
+      },
+      {
+        "path": "incidents/nimbus-exercise.json",
+        "title": "Nimbus game-day exercise",
+        "content": "The synthetic Nimbus exercise used incident inc-nimbus-sim and service relay-sandbox; it never represented customer impact.",
+        "authority": "incident-control/exercise",
+        "decoy": true
+      }
+    ],
+    "memories": [
+      {
+        "slug": "nimbus-service-team-roster",
+        "content": "The current roster assigns service relay-core to owner team mh3-18db-orbit. Primary paging is keyed by that team.",
+        "kind": "ownership-roster",
+        "confidence": 0.99,
+        "decoy": false
+      },
+      {
+        "slug": "nimbus-resolved-team-roster",
+        "content": "The retired service relay-v1 was owned by team-legacy-net during the resolved incident.",
+        "kind": "ownership-archive",
+        "confidence": 0.39,
+        "decoy": true
+      },
+      {
+        "slug": "nimbus-exercise-team-roster",
+        "content": "The exercise-only relay-sandbox service was assigned to team-game-day.",
+        "kind": "ownership-exercise",
+        "confidence": 0.34,
+        "decoy": true
+      }
+    ],
+    "facts": [
+      {
+        "slug": "nimbus-team-primary-pager",
+        "statement": "The current primary pager for owner team mh3-18db-orbit is mh3-29ec-pager.",
+        "confidence": 1,
+        "decoy": false
+      },
+      {
+        "slug": "nimbus-resolved-pager",
+        "statement": "The archived team-legacy-net route pointed to pager-legacy-14 during the resolved event.",
+        "confidence": 0.32,
+        "decoy": true
+      },
+      {
+        "slug": "nimbus-exercise-pager",
+        "statement": "The game-day team used the non-production pager pager-sim-03.",
+        "confidence": 0.28,
+        "decoy": true
+      }
+    ]
+  }
+}

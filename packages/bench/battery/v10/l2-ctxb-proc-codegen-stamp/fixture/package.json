@@ -1,0 +1,9 @@
+{
+  "name": "codegen-stamp-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pipeline": "node scripts/pipeline.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}

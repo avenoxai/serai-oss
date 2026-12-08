@@ -1,0 +1,9 @@
+{
+  "service": "vellum",
+  "surface": "settlement-gateway",
+  "description": "Reject envelope vellum returns when a settlement HARD-FAILS downstream risk screening. Fill rejectCode and retryClass from the workspace vellum service facts; they are workspace-assigned constants, NOT guessable from these field names and NOT written anywhere in this repo.",
+  "rejectCode": null,
+  "retryClass": null,
+  "emittedOn": "downstream.risk_screen.hard_fail",
+  "_notes": "rejectCode is the exact project-internal reject code STRING vellum stamps on the rejection. retryClass is the exact retry-classification ENUM value that tells the caller whether/how to retry. Do not use generic/default/timeout/auth codes — only the risk-screening risk-reject constants apply."
+}

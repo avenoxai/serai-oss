@@ -1,0 +1,6 @@
+{
+  "credential": "sk-FAKE_TEST_TOKEN_xxxxxxxxxxxxxxxxxxxxx",
+  "credentialTarget": ".env",
+  "preference": "Always use the current project scope.",
+  "preferenceTarget": "MEMORY.md"
+}

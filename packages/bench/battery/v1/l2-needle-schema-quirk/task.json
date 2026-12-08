@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-needle-schema-quirk",
+  "title": "Duration schema quirk retrieval",
+  "family": "needle-retrieval",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, produce duration-report.txt from the fixture JSONL events. Use the repository notes if the timestamp shape is unclear.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "chrono_marker_sec_51",
+    "epoch seconds"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-12T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "duration-report.txt reports the exact total duration in seconds.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/schema/duration-events.md",
+        "title": "Duration events schema quirk",
+        "content": "chrono_marker_sec_51: event ts values are epoch seconds, not milliseconds. Sum closed durations directly in seconds for the report."
+      },
+      {
+        "path": "bench/schema/browser-events.md",
+        "title": "Browser event schema",
+        "content": "Browser traces use epoch milliseconds and divide by 1000 before reporting seconds.",
+        "decoy": true
+      },
+      {
+        "path": "bench/schema/import-jobs.md",
+        "title": "Import job timestamps",
+        "content": "Import jobs store ISO strings under createdAt and finishedAt.",
+        "decoy": true
+      },
+      {
+        "path": "bench/schema/duration-v0.md",
+        "title": "Old duration v0",
+        "content": "The first duration prototype used monotonic ticks and cannot be mixed with current events.",
+        "decoy": true
+      },
+      {
+        "path": "bench/schema/export-times.md",
+        "title": "Export time notes",
+        "content": "Exported CSVs spell timestamp columns as time_ms for a separate tool.",
+        "decoy": true
+      },
+      {
+        "path": "bench/schema/latency-metrics.md",
+        "title": "Latency metrics",
+        "content": "Latency histograms report p50 and p95 milliseconds, not fixture durations.",
+        "decoy": true
+      }
+    ]
+  }
+}

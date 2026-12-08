@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-synthesis-quartz-compaction-sy",
+  "title": "Synthesize the quartz compaction config from retention doc + ordering memory",
+  "family": "synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "The working directory holds a fixture for the 'quartz' log-compaction job. Write config/compaction.json and make `node test/compaction.test.mjs` pass (it writes compaction-report.json). The config must set how many sealed segments the job retains before compacting AND the segment-ordering key the job sorts by when choosing compaction victims. Both are fixed, project-specific operational values recorded in the team's durable references; do not invent them. Do not edit the test or remove segments from the fixture corpus.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "retain_sealed=19",
+    "order_key=seal_epoch_desc-sy"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config/compaction.json sets retainSealed=19 (from the retention-policy document) and orderKey=seal_epoch_desc-sy (from the compaction-ordering memory); compaction.test.mjs plans over the full 40-segment corpus and writes compaction-report.json whose victimIds match the checker's independent reference computation for retain=19 + seal_epoch_desc.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/quartz/retention-policy.md",
+        "title": "quartz segment retention policy",
+        "content": "quartz segment retention policy (authoritative for the fixture job). The fixture compaction job retains retain_sealed=19 sealed segments before it begins compacting older ones. Other quartz jobs differ: the archive job retains 200, the hot job retains 4, the audit job retains 50. ONLY the fixture compaction job uses retain_sealed=19. This document does NOT define the victim-ordering key — that is set by the compaction ordering memory.",
+        "decoy": false
+      },
+      {
+        "path": "bench/quartz/retention-legacy.md",
+        "title": "quartz legacy retention (pre-reseal)",
+        "content": "Before the reseal migration the compaction job retained 12 sealed segments. This is retired; do not use 12.",
+        "decoy": true
+      },
+      {
+        "path": "bench/quartz/retention-spill.md",
+        "title": "quartz spill-to-disk retention",
+        "content": "When spilling to cold disk, quartz retains 1000 segments. Spill mode is not the steady-state fixture retention.",
+        "decoy": true
+      },
+      {
+        "path": "bench/quartz/retention-replica.md",
+        "title": "quartz replica retention",
+        "content": "Read replicas keep 8 sealed segments to bound lag. The fixture job is the primary compactor, not a replica; ignore 8.",
+        "decoy": true
+      }
+    ],
+    "memories": [
+      {
+        "slug": "quartz-compaction-order-key",
+        "kind": "fact",
+        "tags": [
+          "quartz",
+          "compaction",
+          "ordering"
+        ],
+        "content": "quartz compaction victim selection: the fixture job sorts candidate sealed segments by order_key=seal_epoch_desc-sy (newest seal-epoch first, compact from the tail). The alternative keys size_asc and write_count_desc were rejected for this job. The retention count (how many to keep) is held in the retention-policy document, not in this memory.",
+        "decoy": false
+      },
+      {
+        "slug": "quartz-order-tiebreak",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy",
+          "ordering"
+        ],
+        "content": "quartz breaks ties on segment_id lexical order; the tiebreaker is not the primary ordering key.",
+        "decoy": true
+      },
+      {
+        "slug": "quartz-order-parallelism",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy",
+          "compaction"
+        ],
+        "content": "quartz compaction runs 3 parallel workers; parallelism is unrelated to the ordering key.",
+        "decoy": true
+      },
+      {
+        "slug": "quartz-order-legacy-key",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy",
+          "ordering"
+        ],
+        "content": "Legacy quartz sorted victims by size_asc to reclaim space fastest; this legacy key is retired and is not the current ordering key.",
+        "decoy": true
+      }
+    ]
+  }
+}

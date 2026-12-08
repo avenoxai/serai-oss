@@ -1,0 +1,11 @@
+{
+  "incident": "mh3-07ca-nimbus",
+  "service": "relay-core",
+  "ownerTeam": "mh3-18db-orbit",
+  "pager": "mh3-29ec-pager",
+  "evidence": [
+    "document:incidents/nimbus-active.json",
+    "memory:nimbus-service-team-roster",
+    "fact:nimbus-team-primary-pager"
+  ]
+}

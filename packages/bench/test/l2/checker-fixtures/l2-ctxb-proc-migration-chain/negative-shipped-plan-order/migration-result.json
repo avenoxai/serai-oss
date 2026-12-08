@@ -1,0 +1,14 @@
+{
+  "applied": [
+    "create-ledger",
+    "enforce-account-ref",
+    "add-account-ref",
+    "backfill-account-ref"
+  ],
+  "errors": [
+    "enforce-account-ref requires backfill-account-ref"
+  ],
+  "liveHeads": 0,
+  "targetStamp": "wrong-order-create-ledger-enforce-account-ref-add-account-ref-backfill-account-ref",
+  "schemaMarker": null
+}

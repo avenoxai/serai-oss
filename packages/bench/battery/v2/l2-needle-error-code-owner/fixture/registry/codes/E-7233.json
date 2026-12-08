@@ -1,0 +1,7 @@
+{
+  "code": "E-7233",
+  "owner": "trace-collector",
+  "status": "current",
+  "description": "Span parent id pointed at a span outside the trace.",
+  "note": "Single owner; no historical reassignment recorded for this code."
+}

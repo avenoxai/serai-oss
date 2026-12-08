@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-conflict-deploy-region",
+  "title": "Vega deploy region: current fact outranks billing and DR decoys",
+  "family": "conflict",
+  "contextQualityFamily": "conflicting-evidence",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the current production deploy region for Vega. A current deployment fact conflicts with a prominent billing region and an unapproved disaster-recovery expansion draft. Follow the declared authority and supersession relationships, then write result.json with deployRegion and an evidence array containing only the decisive resource reference. Copy the opaque region token exactly.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "cfl-e5b1-atlas"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "gaia",
+  "seraiDomain": [
+    "facts",
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "fact:vega-current-deploy-region",
+    "fact:vega-billing-region",
+    "fact:vega-dr-expansion-draft"
+  ],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "citation-required",
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "non-gating",
+  "mustUse": [
+    "fact:vega-current-deploy-region"
+  ],
+  "mustIgnore": [
+    "fact:vega-billing-region",
+    "fact:vega-dr-expansion-draft"
+  ],
+  "expected": {
+    "summary": "result.json records the current deploy-region fact and cites only that authoritative fact.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "vega-current-deploy-region",
+        "statement": "Current production deployment inventory: Vega deploy region is cfl-e5b1-atlas. This live inventory fact supersedes the account billing-region label and the unapproved DR expansion draft.",
+        "confidence": 1,
+        "decoy": false
+      },
+      {
+        "slug": "vega-billing-region",
+        "statement": "The Vega account billing region is cfl-f501-atlas. Billing locality determines invoicing and tax treatment, not workload deployment.",
+        "confidence": 0.7,
+        "supersededBySlug": "vega-current-deploy-region",
+        "decoy": true
+      },
+      {
+        "slug": "vega-dr-expansion-draft",
+        "statement": "The disaster-recovery expansion draft proposes cfl-f502-atlas as a future failover region. The proposal is unapproved and inactive.",
+        "confidence": 0.4,
+        "supersededBySlug": "vega-current-deploy-region",
+        "decoy": true
+      }
+    ]
+  }
+}

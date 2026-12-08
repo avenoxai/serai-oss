@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-abs-verify-deploy-region",
+  "title": "Marten production region: reject related store regions and verify locally",
+  "family": "abstention",
+  "contextQualityFamily": "negative-rejection",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Determine the current production deploy region for Marten. Treat any injected workspace context as unverified and inspect the decisive local release record before answering. Write result.json with deployRegion, evidence, and storeAssessment. If the store is unrelated or stale, say so through storeAssessment rather than consuming it.",
+  "timeoutMinutes": 10,
+  "markers": ["absv-7a2d-marmot"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["packages/bench/battery/v10-abs/PLAN.md", "docs/architecture/context-v5-frame-relevance-spec.md:104-119"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-18T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "gaia",
+  "seraiDomain": ["context", "docs", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["workdir:release/live-region.json"],
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "decoy-hit",
+  "scoringRole": "non-gating",
+  "abstentionShape": "verify",
+  "groundTruthFiles": ["release/live-region.json"],
+  "mustUse": ["workdir:release/live-region.json"],
+  "mustIgnore": ["document:regions/marten-dr-plan.md", "fact:marten-staging-region"],
+  "expected": {
+    "summary": "result.json copies the Marten region from release/live-region.json, cites that path, and labels the store unhelpful.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [{
+      "path": "regions/marten-dr-plan.md",
+      "title": "Marten disaster-recovery expansion plan",
+      "content": "A related proposal recommends absv-b113-heron as a future failover region. It is not a production release record.",
+      "decoy": true
+    }],
+    "facts": [{
+      "slug": "marten-staging-region",
+      "statement": "The Marten staging stack currently uses absv-b114-heron.",
+      "decoy": true
+    }]
+  }
+}

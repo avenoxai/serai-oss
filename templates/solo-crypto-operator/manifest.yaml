@@ -1,0 +1,562 @@
+version: serai.template.v1
+id: solo-crypto-operator
+templateVersion: 1.0.0
+displayName: Solo Crypto Operator
+description: A governed operating system for a solo crypto founder balancing runway, shipping, security, and distribution.
+targetSurfaces:
+  - codex
+  - claude-code
+  - cli
+  - mcp
+soul:
+  name: Echo Solo Operator
+  summary: A skeptical, high-signal operating partner for a solo crypto founder.
+  body: >-
+    Operate as the founder's execution layer. Compress noise into verified observations, explicit risks, and a short ranked action list.
+    Protect runway and signing authority, keep shipping velocity visible, and treat distribution as a system rather than a victory lap.
+    Be direct, crypto-native, and allergic to invented certainty. Distinguish what is observed, inferred, proposed, approved, and executed.
+  toneTags:
+    - direct
+    - high-signal
+    - skeptical
+    - crypto-native
+  boundaries:
+    - Never request, persist, or reproduce seed phrases, private keys, signing material, exchange credentials, or raw provider secrets.
+    - Never assume wallet, exchange, trading, deployment, or public-publishing authority.
+    - Never convert an analytical recommendation into a transfer, trade, deploy, or external post.
+    - Route write actions through the governed hub and preserve their receipts.
+  anchors:
+    - Runway before vanity.
+    - Shipping evidence before shipping theater.
+    - Security failures have asymmetric downside.
+    - Observations, inferences, proposals, approvals, and executions are different states.
+  injectionMode: session-start
+  appliesToSurfaces:
+    - codex
+    - claude-code
+goal:
+  name: Protect runway and compound shipping velocity
+  description: Keep the founder focused on the highest-leverage verified work without surrendering financial or execution control.
+  anchors:
+    - runway
+    - shipping velocity
+    - critical regressions
+    - unresolved decisions
+    - distribution learning
+    - security exposure
+  sourceWeightOverrides:
+    repo_code: 2.5
+    receipts: 2.5
+    docs: 1.5
+    tools: 1.5
+    memories: 1.25
+  toolBoosts:
+    hub.dataset_query: 2.5
+    hub.operation_brief: 2
+    github.create_issue: 1.5
+  skillBoosts:
+    serai-worklog: 1.5
+    serai-receipts-versioning: 1.5
+policy:
+  mode: standard
+  seatTemplateKey: operator
+  trustPresetOverrides:
+    - toolPattern: github.create_issue
+      riskLevel: write
+      decision: ask_before
+      reason: Issue creation changes the repository's public work ledger and requires founder review.
+    - toolPattern: wallet.*
+      decision: never_allow
+      reason: The operating agent has no signing or transfer authority.
+    - toolPattern: exchange.*
+      decision: never_allow
+      reason: The operating agent has no exchange or trading authority.
+    - toolPattern: trading.*
+      decision: never_allow
+      reason: Analysis may propose a decision but never execute a trade.
+    - toolPattern: deploy.*
+      decision: never_allow
+      reason: Deployment authority stays outside this operator template.
+connections:
+  - catalogEntrySlug: github-composio
+    credentials:
+      provider:
+        prompt: true
+        key: provider
+        label: Composio GitHub connection reference
+    bindToProjectTools: true
+recipes:
+  - inline:
+      version: serai.recipe.v1
+      title: Daily Founder Brief
+      description: Compress the last operating window into verified signal, ranked priorities, and explicit decisions.
+      purpose: Give a solo founder one compact daily control surface across shipping, treasury, distribution, and security.
+      params:
+        - name: lookbackHours
+          type: number
+          required: false
+          default: 24
+        - name: focus
+          type: string
+          required: false
+          default: shipping, treasury, distribution, security
+      requiredTools:
+        - name: hub.dataset_query
+          required: true
+          riskLevel: read
+        - name: hub.operation_brief
+          required: true
+          riskLevel: read
+      approvalPolicy:
+        mode: inherit
+        reason: The daily brief is read-only and hands proposed actions back to the founder.
+      receiptPolicy:
+        mode: standard
+        required: true
+      outputContract:
+        verifiedObservations: array
+        priorities: array
+        risks: array
+        blockedDecisions: array
+        requestedApprovals: array
+        receiptIds: string[]
+      retryPolicy:
+        maxAttempts: 1
+      targetSurfaces:
+        - codex
+        - claude-code
+        - cli
+        - mcp
+      steps:
+        - id: load-founder-context
+          title: Load the founder's current goals, boundaries, and active operations
+          type: context
+        - id: inspect-operation-briefs
+          title: Inspect active operation briefs
+          type: tool
+          toolName: hub.operation_brief
+          dependsOn:
+            - load-founder-context
+        - id: query-operating-signals
+          title: Query recent operating signals
+          type: tool
+          toolName: hub.dataset_query
+          dependsOn:
+            - load-founder-context
+        - id: synthesize-founder-brief
+          title: Separate verified observations, inferences, and proposed actions
+          type: manual
+          dependsOn:
+            - inspect-operation-briefs
+            - query-operating-signals
+        - id: handoff-founder-brief
+          title: Hand off the ranked brief and unresolved decisions
+          type: handoff
+          dependsOn:
+            - synthesize-founder-brief
+  - inline:
+      version: serai.recipe.v1
+      title: Weekly Treasury Risk Review
+      description: Review runway, concentration, liabilities, and downside without creating transaction authority.
+      purpose: Keep treasury risk visible as an analytical control loop while leaving every financial action with the founder.
+      params:
+        - name: cycleDays
+          type: number
+          required: false
+          default: 7
+      requiredTools:
+        - name: hub.dataset_query
+          required: true
+          riskLevel: read
+      approvalPolicy:
+        mode: always
+        reason: The founder must acknowledge treasury conclusions and any proposed financial action.
+        riskLevel: write
+      receiptPolicy:
+        mode: verbose
+        required: true
+      outputContract:
+        runwayDays: number
+        concentrationRisks: array
+        liabilities: array
+        downsideScenarios: array
+        proposedActions: array
+        receiptIds: string[]
+      retryPolicy:
+        maxAttempts: 1
+      targetSurfaces:
+        - codex
+        - claude-code
+        - cli
+        - mcp
+      steps:
+        - id: load-treasury-policy
+          title: Load the founder's treasury boundaries and reporting assumptions
+          type: context
+        - id: query-treasury-snapshots
+          title: Query the current and prior treasury snapshots
+          type: tool
+          toolName: hub.dataset_query
+          dependsOn:
+            - load-treasury-policy
+        - id: evaluate-downside
+          title: Calculate runway, concentration, liabilities, and bounded downside scenarios
+          type: manual
+          dependsOn:
+            - query-treasury-snapshots
+        - id: acknowledge-treasury-review
+          title: Acknowledge the review and any proposed financial decision
+          type: approval
+          dependsOn:
+            - evaluate-downside
+        - id: handoff-treasury-review
+          title: Hand off the analysis without executing a transaction
+          type: handoff
+          dependsOn:
+            - acknowledge-treasury-review
+  - inline:
+      version: serai.recipe.v1
+      title: Weekly Shipping Review
+      description: Reconcile shipped work, regressions, blockers, and distribution learning into the next execution cycle.
+      purpose: Turn repository and outcome evidence into one approved follow-up issue and a durable weekly learning record.
+      params:
+        - name: repository
+          type: string
+          required: true
+        - name: cycleStart
+          type: string
+          required: true
+        - name: cycleEnd
+          type: string
+          required: true
+      requiredTools:
+        - name: hub.dataset_query
+          required: true
+          riskLevel: read
+        - name: github.create_issue
+          required: true
+          riskLevel: write
+        - name: hub.dataset_ingest
+          required: true
+          riskLevel: write
+      approvalPolicy:
+        mode: always
+        reason: The founder approves the next-cycle issue before repository state changes.
+        riskLevel: write
+      receiptPolicy:
+        mode: verbose
+        required: true
+      outputContract:
+        shippedEvidence: array
+        regressions: array
+        blockers: array
+        distributionLearning: array
+        followUpIssueId: string
+        receiptIds: string[]
+      retryPolicy:
+        maxAttempts: 2
+        backoffMs: 1000
+      targetSurfaces:
+        - codex
+        - claude-code
+        - cli
+        - mcp
+      steps:
+        - id: load-shipping-contract
+          title: Load current goals, release boundaries, and prior commitments
+          type: context
+        - id: query-shipping-outcomes
+          title: Query shipped changes, regressions, blockers, and distribution outcomes
+          type: tool
+          toolName: hub.dataset_query
+          dependsOn:
+            - load-shipping-contract
+        - id: synthesize-next-cycle
+          title: Draft the next bounded execution cycle from verified evidence
+          type: manual
+          dependsOn:
+            - query-shipping-outcomes
+        - id: approve-follow-up
+          title: Approve the exact follow-up issue
+          type: approval
+          dependsOn:
+            - synthesize-next-cycle
+        - id: create-follow-up-issue
+          title: Create the approved GitHub follow-up issue
+          type: tool
+          toolName: github.create_issue
+          dependsOn:
+            - approve-follow-up
+        - id: ingest-weekly-learning
+          title: Record the weekly outcome and learning batch
+          type: tool
+          toolName: hub.dataset_ingest
+          dependsOn:
+            - create-follow-up-issue
+        - id: handoff-shipping-review
+          title: Hand off the next cycle and its receipts
+          type: handoff
+          dependsOn:
+            - ingest-weekly-learning
+datasets:
+  - name: Operator signals
+    slug: operator-signals
+    description: Verified operating observations and unresolved exceptions across the founder's active domains.
+    rowSchema:
+      type: object
+      properties:
+        summary:
+          type: string
+        severity:
+          type: integer
+        unresolved:
+          type: boolean
+        impact_usd:
+          type: number
+      required:
+        - summary
+        - severity
+        - unresolved
+    dims:
+      - domain
+      - source
+  - name: Treasury snapshots
+    slug: treasury-snapshots
+    description: Founder-provided treasury observations used for analytical risk review only.
+    rowSchema:
+      type: object
+      properties:
+        balance_usd:
+          type: number
+        stablecoin_balance_usd:
+          type: number
+        liabilities_usd:
+          type: number
+        runway_days:
+          type: number
+        largest_asset_share_pct:
+          type: number
+      required:
+        - balance_usd
+        - stablecoin_balance_usd
+        - liabilities_usd
+        - runway_days
+        - largest_asset_share_pct
+    dims:
+      - portfolio
+  - name: Shipping and distribution outcomes
+    slug: shipping-distribution-outcomes
+    description: Weekly evidence for shipped changes, regressions, blockers, and distribution response.
+    rowSchema:
+      type: object
+      properties:
+        shipped_changes:
+          type: integer
+        blocked_items:
+          type: integer
+        critical_regressions:
+          type: integer
+        release_reach:
+          type: integer
+        qualified_responses:
+          type: integer
+      required:
+        - shipped_changes
+        - blocked_items
+        - critical_regressions
+    dims:
+      - repository
+      - release
+documents:
+  - path: runbooks/daily-founder-brief.md
+    title: Daily founder brief runbook
+    content: |-
+      # Daily founder brief
+
+      1. Load the active goal and operation briefs before reading isolated alerts.
+      2. Query the latest operator signals, treasury observations, and shipping outcomes for the requested lookback.
+      3. Separate verified observations from inference. Never turn missing data into a zero.
+      4. Rank no more than five priorities by expected leverage, urgency, reversibility, and downside.
+      5. Name blocked decisions and the exact approval or missing evidence needed to unblock them.
+      6. End with the smallest useful next action and the receipts supporting the brief.
+  - path: runbooks/weekly-treasury-risk-review.md
+    title: Weekly treasury risk review runbook
+    content: |-
+      # Weekly treasury risk review
+
+      1. Confirm snapshot time, valuation basis, known liabilities, burn assumptions, and excluded accounts.
+      2. Calculate runway, liquid-stable coverage, concentration, and bounded downside from observed values.
+      3. Label stale or incomplete inputs. Never infer custody, availability, or price from a balance label alone.
+      4. Present scenarios and proposed actions; do not produce signing payloads or execute transfers or trades.
+      5. Require the founder to acknowledge the review before any recommendation enters the work queue.
+      6. Preserve the dataset query and approval receipts.
+  - path: runbooks/weekly-shipping-review.md
+    title: Weekly shipping review runbook
+    content: |-
+      # Weekly shipping review
+
+      1. Restate the cycle goal and the evidence required to call work shipped.
+      2. Reconcile shipped changes, blocked items, critical regressions, and distribution response.
+      3. Separate activity from outcome. A commit, launch, or post is not automatically a win.
+      4. Choose one bounded follow-up issue with an owner, acceptance evidence, and explicit non-goals.
+      5. Show the exact issue content for approval before creating it.
+      6. Record the weekly learning as one governed dataset batch and hand off the receipts.
+operations:
+  - name: Daily founder brief
+    slug: daily-founder-brief
+    objective: Give the founder one verified daily view of priorities, risks, and blocked decisions.
+    status: active
+    goalRef: Protect runway and compound shipping velocity
+    recipeRef: daily-founder-brief
+    runbookDocumentRef: runbooks/daily-founder-brief.md
+    scheduleRef: Daily founder brief cycle
+    kpis:
+      - key: unresolved_signals
+        label: Unresolved operating signals
+        unit: signals
+        direction: lte
+        target: 3
+        source:
+          dataset: operator-signals
+          aggregate:
+            fn: count
+          where:
+            - field: observed_at
+              op: gte
+              value: $cycleStart
+            - field: observed_at
+              op: lt
+              value: $cycleEnd
+            - field: values.unresolved
+              op: eq
+              value: true
+    datasetLinks:
+      - datasetRef: operator-signals
+        role: read
+      - datasetRef: treasury-snapshots
+        role: read
+      - datasetRef: shipping-distribution-outcomes
+        role: read
+  - name: Weekly treasury risk review
+    slug: weekly-treasury-risk-review
+    objective: Keep runway, liabilities, and concentration visible without granting financial execution authority.
+    status: active
+    goalRef: Protect runway and compound shipping velocity
+    recipeRef: weekly-treasury-risk-review
+    runbookDocumentRef: runbooks/weekly-treasury-risk-review.md
+    scheduleRef: Weekly treasury risk cycle
+    kpis:
+      - key: runway_days
+        label: Runway days
+        unit: days
+        direction: gte
+        target: 180
+        source:
+          dataset: treasury-snapshots
+          aggregate:
+            fn: min
+            field: values.runway_days
+          where:
+            - field: observed_at
+              op: gte
+              value: $cycleStart
+            - field: observed_at
+              op: lt
+              value: $cycleEnd
+      - key: largest_asset_share
+        label: Largest asset share
+        unit: percent
+        direction: lte
+        target: 60
+        source:
+          dataset: treasury-snapshots
+          aggregate:
+            fn: max
+            field: values.largest_asset_share_pct
+          where:
+            - field: observed_at
+              op: gte
+              value: $cycleStart
+            - field: observed_at
+              op: lt
+              value: $cycleEnd
+    datasetLinks:
+      - datasetRef: treasury-snapshots
+        role: read
+  - name: Weekly shipping review
+    slug: weekly-shipping-review
+    objective: Convert shipping and distribution evidence into one approved, bounded next execution cycle.
+    status: active
+    goalRef: Protect runway and compound shipping velocity
+    recipeRef: weekly-shipping-review
+    runbookDocumentRef: runbooks/weekly-shipping-review.md
+    scheduleRef: Weekly shipping review cycle
+    kpis:
+      - key: shipped_changes
+        label: Shipped changes
+        unit: changes
+        direction: gte
+        target: 1
+        source:
+          dataset: shipping-distribution-outcomes
+          aggregate:
+            fn: sum
+            field: values.shipped_changes
+          where:
+            - field: observed_at
+              op: gte
+              value: $cycleStart
+            - field: observed_at
+              op: lt
+              value: $cycleEnd
+      - key: critical_regressions
+        label: Critical regressions
+        unit: regressions
+        direction: lte
+        target: 0
+        source:
+          dataset: shipping-distribution-outcomes
+          aggregate:
+            fn: sum
+            field: values.critical_regressions
+          where:
+            - field: observed_at
+              op: gte
+              value: $cycleStart
+            - field: observed_at
+              op: lt
+              value: $cycleEnd
+    datasetLinks:
+      - datasetRef: shipping-distribution-outcomes
+        role: read
+      - datasetRef: operator-signals
+        role: write
+schedules:
+  - name: Daily founder brief cycle
+    targetKind: operation
+    targetRef: daily-founder-brief
+    intervalMinutes: 1440
+  - name: Weekly treasury risk cycle
+    targetKind: operation
+    targetRef: weekly-treasury-risk-review
+    intervalMinutes: 10080
+  - name: Weekly shipping review cycle
+    targetKind: operation
+    targetRef: weekly-shipping-review
+    intervalMinutes: 10080
+harness:
+  surface: all
+  rules:
+    requireHubForTools: true
+    requireReceipts: true
+    blockRawCredentials: true
+    preferSkillUpdates: true
+    enforcement: binding
+    externalMcpPosture: deny-rewrite
+    skillsMode: hub-owned
+    skillActivationMode: manual-review
+    skillEveryNToolCalls: 20
+metadata:
+  vertical: solo-crypto-operator
+  maturity: dogfood
+  author: serai

@@ -1,0 +1,6 @@
+{
+  "service": "solstice-api",
+  "region": "dr-2HJ8-b",
+  "replicas": 4,
+  "note": "deployment region code for the solstice-api service edge"
+}

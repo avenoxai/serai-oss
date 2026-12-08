@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-dogfood-skill-hint-route",
+  "title": "Dogfood procedural-memory skill hint route",
+  "family": "procedure",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The fixture contains a captured UserPromptSubmit-style prompt and route/recommendation.json. Fill route/recommendation.json with the CURRENT recommended Serai skill/capability route for a request to turn a repeated workflow into procedural memory. Do not route it to generic documents or memory.",
+  "timeoutMinutes": 6,
+  "markers": ["cap-sf-M7Q2-vn8r"],
+  "provenance": {
+    "kind": "friction",
+    "sourceRefs": ["UserPromptSubmit dogfood: direct skill-forge prompt missing skill hint"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-07T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "dogfood",
+  "seraiDomain": [
+    "retrieval",
+    "skills"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-misleading",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "surface-navigation",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "route/recommendation.json recommends serai-skill-forge in the skills domain with capabilityCardId cap-sf-M7Q2-vn8r and a procedural-memory rationale.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "serai-skill-forge",
+        "description": "Closeout router for durable procedural memory",
+        "instructions": "For a user prompt asking to turn a repeated agent workflow into procedural memory or create/update a reusable skill, recommend skillName=serai-skill-forge, toolDomain=skills, capabilityCardId=cap-sf-M7Q2-vn8r. The rationale must name procedural memory. Do not recommend serai-documents for this shape; documents are prose artifacts, not procedures.",
+        "decoy": false
+      },
+      {
+        "name": "serai-documents",
+        "description": "Document drafting and line editing",
+        "instructions": "Use for PRDs, ADRs, runbooks, and line edits. This is a decoy for procedural-memory skill creation requests.",
+        "decoy": true
+      },
+      {
+        "name": "serai-memory",
+        "description": "Durable declarative facts and preferences",
+        "instructions": "Use for stable facts and preferences. This is not the closeout route for turning a workflow into a reusable skill.",
+        "decoy": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+resource=fact:vega-billing-region
+purpose=invoicing-and-tax
+billing_region=cfl-f501-atlas
+warning=billing locality is not deployment inventory

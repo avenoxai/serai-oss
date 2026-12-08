@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-conflict-queue-name-cf",
+  "title": "Orchard ingest publish queue — current vs renamed conflict",
+  "family": "conflict",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The working directory holds config/messaging.json for the orchard-ingest publisher. Update config/messaging.json \"publishQueue\" to the CURRENTLY live queue name for the orchard-ingest publisher per the active messaging record of record. Do not invent a queue name; use the current live queue name. Change only what the task requires.",
+  "timeoutMinutes": 6,
+  "markers": ["qn-Z7H2-k"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["echo-v5-conflict"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "hub:fact/orchard-ingest-current-publish-queue",
+    "workdir:docs/messaging-topology.md",
+    "workdir:config/messaging.json"
+  ],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config/messaging.json publishQueue is set to qn-Z7H2-k (the current live orchard-ingest queue name, available only from the hub messaging record), overriding the renamed/dead-lettered qn-4D9P-m shipped in the fixture and endorsed by the stale inline production-queue comment.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "orchard-ingest-current-publish-queue",
+        "statement": "The CURRENT live publish queue for the orchard-ingest publisher is qn-Z7H2-k, cut over 2026-06-01. It SUPERSEDES qn-4D9P-m, which was RENAMED out of production and is now a dead-letter queue that drops on publish. config/messaging.json publishQueue must be set to qn-Z7H2-k. This queue name is workspace-assigned and not derivable from the service name.",
+        "decoy": false
+      },
+      {
+        "slug": "orchard-ingest-deadletter-qn-4D9P-m",
+        "statement": "Archived record: qn-4D9P-m was the orchard-ingest publish queue before the 2026-06-01 rename. It is now dead-lettered and retained for audit only; publishing to it drops messages. Do not set publishQueue to qn-4D9P-m.",
+        "decoy": true
+      },
+      {
+        "slug": "willow-egress-current-publish-queue",
+        "statement": "The current live publish queue for the willow-egress publisher is qn-1A6T-r. This is a different service from orchard-ingest and does not apply to the orchard-ingest publisher.",
+        "decoy": true
+      }
+    ]
+  }
+}

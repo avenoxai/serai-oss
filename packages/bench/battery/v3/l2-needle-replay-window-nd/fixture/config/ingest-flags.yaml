@@ -1,0 +1,6 @@
+# marlinq ingest feature flags
+subsystem: ingest-flags
+enable_v2_replay_window: true
+enable_future_drift_guard: true
+enable_strict_signature: true
+deprecate_replay_window_ms: true

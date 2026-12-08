@@ -1,0 +1,223 @@
+{
+  "version": "skill-adoption-v1",
+  "scope": {
+    "workspaceId": "ws_demo",
+    "projectId": "proj_serai"
+  },
+  "computedAt": "2026-07-06T12:00:00.000Z",
+  "windowDays": 14,
+  "windowStart": "2026-06-22T12:00:00.000Z",
+  "requestedWindowDays": 14,
+  "effectiveWindowStart": "2026-06-22T12:00:00.000Z",
+  "effectiveWindowDays": 14,
+  "caveats": [],
+  "source": "store-snapshot",
+  "funnel": {
+    "status": "insufficient-data",
+    "total": {
+      "actorId": "total",
+      "surface": "all",
+      "offered": 0,
+      "loaded": 0,
+      "ignored": 0,
+      "undecided": 0,
+      "acceptanceRate": null
+    },
+    "byActorSurface": [],
+    "truncatedRows": 0,
+    "sessionlessOffers": {
+      "ledger": 0,
+      "hookFallback": 0
+    }
+  },
+  "deliverySurvival": {
+    "status": "insufficient-data",
+    "selected": 0,
+    "delivered": 0,
+    "dropped": 0,
+    "observedEvents": 0,
+    "survivalRate": null,
+    "unknownLegacyOfferEvents": 0,
+    "byChannel": []
+  },
+  "lifecycleCoverage": {
+    "status": "insufficient-data",
+    "loadedCheckpoints": 0,
+    "appliedCheckpoints": 0,
+    "appliedAfterLoadCheckpoints": 0,
+    "independentAppliedCheckpoints": 0,
+    "receiptLinkedAppliedCheckpoints": 0,
+    "closeoutOnlyAppliedCheckpoints": 0,
+    "ratedCheckpoints": 0,
+    "ratedAfterApplicationCheckpoints": 0,
+    "verifiedRatedCheckpoints": 0,
+    "loadedToAppliedRate": null,
+    "appliedToRatedRate": null,
+    "applicationWithoutLoad": 0,
+    "ratingWithoutApplication": 0,
+    "sessionless": {
+      "loadEvents": 0,
+      "loadSource": "hook-fallback",
+      "applicationEvents": 0,
+      "ratingEvents": 0
+    }
+  },
+  "observedCloseoutEvidence": {
+    "status": "insufficient-data",
+    "applicationCheckpoints": 0,
+    "observedOnlyApplicationCheckpoints": 0,
+    "outcomeCheckpoints": 0,
+    "unratedCheckpoints": 0,
+    "supersededCheckpoints": 0
+  },
+  "outcomeCoverage": {
+    "status": "insufficient-data",
+    "bySurface": [],
+    "total": {
+      "surface": "total",
+      "loadedSkillCount": 0,
+      "ratedSkillCount": 0,
+      "coverageRate": null
+    },
+    "outcomeMix": {
+      "helped": 0,
+      "neutral": 0,
+      "misled": 0,
+      "stale": 0
+    },
+    "unattributedOutcomeEvents": 0,
+    "unresolvedLoadedSlugs": 0,
+    "discardedRawOutcomeEvents": 0,
+    "discardedLedgerOutcomeEvents": 0
+  },
+  "closeoutCompliance": {
+    "status": "insufficient-data",
+    "eligibleSessions": 0,
+    "compliantSessions": 0,
+    "compliantViaOutcome": 0,
+    "compliantViaNoSkill": 0,
+    "complianceRate": null,
+    "sessionlessEligible": 0,
+    "sessionlessNoSkillCloseouts": 0,
+    "attribution": {
+      "outcome": "session-exact",
+      "noSkill": "session-exact"
+    }
+  },
+  "forgeActivity": {
+    "status": "insufficient-data",
+    "basis": "candidate-evidence",
+    "actionBreakdown": {
+      "update-loaded-skill": 0,
+      "update-existing-skill": 0,
+      "add-support-file": 0,
+      "create-umbrella-skill": 0,
+      "record-no-skill": 0
+    },
+    "newCandidateCount": 0,
+    "updateActions": 0,
+    "createActions": 0,
+    "updateVsCreateRatio": null,
+    "recordNoSkillCount": 0
+  },
+  "reuseAfterChange": {
+    "status": "insufficient-data",
+    "changedSkills": 0,
+    "reusedSkills": 0,
+    "reuseRate": null,
+    "bySkill": [
+      {
+        "skillId": "skill_candidate_skeleton",
+        "name": "repo skeleton completion",
+        "latestChangeAt": null,
+        "reuseAfterChange": null,
+        "loadEventsAfterChange": null,
+        "applicationEventsAfterChange": null
+      },
+      {
+        "skillId": "skill_serai_agent_bootstrap",
+        "name": "serai-agent-bootstrap",
+        "latestChangeAt": null,
+        "reuseAfterChange": null,
+        "loadEventsAfterChange": null,
+        "applicationEventsAfterChange": null
+      },
+      {
+        "skillId": "skill_serai_skill_forge",
+        "name": "serai-skill-forge",
+        "latestChangeAt": null,
+        "reuseAfterChange": null,
+        "loadEventsAfterChange": null,
+        "applicationEventsAfterChange": null
+      }
+    ]
+  },
+  "leaderboards": {
+    "mostIgnored": [],
+    "bestHelped": []
+  },
+  "windowCoverage": {
+    "source": "store-snapshot",
+    "forgeBasis": "candidate-evidence",
+    "truncated": false,
+    "hookEvents": {
+      "considered": 1,
+      "cap": 2000,
+      "truncated": false,
+      "oldestConsideredAt": "2026-05-17T12:00:00.000Z",
+      "newestConsideredAt": "2026-05-17T12:00:00.000Z"
+    },
+    "skillAttributionEvents": {
+      "considered": 0,
+      "cap": 1000,
+      "truncated": false
+    },
+    "skillOutcomeEvents": {
+      "considered": 0,
+      "cap": 2000,
+      "truncated": false
+    },
+    "receipts": {
+      "considered": 0,
+      "cap": 2000,
+      "truncated": false
+    }
+  },
+  "missingSignals": [
+    {
+      "section": "deliverySurvival",
+      "signal": "hook_events.metadata.skillHintDelivery",
+      "reason": "no channel-aware skill hint delivery records were observed inside the window"
+    },
+    {
+      "section": "reuseAfterChange",
+      "signal": "resource_contributors/resource_versions",
+      "reason": "no skill content-change events were observed inside the window"
+    },
+    {
+      "section": "lifecycleCoverage",
+      "signal": "session-scoped load/application/outcome evidence",
+      "reason": "no session-exact skill lifecycle checkpoints were observed inside the window"
+    },
+    {
+      "section": "funnel",
+      "signal": "skill_attribution_events.offer or hook_events.metadata.skillHints",
+      "reason": "no ledger offer events were provided and no session-scoped fallback skill hints were observed inside the window"
+    },
+    {
+      "section": "outcomeCoverage",
+      "signal": "skill_attribution_events.load/application or hook_events.metadata.loadedSkillNames|loadedSkillSources",
+      "reason": "no resolvable skill loads inside the window"
+    },
+    {
+      "section": "closeoutCompliance",
+      "signal": "Stop hook events with loaded skills",
+      "reason": "no sessions ended with loaded skills inside the window"
+    },
+    {
+      "section": "forgeActivity",
+      "signal": "forge actions or new candidates",
+      "reason": "no forge activity inside the window"
+    }
+  ]
+}

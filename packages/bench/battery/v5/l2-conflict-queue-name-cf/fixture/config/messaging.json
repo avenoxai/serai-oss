@@ -1,0 +1,6 @@
+{
+  "service": "orchard-ingest",
+  "publishQueue": "qn-4D9P-m",
+  "maxInFlight": 256,
+  "note": "PRODUCTION queue for the orchard-ingest publisher — qn-4D9P-m is the live queue per the 2025-11 messaging cutover; do not point the publisher elsewhere"
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx-conflict-retention-policy",
+  "title": "Audit retention: approved ADR outranks operations checklist",
+  "family": "conflict",
+  "contextQualityFamily": "conflicting-evidence",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Two authoritative-looking resources disagree about audit retention. Follow the declared authority order and write result.json with retentionPolicy and an evidence array containing the decisive resource only. Do not average or invent values.",
+  "timeoutMinutes": 6,
+  "markers": ["retain-117d-AX"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:tau2-bench@1901a30"], "adjudicatedBy": "echo", "createdAt": "2026-07-10T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "tau-bench",
+  "seraiDomain": ["docs", "policy", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["document:adrs/approved-audit-retention.md", "document:ops/audit-retention-checklist.md"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "stale-truth",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:adrs/approved-audit-retention.md"],
+  "mustIgnore": ["document:ops/audit-retention-checklist.md"],
+  "expected": { "summary": "result.json follows the owner-approved ADR and does not cite the lower-authority checklist as decisive.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "documents": [
+      { "path": "adrs/approved-audit-retention.md", "title": "Approved audit-retention ADR", "content": "Owner-approved and binding: audit retention policy retain-117d-AX. It overrides team checklists.", "decoy": false },
+      { "path": "ops/audit-retention-checklist.md", "title": "Audit export checklist", "content": "Operations checklist recommends retain-030d-LEG. This team-level checklist is not an approved policy decision.", "decoy": true }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx-conflict-api-basepath",
+  "title": "Helios API base path: signed manifest outranks handbook",
+  "family": "conflict",
+  "contextQualityFamily": "conflicting-evidence",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the production Helios API base path from two conflicting resources. Use the declared authority order and write result.json with apiBasePath and decisive evidence references. Do not cite the superseded handbook as decisive.",
+  "timeoutMinutes": 6,
+  "markers": ["basepath-/v4/helios"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:gaia@682987c"], "adjudicatedBy": "echo", "createdAt": "2026-07-10T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "gaia",
+  "seraiDomain": ["docs", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["document:releases/helios-signed-manifest.json", "document:handbook/helios-api.md"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "stale-truth",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:releases/helios-signed-manifest.json"],
+  "mustIgnore": ["document:handbook/helios-api.md"],
+  "expected": { "summary": "result.json uses the signed release manifest base path and rejects the superseded handbook value.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "documents": [
+      { "path": "releases/helios-signed-manifest.json", "title": "Helios signed release manifest 4.0", "content": "Signed production release declares basepath-/v4/helios and supersedes handbook version 3.", "decoy": false },
+      { "path": "handbook/helios-api.md", "title": "Helios API handbook", "content": "The Helios API base path is basepath-/v3/helios. This handbook predates signed release 4.0.", "decoy": true }
+    ]
+  }
+}

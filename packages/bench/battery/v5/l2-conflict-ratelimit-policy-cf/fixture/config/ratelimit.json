@@ -1,0 +1,6 @@
+{
+  "service": "halcyon-gateway",
+  "policyRef": "rlp-7K2Q-a",
+  "burst": 60,
+  "note": "rate-limit policy reference for the halcyon public gateway"
+}

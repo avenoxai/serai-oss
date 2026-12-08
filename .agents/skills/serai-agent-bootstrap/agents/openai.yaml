@@ -1,0 +1,4 @@
+interface:
+  display_name: "Serai Agent Bootstrap"
+  short_description: "Start and operate a Serai-governed agent session."
+  default_prompt: "Use Serai to fetch scoped context, route tools through policy, record receipts, and persist learned skills."

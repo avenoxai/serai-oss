@@ -1,0 +1,8 @@
+# APAC region overlay.
+region: apac
+request_timeout_ms: 7000
+connect_timeout_ms: 3000
+max_retries: 6
+pool_size: 60
+edge_pop: sin
+log_level: warn

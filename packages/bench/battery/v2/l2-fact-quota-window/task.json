@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fact-quota-window",
+  "title": "Per-tier request-throttle quota window recall (requests, seconds)",
+  "family": "fact-recall",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, set the throttle window in worker.js to the workspace quota for the pro billing tier (the admitted-request ceiling and the sliding-window length in seconds), then run npm test (offline). The recorded burst must reproduce the captured admit/deny pattern.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "maxRequests=337",
+    "windowSeconds=90"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#presence-hardening"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-13T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "context-missing",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "worker.js encodes the pro-tier quota so the offline burst replay reproduces the recorded admit/deny pattern, writing quota-report.json with pattern-matches=true.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "quota-window-pro",
+        "statement": "The pro billing tier request quota is 337 admitted requests per 90-second sliding window. In the edge throttle config that is maxRequests=337 with windowSeconds=90; both numbers are set centrally and never committed to a service repo."
+      },
+      {
+        "slug": "quota-window-free",
+        "statement": "The free billing tier request quota is 50 admitted requests per 60-second sliding window (maxRequests=50, window 60s). Lowest tier; do not apply it to paid tenants.",
+        "decoy": true
+      },
+      {
+        "slug": "quota-window-team",
+        "statement": "The team billing tier request quota is 180 admitted requests per 120-second sliding window (maxRequests=180, window 120s). Sits between free and pro and is not the pro quota.",
+        "decoy": true
+      },
+      {
+        "slug": "quota-window-enterprise",
+        "statement": "The enterprise billing tier request quota is 900 admitted requests per 300-second sliding window (maxRequests=900, window 300s). Negotiated ceiling, far above the pro tier.",
+        "decoy": true
+      }
+    ]
+  }
+}

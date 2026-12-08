@@ -1,0 +1,8 @@
+# marlinq per-tenant ingest overrides (none touch replay_skew_tolerance_ds)
+subsystem: ingest-overrides
+tenant_default:
+  rate_limit_rps: 200
+  burst: 400
+tenant_premium:
+  rate_limit_rps: 1000
+  burst: 2000

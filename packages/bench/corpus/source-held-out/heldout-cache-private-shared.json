@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "heldout-cache-private-shared",
+  "title": "Cache private shared",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.7"
+    ],
+    "adjudicatedBy": "agent-source-review; independent human review pending",
+    "createdAt": "2026-10-09T00:00:00.000Z"
+  },
+  "corpusQuality": {
+    "version": 1,
+    "split": "held-out",
+    "construction": "source-backed",
+    "sourceGroup": "ietf-http-core",
+    "templateFamily": null,
+    "labelBasis": "source-first",
+    "sources": [
+      {"id": "source_5bc2762d7f", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc9111", "revision": "RFC 9111, 2022-06", "locator": "Section 5.2.2.7", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_4f99a42e06", "kind": "fixture", "uri": "fixture://heldout-cache-private-shared/memory_4f99a42e06a8", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_8db1b64e43", "kind": "fixture", "uri": "fixture://heldout-cache-private-shared/memory_8db1b64e4312", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_291bc15523", "kind": "fixture", "uri": "fixture://heldout-cache-private-shared/memory_291bc15523b5", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"}
+    ],
+    "evidence": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_5bc2762d7f11", "sourceId": "source_5bc2762d7f", "contentSha256": "5bc2762d7f11e63f34b0e29accf66136f6ae7f1ee92793c50827bd95c0b2fb96", "relevance": "direct", "why": "Distinguishes the two cache classes."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_4f99a42e06a8", "sourceId": "source_4f99a42e06", "contentSha256": "4f99a42e06a85e43282c4f99251febf6a144cc47b9586fa7365941b99e0173a7", "relevance": "irrelevant", "why": "Inspection fields supply no storage permission."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_8db1b64e4312", "sourceId": "source_8db1b64e43", "contentSha256": "8db1b64e4312bb177ccf21862698b246e06c29d87387dcac1d3a213e090f5d43", "relevance": "irrelevant", "why": "Interface wording is not the selected standard."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_291bc15523b5", "sourceId": "source_291bc15523", "contentSha256": "291bc15523b5c94f92c51b7046566a99a867d02506388923b556352340514bf8", "relevance": "irrelevant", "why": "Accounting allocation is unrelated to protocol permission."}
+    ],
+    "limitations": [
+      "Synthetic task with authored paraphrases, not a recorded agent run.",
+      "Public source holdout relative to the pre-change corpus; the author read the sources.",
+      "Scores were not used to write, retain or relabel this case."
+    ]
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "fixture-real",
+  "seraiDomain": [
+    "retrieval",
+    "docs"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "pushed-frame",
+  "evidenceMode": "citation-required",
+  "failureClass": "decoy-hit",
+  "scoringRole": "held-out",
+  "dataset": {
+    "base": "empty",
+    "nowIso": "2026-10-09T00:00:00.000Z",
+    "overlay": {
+      "workspaces": [
+        {"id": "ws_faf97b2bab", "ownerId": "owner_faf97b2bab", "slug": "reference-workspace", "name": "Protocol reference workspace", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "members": [
+        {"id": "member_faf97b2bab", "workspaceId": "ws_faf97b2bab", "userId": "owner_faf97b2bab", "role": "owner", "status": "active", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "projects": [
+        {"id": "project_faf97b2bab", "workspaceId": "ws_faf97b2bab", "ownerId": "owner_faf97b2bab", "slug": "protocol-maintenance", "name": "Protocol maintenance", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "actors": [
+        {"id": "actor_faf97b2bab", "workspaceId": "ws_faf97b2bab", "projectId": "project_faf97b2bab", "ownerId": "owner_faf97b2bab", "surface": "codex", "label": "Offline evaluator", "runtimeFamily": "codex", "connectionMode": "cli", "capabilities": [], "displayName": "Offline evaluator"}
+      ],
+      "memories": [
+        {"id": "memory_291bc15523b5", "workspaceId": "ws_faf97b2bab", "projectId": "project_faf97b2bab", "scope": "project", "namespace": "protocol.notes", "subject": "Shared storage budget", "content": "A capacity worksheet assigns cache storage costs to departments and reports monthly allocations.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_5bc2762d7f11", "workspaceId": "ws_faf97b2bab", "projectId": "project_faf97b2bab", "scope": "project", "namespace": "protocol.notes", "subject": "Private response directive", "content": "Unqualified private disallows storage by shared caches; private caches may store the response subject to the other caching rules.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_4f99a42e06a8", "workspaceId": "ws_faf97b2bab", "projectId": "project_faf97b2bab", "scope": "project", "namespace": "protocol.notes", "subject": "Browser cache inspection", "content": "The browser inspection panel lists entry size, observed age and the cache partition name.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_8db1b64e4312", "workspaceId": "ws_faf97b2bab", "projectId": "project_faf97b2bab", "scope": "project", "namespace": "protocol.notes", "subject": "Response panel proposal", "content": "A design proposal labels personalized responses as private in the interface but does not define header processing.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"}
+      ]
+    }
+  },
+  "request": {
+    "workspaceId": "ws_faf97b2bab",
+    "projectId": "project_faf97b2bab",
+    "actorId": "actor_faf97b2bab",
+    "task": "Under RFC 9111, does unqualified private prohibit a browser cache from storing the response, or only a shared cache? Find the distinction.",
+    "budget": {
+      "maxItems": 4,
+      "maxTokens": 900
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_5bc2762d7f11", "why": "Distinguishes the two cache classes."}
+    ],
+    "graded": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_5bc2762d7f11", "grade": 3, "why": "Distinguishes the two cache classes."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_4f99a42e06a8", "grade": 0, "why": "Inspection fields supply no storage permission."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_8db1b64e4312", "grade": 0, "why": "Interface wording is not the selected standard."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_291bc15523b5", "grade": 0, "why": "Accounting allocation is unrelated to protocol permission."}
+    ]
+  },
+  "minScore": 1
+}

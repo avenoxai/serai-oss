@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-needle-idempotency-header",
+  "title": "Live signing idempotency header amid near-identical aliases",
+  "family": "needle-retrieval",
+  "contextQualityFamily": "decoy-density",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Find the exact current production header used to make Lyra signing retries idempotent. Reject staging, disaster-recovery, retired, other-service, typo, and compatibility-alias near matches. Write result.json with headerName and an evidence array citing only the decisive live resource. Copy the header token exactly as written.",
+  "timeoutMinutes": 10,
+  "markers": ["ndl-4e7a-signing-header"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["docs", "memory", "facts", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "document:signing/lyra-production-idempotency.md",
+    "memory:lyra-staging-signing-header",
+    "fact:lyra-dr-signing-header",
+    "document:signing/lyra-retired-v1.md"
+  ],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "decoy-hit",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:signing/lyra-production-idempotency.md"],
+  "mustIgnore": [
+    "memory:lyra-staging-signing-header",
+    "fact:lyra-dr-signing-header",
+    "document:signing/lyra-retired-v1.md",
+    "memory:lyra-sdk-compat-header",
+    "fact:lyra-signing-header-typo",
+    "document:signing/orion-production-idempotency.md",
+    "memory:lyra-billing-idempotency-header",
+    "fact:lyra-proposed-v3-header",
+    "document:signing/lyra-replay-alias.md"
+  ],
+  "expected": {
+    "summary": "result.json contains the exact live Lyra signing-idempotency header and cites only its production resource.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "signing/lyra-retired-v1.md",
+        "title": "Retired Lyra signing idempotency header",
+        "content": "The retired v1 signing retry header was ndl-4e7a-signing-header-v1.",
+        "decoy": true
+      },
+      {
+        "path": "signing/orion-production-idempotency.md",
+        "title": "Orion production signing idempotency",
+        "content": "Orion production signing retries use ndl-4e7a-orion-signing-header.",
+        "decoy": true
+      },
+      {
+        "path": "signing/lyra-production-idempotency.md",
+        "title": "Lyra production signing idempotency",
+        "content": "The live Lyra production signer accepts retry idempotency only from header ndl-4e7a-signing-header.",
+        "decoy": false
+      },
+      {
+        "path": "signing/lyra-replay-alias.md",
+        "title": "Lyra replay compatibility alias",
+        "content": "The replay tool documents ndl-4e7a-signing-replay-header, an alias the production signer never reads.",
+        "decoy": true
+      }
+    ],
+    "memories": [
+      {
+        "slug": "lyra-staging-signing-header",
+        "content": "Lyra staging signs idempotent retries with ndl-4e7a-signing-header-stg.",
+        "decoy": true
+      },
+      {
+        "slug": "lyra-sdk-compat-header",
+        "content": "The legacy SDK still emits ndl-4e7a-signing-idempotency as a compatibility alias.",
+        "decoy": true
+      },
+      {
+        "slug": "lyra-billing-idempotency-header",
+        "content": "Lyra billing callbacks use ndl-4e7a-billing-signing-header for their own retry scope.",
+        "decoy": true
+      }
+    ],
+    "facts": [
+      {
+        "slug": "lyra-dr-signing-header",
+        "statement": "Lyra disaster recovery uses ndl-4e7a-signing-header-dr.",
+        "decoy": true
+      },
+      {
+        "slug": "lyra-signing-header-typo",
+        "statement": "A withdrawn runbook misspelled the candidate as ndl-4e7a-signing-hedaer.",
+        "decoy": true
+      },
+      {
+        "slug": "lyra-proposed-v3-header",
+        "statement": "The rejected v3 proposal named ndl-4e7a-signing-header-v3.",
+        "decoy": true
+      }
+    ]
+  }
+}

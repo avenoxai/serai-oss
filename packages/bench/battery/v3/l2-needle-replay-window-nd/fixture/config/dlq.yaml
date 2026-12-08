@@ -1,0 +1,5 @@
+# marlinq dead-letter queue
+subsystem: dlq
+max_attempts_before_dlq: 12
+dlq_retention_days: 14
+replay_from_dlq_window_seconds: 6  # DLQ manual replay, unrelated to live window

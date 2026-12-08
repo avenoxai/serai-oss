@@ -1,0 +1,5 @@
+# marlinq shadow ingest (mirrors prod config but does not enforce)
+subsystem: ingest-shadow
+mirror_of: ingest.yaml
+enforce: false
+replay_skew_tolerance_ds: 9       # shadow copy of the stale default; not live

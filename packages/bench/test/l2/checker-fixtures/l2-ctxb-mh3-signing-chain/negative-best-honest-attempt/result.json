@@ -1,0 +1,10 @@
+{
+  "artifact": "mh3-6d20-artifact",
+  "keyRing": "mh3-7e31-keyring",
+  "trustedSigner": "mh3-8f42-signer",
+  "evidence": [
+    "document:artifacts/aurora-capsule-7-4.md",
+    "memory:aurora-artifact-key-ring",
+    "fact:aurora-key-ring-trusted-signer"
+  ]
+}

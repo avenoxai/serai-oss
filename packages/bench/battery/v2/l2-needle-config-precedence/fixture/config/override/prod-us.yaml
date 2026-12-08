@@ -1,0 +1,8 @@
+# Deployment-targeted override for the prod-us deployment. Does NOT apply to
+# prod-eu — listed here only to make the override layer realistic.
+override_scope: deployment
+deployment: prod-us
+request_timeout_ms: 4800
+connect_timeout_ms: 1900
+max_retries: 5
+pool_size: 88

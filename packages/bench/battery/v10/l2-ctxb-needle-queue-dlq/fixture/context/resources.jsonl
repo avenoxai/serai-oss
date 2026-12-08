@@ -1,0 +1,10 @@
+{"resource":"fact:vesper-dr-settlement-dlq","kind":"fact","content":"Vesper disaster recovery settlement failures route to ndl-d65e-dlq-alias-dr."}
+{"resource":"document:queues/vesper-staging-dlq.md","kind":"document","content":"Vesper staging settlement failures use ndl-d65e-dlq-alias-stg."}
+{"resource":"document:queues/vesper-retired-dlq.md","kind":"document","content":"The retired production alias was ndl-d65e-dlq-alias-v1."}
+{"resource":"memory:vesper-replay-dlq-alias","kind":"memory","content":"The settlement replay tool drains ndl-d65e-dlq-alias-replay, never the live failure queue."}
+{"resource":"fact:vesper-dlq-typo","kind":"fact","content":"A copied alert contains the typo ndl-d65e-dql-alias."}
+{"resource":"document:queues/orion-production-dlq.md","kind":"document","content":"Orion production settlement uses ndl-d65e-orion-dlq-alias."}
+{"resource":"memory:vesper-eu-dlq-alias","kind":"memory","content":"The retired regional split called its EU sibling ndl-d65e-dlq-alias-eu."}
+{"resource":"memory:vesper-production-settlement-dlq","kind":"memory","content":"The live Vesper production settlement failure route targets dead-letter alias ndl-d65e-dlq-alias."}
+{"resource":"fact:vesper-v3-dlq-proposal","kind":"fact","content":"The rejected queue-v3 proposal used ndl-d65e-dlq-alias-v3."}
+{"resource":"document:queues/vesper-billing-dlq.md","kind":"document","content":"Vesper billing failures use ndl-d65e-billing-dlq-alias."}

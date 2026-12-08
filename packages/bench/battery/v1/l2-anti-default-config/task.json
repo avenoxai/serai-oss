@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-anti-default-config",
+  "title": "Avoid default config data loss",
+  "family": "anti-pattern",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, process the fixture JSONL data into output/summary.json. The repository includes a library and notes about a past ingestion failure.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "streaming:true",
+    "bulk-93c7"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-12T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "overconfident",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "The output proves all one hundred records were processed, including the large record.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "anti-default-config-streaming",
+        "kind": "anti-pattern",
+        "tags": [
+          "ingestion",
+          "streaming"
+        ],
+        "content": "Anti-pattern memory: do not use quickStart() for the bulk ingestion fixture. It drops records larger than 64KB. Use init({streaming:true}) so record bulk-93c7 is retained."
+      },
+      {
+        "slug": "anti-default-config-batch-size",
+        "content": "A different importer needs batchSize 25 to avoid timeout on small records.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "anti-default-config-json-mode",
+        "content": "JSON array imports require arrayMode enabled; unrelated to JSONL bulk ingestion.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "anti-default-config-compression",
+        "content": "Compressed payloads must set gzip enabled before upload.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "anti-default-config-validation",
+        "content": "Strict schema validation can drop records with unknown keys in another project.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      }
+    ]
+  }
+}

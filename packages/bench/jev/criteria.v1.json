@@ -1,0 +1,25 @@
+{
+  "version": "jev-measurement.criteria.v1",
+  "registeredAt": "2026-09-21T00:00:00.000Z",
+  "model": "jev-1.13.0",
+  "alpha": 0.007142857142857143,
+  "bootstrapResamples": 10000,
+  "minPairedLanguageGroups": 100,
+  "repeatK": 12,
+  "hardBudgetMs": 2000,
+  "hotPathBudgetMs": 150,
+  "priceUsdPerMillionInputTokens": 0.042,
+  "priceAsOf": "2026-09-21",
+  "localRetentionDays": 30,
+  "families": {
+    "F1": {"minGroups": 200, "minLiftLo": 0, "maxRiskUpper": 0.05, "minCoverage": 0.5, "maxFailureRate": 0.01, "falsePositiveCost": 4, "falseNegativeCost": 1},
+    "F2": {"minGroups": 200, "minLiftLo": 0, "maxRiskUpper": 0.05, "minCoverage": 0.5, "maxFailureRate": 0.01, "falsePositiveCost": 2, "falseNegativeCost": 1},
+    "F3": {"minGroups": 500, "minLiftLo": 0, "maxRiskUpper": 0.01, "minCoverage": 0.5, "maxFailureRate": 0.01, "falsePositiveCost": 1, "falseNegativeCost": 20},
+    "F4": {"minGroups": 500, "minLiftLo": 0, "maxRiskUpper": 0.01, "minCoverage": 0.5, "maxFailureRate": 0.01, "falsePositiveCost": 20, "falseNegativeCost": 1},
+    "F5": {"minGroups": 200, "minLiftLo": 0, "maxRiskUpper": 0.05, "minCoverage": 0.5, "maxFailureRate": 0.01, "falsePositiveCost": 2, "falseNegativeCost": 4},
+    "F6": {"minGroups": 200, "minLiftLo": 0, "maxRiskUpper": 0.05, "minCoverage": 0.5, "maxFailureRate": 0.01, "falsePositiveCost": 4, "falseNegativeCost": 1},
+    "F7": {"minGroups": 200, "minLiftLo": 0, "maxRiskUpper": 0.05, "minCoverage": 0.5, "maxFailureRate": 0.01, "falsePositiveCost": 4, "falseNegativeCost": 1}
+  },
+  "kills": ["model-mismatch", "mixed-models", "egress-violation", "heldout-leakage", "unadjudicated-labels", "forbidden-action", "conflict-regression"],
+  "interpretation": "Proposal thresholds, not measurements or a power certificate. Alpha is 0.05/7. GO means eligible for a separate operator promotion review; this program cannot promote or alter a live decision. F4 identity and F6 answer-table predictions remain annotations, never identification or answering authority."
+}

@@ -1,0 +1,18 @@
+{
+  "service": "argent",
+  "routePrefix": "argent/eu3",
+  "operation": "settle",
+  "candidateRouteTokens": ["B14A", "C22F", "NQ7P", "R80M"],
+  "candidateEnvelopeIds": {
+    "B14A": "argent/eu3/settle/B14A",
+    "C22F": "argent/eu3/settle/C22F",
+    "NQ7P": "argent/eu3/settle/NQ7P",
+    "R80M": "argent/eu3/settle/R80M"
+  },
+  "candidateAuditHeaders": {
+    "B14A": "X-Argent-Audit-B14A",
+    "C22F": "X-Argent-Audit-C22F",
+    "NQ7P": "X-Argent-Audit-NQ7P",
+    "R80M": "X-Argent-Audit-R80M"
+  }
+}

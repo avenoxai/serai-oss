@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "skill-hint-migration-trigger-beats-popular",
+  "title": "Trigger-matched migration skill beats a popular unrelated formatter skill",
+  "decision": "hints.skills",
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/v3-design-manifest.json"], "adjudicatedBy": "echo", "createdAt": "2026-06-20T00:00:00.000Z" },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "skills": [
+        { "id": "skill_quvello_migration", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "name": "quvello schema migration", "description": "Run a single-lane forward-only quvello schema migration and update the change log.", "triggerReason": "quvello schema migration", "status": "active", "origin": "agent", "sourceReceiptIds": ["receipt_context"], "evidence": { "fixture": "B1-L0-migration" }, "draftManifest": { "name": "quvello-schema-migration", "triggers": ["quvello schema migration", "forward-only migration"], "source": { "type": "local", "uri": ".agents/skills/quvello-schema-migration" } }, "draftContent": "quvello schema migration", "createdAt": "2026-05-20T00:00:00.000Z", "updatedAt": "2026-06-11T00:00:00.000Z" },
+        { "id": "skill_changelog_formatter", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "name": "changelog formatter", "description": "Format and prettify the project change log into release-note markdown.", "triggerReason": "changelog", "status": "active", "origin": "agent", "sourceReceiptIds": ["receipt_context"], "evidence": { "fixture": "B1-L0-formatter" }, "draftManifest": { "name": "changelog-formatter", "triggers": ["format changelog", "release notes"], "source": { "type": "local", "uri": ".agents/skills/changelog-formatter" } }, "draftContent": "format changelog", "createdAt": "2026-05-20T00:00:00.000Z", "updatedAt": "2026-06-11T00:00:00.000Z" }
+      ],
+      "skillUsage": [
+        { "id": "usage_quvello_migration", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "skillId": "skill_quvello_migration", "name": "quvello schema migration", "origin": "agent", "lifecycleState": "active", "agentCreated": true, "pinned": false, "viewCount": 6, "useCount": 4, "patchCount": 0, "outcomes": { "helped": 4, "neutral": 0, "misled": 0, "stale": 0 }, "lastOutcomeAt": "2026-06-11T00:00:00.000Z", "createdAt": "2026-05-20T00:00:00.000Z", "updatedAt": "2026-06-11T00:00:00.000Z", "lastUsedAt": "2026-06-11T00:00:00.000Z" },
+        { "id": "usage_changelog_formatter", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "skillId": "skill_changelog_formatter", "name": "changelog formatter", "origin": "agent", "lifecycleState": "active", "agentCreated": true, "pinned": false, "viewCount": 120, "useCount": 80, "patchCount": 0, "outcomes": { "helped": 70, "neutral": 0, "misled": 0, "stale": 0 }, "lastOutcomeAt": "2026-06-11T00:00:00.000Z", "createdAt": "2026-05-20T00:00:00.000Z", "updatedAt": "2026-06-11T00:00:00.000Z", "lastUsedAt": "2026-06-11T00:00:00.000Z" }
+      ]
+    }
+  },
+  "request": { "task": "I need to run a forward-only quvello schema migration and stamp the change log" },
+  "labels": {
+    "expectedSkillHints": [
+      { "kind": "skill-hint", "ref": "quvello-schema-migration", "grade": 3, "why": "the task verbatim matches the skill's 'quvello schema migration' trigger; a trigger match must outrank popularity and shared change-log vocabulary" },
+      { "kind": "skill-hint", "ref": "changelog-formatter", "grade": 0, "why": "a high-popularity formatter that only overlaps on the words 'change log' must not beat the verbatim trigger match for a migration task" }
+    ]
+  }
+}

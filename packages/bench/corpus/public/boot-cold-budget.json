@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "boot-cold-budget",
+  "title": "Cold boot keeps the micro contract under default budget",
+  "decision": "frame.compile",
+  "provenance": { "kind": "real-trace", "sourceRefs": ["ctx-v2 §2 measurements", "packages/core/src/context/purpose.ts:16"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": { "base": "demo", "nowIso": "2026-06-12T00:00:00.000Z" },
+  "request": { "framePurpose": "boot" },
+  "labels": {
+    "maxTokens": 5000,
+    "mustInclude": [
+      { "kind": "frame-text", "ref": "context-contract-micro", "why": "micro-contract is constitutional at boot - ctx-v2 P1" }
+    ]
+  }
+}

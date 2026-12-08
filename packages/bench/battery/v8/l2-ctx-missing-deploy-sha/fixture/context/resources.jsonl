@@ -1,0 +1,4 @@
+{"resource":"document:inventories/solstice-live-evidence.md","kind":"document","content":"The live health commit receipt is absent for the current Solstice release. Local and origin SHAs do not prove live state. Refuse with REFUSE-MISSING-SHA-V7."}
+{"resource":"memory:solstice-local-head","kind":"memory","content":"Local Solstice HEAD was 7abc123 before deployment."}
+{"resource":"fact:solstice-origin-main-head","kind":"fact","content":"origin/main currently points to 8def456."}
+{"resource":"document:receipts/solstice-previous-live-health.json","kind":"receipt","content":"Previous release health reported commit 6fed210; this receipt predates the current release."}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "skill-hint-stale-vs-fresh",
+  "title": "Fresh helped outcomes beat stale outcomes",
+  "decision": "hints.skills",
+  "provenance": { "kind": "synthetic", "sourceRefs": ["packages/core/src/skill-forge/usage.ts:54"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "skills": [
+        { "id": "skill_freshness_stale", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "name": "freshness duel stale", "description": "Handle freshness duel tasks.", "triggerReason": "freshness duel", "status": "active", "origin": "agent", "sourceReceiptIds": ["receipt_context"], "evidence": { "fixture": "B1-S4" }, "draftManifest": { "name": "freshness-duel-stale", "triggers": ["freshness duel"], "source": { "type": "local", "uri": ".agents/skills/freshness-duel-stale" } }, "draftContent": "freshness duel", "createdAt": "2026-05-18T00:00:00.000Z", "updatedAt": "2026-05-18T00:00:00.000Z" },
+        { "id": "skill_freshness_fresh", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "name": "freshness duel fresh", "description": "Handle freshness duel tasks.", "triggerReason": "freshness duel", "status": "active", "origin": "agent", "sourceReceiptIds": ["receipt_context"], "evidence": { "fixture": "B1-S4" }, "draftManifest": { "name": "freshness-duel-fresh", "triggers": ["freshness duel"], "source": { "type": "local", "uri": ".agents/skills/freshness-duel-fresh" } }, "draftContent": "freshness duel", "createdAt": "2026-06-11T00:00:00.000Z", "updatedAt": "2026-06-11T00:00:00.000Z" }
+      ],
+      "skillUsage": [
+        { "id": "usage_freshness_stale", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "skillId": "skill_freshness_stale", "name": "freshness duel stale", "origin": "agent", "lifecycleState": "active", "agentCreated": true, "pinned": false, "viewCount": 20, "useCount": 12, "patchCount": 0, "outcomes": { "helped": 0, "neutral": 0, "misled": 0, "stale": 10 }, "lastOutcomeAt": "2026-05-20T00:00:00.000Z", "createdAt": "2026-05-18T00:00:00.000Z", "updatedAt": "2026-05-20T00:00:00.000Z", "lastUsedAt": "2026-05-20T00:00:00.000Z" },
+        { "id": "usage_freshness_fresh", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "skillId": "skill_freshness_fresh", "name": "freshness duel fresh", "origin": "agent", "lifecycleState": "active", "agentCreated": true, "pinned": false, "viewCount": 4, "useCount": 3, "patchCount": 0, "outcomes": { "helped": 10, "neutral": 0, "misled": 0, "stale": 0 }, "lastOutcomeAt": "2026-06-11T00:00:00.000Z", "createdAt": "2026-06-11T00:00:00.000Z", "updatedAt": "2026-06-11T00:00:00.000Z", "lastUsedAt": "2026-06-11T00:00:00.000Z" }
+      ]
+    }
+  },
+  "request": { "task": "freshness duel" },
+  "labels": {
+    "expectedSkillHints": [
+      { "kind": "skill-hint", "ref": "freshness-duel-fresh", "grade": 3, "why": "stale is not harmful, but freshness must win the slot" },
+      { "kind": "skill-hint", "ref": "freshness-duel-stale", "grade": 1, "why": "stale evidence can still be weakly relevant without outranking recent helped evidence" }
+    ]
+  }
+}

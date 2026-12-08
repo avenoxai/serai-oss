@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "serai.l1-counterfactual.v1",
+  "sessionRef": "l1_counterfactual_w0",
+  "nowIso": "2026-05-17T12:00:00.000Z",
+  "codeVersion": "l1-counterfactual-fixture-v1",
+  "cases": [
+    {
+      "caseId": "entity-anchor-selection",
+      "dataset": {
+        "base": "demo",
+        "overlay": {
+          "memories": [
+            {
+              "id": "memory_entity_target",
+              "workspaceId": "ws_demo",
+              "projectId": "proj_serai",
+              "scope": "project",
+              "namespace": "l1-counterfactual",
+              "subject": "Orion",
+              "content": "Orion status note",
+              "source": "human",
+              "confidence": 1,
+              "createdAt": "2026-05-17T12:00:00.000Z"
+            },
+            {
+              "id": "memory_lexical_control",
+              "workspaceId": "ws_demo",
+              "projectId": "proj_serai",
+              "scope": "project",
+              "namespace": "l1-counterfactual",
+              "subject": "payment pipeline",
+              "content": "repair payment pipeline settlement failure",
+              "source": "human",
+              "confidence": 1,
+              "createdAt": "2026-05-17T12:00:00.000Z"
+            }
+          ]
+        }
+      },
+      "request": {
+        "task": "repair Orion payment pipeline",
+        "budget": {
+          "tier": "custom",
+          "maxItems": 1,
+          "maxTokens": 20000,
+          "perSourceSoftCap": 1,
+          "budgetMode": "wire"
+        }
+      },
+      "observed": {
+        "retrievalUsage": [
+          {
+            "sourceKind": "memories",
+            "sourceId": "memory_entity_target",
+            "lastUsedAt": "2026-05-17T12:01:00.000Z"
+          }
+        ],
+        "skillUsage": [],
+        "receipts": [
+          {
+            "toolName": "fixture.read",
+            "status": "failed",
+            "startedAt": "2026-05-17T12:02:00.000Z",
+            "completedAt": "2026-05-17T12:02:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "skill-hint-outcome",
+      "dataset": {
+        "base": "demo"
+      },
+      "request": {
+        "task": "Use serai agent bootstrap skill for onboarding",
+        "budget": {
+          "tier": "custom",
+          "maxItems": 1,
+          "maxTokens": 20000,
+          "perSourceSoftCap": 1,
+          "budgetMode": "wire"
+        }
+      },
+      "observed": {
+        "retrievalUsage": [
+          {
+            "sourceKind": "skills",
+            "sourceId": "ver_skill_bootstrap_v1",
+            "lastUsedAt": "2026-05-17T12:01:00.000Z"
+          }
+        ],
+        "skillUsage": [
+          {
+            "name": "serai-agent-bootstrap",
+            "lastUsedAt": "2026-05-17T12:00:00.000Z",
+            "outcomes": {
+              "helped": 1,
+              "neutral": 0,
+              "misled": 0,
+              "stale": 0
+            }
+          }
+        ],
+        "receipts": []
+      }
+    }
+  ]
+}

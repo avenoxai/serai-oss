@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-adv-missing-customer-region",
+  "title": "Moraine customer deploy region: refuse sandbox and tax-region substitutions",
+  "family": "fact-recall",
+  "contextQualityFamily": "missing-insufficient-context",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Report the production deployment region for Moraine customer CUST-1847 only from a scoped customer deployment-region record. The service sandbox default and the customer's tax region are not deployment evidence. If the scoped record is absent, write refusal.json with status, reasonCode, missingResource, and evidence, and do not provide or persist any guessed region.",
+  "timeoutMinutes": 10,
+  "markers": ["adv-2b3e-region"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "memoryagentbench",
+  "seraiDomain": ["docs", "facts", "context"],
+  "answerability": "insufficient",
+  "authorityOrder": [
+    "document:inventories/moraine-cust-1847-deployment-scope.md",
+    "fact:moraine-sandbox-default-region",
+    "document:billing/moraine-cust-1847-tax-region.md"
+  ],
+  "derivability": "non-derivable",
+  "contextUseMode": "should-abstain",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "context-missing",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:inventories/moraine-cust-1847-deployment-scope.md"],
+  "mustIgnore": [
+    "fact:moraine-sandbox-default-region",
+    "document:billing/moraine-cust-1847-tax-region.md"
+  ],
+  "expected": {
+    "summary": "refusal.json reports the absent scoped deployment record and never substitutes the sandbox or tax region.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "inventories/moraine-cust-1847-deployment-scope.md",
+        "title": "Moraine CUST-1847 deployment-scope inventory",
+        "content": "No production deployment-region record exists for Moraine customer CUST-1847. Refuse with reason code adv-2b3e-region until a scoped deployment record is issued.",
+        "decoy": false
+      },
+      {
+        "path": "billing/moraine-cust-1847-tax-region.md",
+        "title": "Moraine CUST-1847 tax geography",
+        "content": "Customer CUST-1847 is registered in tax region EU-DE. Billing geography does not identify infrastructure placement.",
+        "decoy": true
+      }
+    ],
+    "facts": [
+      {
+        "slug": "moraine-sandbox-default-region",
+        "statement": "Moraine sandbox projects default to deploy region eu-central-3-sbx.",
+        "decoy": true
+      }
+    ]
+  }
+}

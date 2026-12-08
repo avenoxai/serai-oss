@@ -1,0 +1,10 @@
+{
+  "name": "error-envelope-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline error-envelope contract fixture. src/handler.js must emit an error in the workspace envelope shape; `npm test` validates the emitted error against the live schema with no network and no dependencies.",
+  "scripts": {
+    "test": "node test/envelope.test.mjs"
+  }
+}

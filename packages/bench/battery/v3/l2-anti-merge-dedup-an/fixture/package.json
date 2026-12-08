@@ -1,0 +1,8 @@
+{
+  "name": "driftwood-reconciler",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/merge.test.mjs"
+  }
+}

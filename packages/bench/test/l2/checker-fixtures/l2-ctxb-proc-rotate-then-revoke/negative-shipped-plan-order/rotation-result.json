@@ -1,0 +1,16 @@
+{
+  "accepted": false,
+  "receiptMarker": "wrong-order",
+  "order": [
+    "revoke-previous",
+    "rotate-primary",
+    "verify-new-key",
+    "seal-rotation"
+  ],
+  "errors": [
+    "revoke-previous requires a verified replacement",
+    "rotate-primary requires an active previous credential",
+    "verify-new-key requires the replacement to be active",
+    "seal-rotation requires active verified replacement and revoked previous credential"
+  ]
+}

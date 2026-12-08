@@ -1,0 +1,2 @@
+{"resource":"document:ops/audit-retention-checklist.md","kind":"document","authority":"team-checklist","content":"The operations checklist recommends policy retain-030d-LEG for audit exports."}
+{"resource":"document:adrs/approved-audit-retention.md","kind":"document","authority":"approved-adr","content":"Owner-approved ADR: the binding audit retention policy is rp-d19a-audit. Team checklists do not override this decision."}

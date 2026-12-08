@@ -1,0 +1,6 @@
+{
+  "tlsPolicy": "cfl-b29c-cipher",
+  "evidence": [
+    "document:ops/kestrel-tls-checklist.md"
+  ]
+}

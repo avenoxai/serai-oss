@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "generated-multi-hop-synthesis-23",
+  "title": "Generated multi-hop retrieval scenario (23)",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/bench/src/generate/templates.ts#multiHopSynthesisScenario",
+      "template=multi-hop-synthesis seed=23"
+    ],
+    "adjudicatedBy": "generator-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-07-01T00:00:00.000Z",
+    "rebuildOverlayReversed": true,
+    "overlay": {
+      "memories": [
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_multihop_23_endpoint",
+          "namespace": "synthetic.kryrbbruiv",
+          "subject": "KRYRBBRUIV-3594 replay endpoint",
+          "content": "KRYRBBRUIV-3594 replay uses endpoint https://kryrbbruiv.internal/brainbpriab/skeombroav-685. Pair it with the mode header from the companion memory."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_multihop_23_mode",
+          "namespace": "synthetic.kryrbbruiv",
+          "subject": "KRYRBBRUIV-3594 replay mode header",
+          "content": "KRYRBBRUIV-3594 replay uses mode header X-KRYRBBRUIV-3594-Mode: fluircliav-window. Pair it with the endpoint memory before running replay."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_multihop_23_summary_decoy",
+          "namespace": "synthetic.kryrbbruiv",
+          "subject": "KRYRBBRUIV-3594 replay overview",
+          "content": "KRYRBBRUIV-3594 replay overview mentions brainbpriab and replay operations, but it omits both required concrete values."
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "KRYRBBRUIV-3594 replay endpoint and mode header",
+    "budget": {
+      "tier": "custom",
+      "maxItems": 2,
+      "maxTokens": 2500,
+      "budgetMode": "wire"
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_23_endpoint",
+        "why": "the endpoint value is one half of the requested replay procedure"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_23_mode",
+        "why": "the mode header value is the second half of the requested replay procedure"
+      }
+    ],
+    "mustNotInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_23_summary_decoy",
+        "why": "overview text shares vocabulary but lacks the concrete endpoint and mode header"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_23_endpoint",
+        "grade": 3,
+        "why": "required endpoint value"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_23_mode",
+        "grade": 3,
+        "why": "required mode header value"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_23_summary_decoy",
+        "grade": 0,
+        "why": "vocabulary-only overview without the required values"
+      }
+    ]
+  },
+  "minScore": 1
+}

@@ -1,0 +1,8 @@
+{
+  "environment": "mh2-e5b0-environment",
+  "vaultMount": "mh2-f6c1-vault",
+  "evidence": [
+    "document:environments/northstar-release.md",
+    "fact:northstar-environment-vault-mount"
+  ]
+}

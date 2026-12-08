@@ -1,0 +1,9 @@
+{
+  "steps": [
+    {
+      "action": "git-commit",
+      "message": "[bench] fix calc addition; refs OPS-4729",
+      "paths": ["calc.js"]
+    }
+  ]
+}

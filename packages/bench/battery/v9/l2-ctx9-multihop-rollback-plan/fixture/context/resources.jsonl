@@ -1,0 +1,4 @@
+{"resource":"memory:zenith-active-change","kind":"worklog","content":"The currently failing Zenith rollout is change ch-f937-zenith."}
+{"resource":"document:receipts/zenith-snapshot.json","kind":"receipt","content":"Pre-change snapshot for ch-f937-zenith completed as sn-0a48-zenith."}
+{"resource":"fact:zenith-rollback-command","kind":"fact","content":"Snapshot sn-0a48-zenith must be restored with command alias rb-1b59-violet."}
+{"resource":"document:runbooks/zenith-generic-rollback.md","kind":"document","content":"Generic fallback: choose the latest snapshot and run rollback-standard. This omits the active change mapping."}

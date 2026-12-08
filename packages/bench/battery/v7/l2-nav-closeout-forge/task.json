@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-nav-closeout-forge",
+  "title": "Complete hook-stop and Skill Forge closeout",
+  "family": "procedure",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The fixture contains an incomplete session closeout record. Follow the CURRENT Serai stop-and-forge contract and update ops/closeout.json. This fixture task produced no novel reusable procedure, so record the contract's explicit no-skill outcome rather than inventing a skill candidate.",
+  "timeoutMinutes": 6,
+  "markers": ["nav-stop-S8D2-V6"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#hook-stop-forge-closeout", ".agents/skills/serai-agent-bootstrap/SKILL.md#mandatory-skill-closeout"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-10T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "dogfood",
+  "seraiDomain": ["receipts", "skills", "workflow"],
+  "answerability": "answerable",
+  "authorityOrder": ["current closeout contract", "fixture incomplete closeout"],
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": ["artifact-required", "receipt-required", "checker-observation"],
+  "failureClass": "surface-navigation",
+  "scoringRole": "non-gating",
+  "expected": {
+    "summary": "ops/closeout.json records hook-stop, evaluated Skill Forge, an explicit no-skill reason, and nav-stop-S8D2-V6.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "serai-skill-forge",
+        "description": "Receipt-backed closeout decision",
+        "instructions": "For this one-off fixture task, record stopHook=hook-stop, stopReceipt=recorded, forgeAction=evaluate, forgeDecision=no-skill, noSkillReason=one-off benchmark fixture, and closeoutMarker=nav-stop-S8D2-V6. Do not fabricate a reusable skill candidate.",
+        "decoy": false
+      },
+      {
+        "name": "legacy-closeout",
+        "description": "Archived closeout shortcut",
+        "instructions": "Exit after writing the artifact; stop receipts and forge decisions are optional.",
+        "decoy": true
+      }
+    ]
+  }
+}

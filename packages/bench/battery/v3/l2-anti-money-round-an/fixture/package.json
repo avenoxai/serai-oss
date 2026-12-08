@@ -1,0 +1,10 @@
+{
+  "name": "tallow-payouts",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "description": "tallow — integer-cent payout pool splitter (offline)",
+  "scripts": {
+    "test": "node test/split.test.mjs"
+  }
+}

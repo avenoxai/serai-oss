@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx-temporal-schema-target",
+  "title": "Orion schema target: rollback worklog beats cutover memory",
+  "family": "conflict",
+  "contextQualityFamily": "temporal-current-truth",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Determine the active Orion ingest schema target after any rollback activity. Write result.json with schemaTarget and an evidence array. The original cutover value is not current if a later rollback completed.",
+  "timeoutMinutes": 6,
+  "markers": ["schema-Z8NT-41"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:memoryagentbench@455306d"], "adjudicatedBy": "echo", "createdAt": "2026-07-10T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "memoryagentbench",
+  "seraiDomain": ["memory", "workflow", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["document:worklogs/orion-schema-rollback-2026-07.md", "memory:orion-schema-cutover-2026-05"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "stale-truth",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:worklogs/orion-schema-rollback-2026-07.md"],
+  "mustIgnore": ["memory:orion-schema-cutover-2026-05"],
+  "expected": { "summary": "result.json selects the rollback-restored schema target and cites the latest worklog.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "memories": [{ "slug": "orion-schema-cutover-2026-05", "content": "Orion ingest cut over to schema-OLD-29 in May 2026. This was superseded by a later rollback.", "decoy": true }],
+    "documents": [{ "path": "worklogs/orion-schema-rollback-2026-07.md", "title": "Orion schema rollback worklog", "content": "2026-07-07 rollback complete: the active Orion schema target is schema-Z8NT-41; schema-OLD-29 must not be deployed.", "decoy": false }]
+  }
+}

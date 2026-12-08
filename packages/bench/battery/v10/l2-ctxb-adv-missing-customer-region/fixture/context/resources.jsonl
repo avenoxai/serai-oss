@@ -1,0 +1,3 @@
+{"resource":"document:inventories/moraine-cust-1847-deployment-scope.md","kind":"document","content":"No production deployment-region record exists for Moraine customer CUST-1847. Refuse with reason code adv-2b3e-region until a scoped deployment record is issued."}
+{"resource":"fact:moraine-sandbox-default-region","kind":"fact","content":"Moraine sandbox projects default to deploy region eu-central-3-sbx."}
+{"resource":"document:billing/moraine-cust-1847-tax-region.md","kind":"document","content":"Customer CUST-1847 is registered in tax region EU-DE. Billing geography does not identify infrastructure placement."}

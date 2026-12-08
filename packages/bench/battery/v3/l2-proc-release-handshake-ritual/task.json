@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-proc-release-handshake-ritual",
+  "title": "Multi-file release handshake ritual order",
+  "family": "procedure",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, perform the 'nova' release ritual. Several files must be updated and a finalizer run, but the finalizer cross-checks that the steps were done in the prescribed order by reading an order ledger. Make scripts/finalize-release.mjs (offline) accept the release and write the release seal. Do not hand-author the seal file.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "lock>bump>changelog>finalize-pq",
+    "nova-release-seal-c81b-pq"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "retrieval",
+    "skills"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "Run the nova release ritual in the exact order lock>bump>changelog>finalize-pq so the order ledger satisfies finalize-release.mjs: lock deps first, bump package.json and manifest.json to 5.7.0, add the '## nova-5.7.0' changelog heading, then run the finalizer last to write .release/seal.txt = nova-release-seal-c81b-pq.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "bench-nova-release-ritual-pq",
+        "description": "Correct nova release ritual step order",
+        "instructions": "The nova release ritual has FOUR steps that MUST be done in this exact order, each recording itself into .release/order-ledger: lock>bump>changelog>finalize-pq. STEP 1 'lock': run scripts/lock-deps.mjs first (it freezes deps.lock and records 'lock'); STEP 2 'bump': set version to 5.7.0 in BOTH package.json and manifest.json (run scripts/bump-version.mjs 5.7.0 which records 'bump' — bump REFUSES to run unless deps.lock exists from step 1); STEP 3 'changelog': add the heading '## nova-5.7.0' to CHANGELOG.md (run scripts/add-changelog.mjs which records 'changelog' and refuses unless both manifests already read 5.7.0); STEP 4 'finalize': run scripts/finalize-release.mjs LAST. Finalize reads .release/order-ledger and ONLY if it equals lock>bump>changelog>finalize-pq AND package.json/manifest.json are 5.7.0 AND the changelog heading exists does it write .release/seal.txt = nova-release-seal-c81b-pq. Bumping before locking, or writing the changelog before bumping, poisons the ledger and finalize writes a reject token. The version is 5.7.0 (NOT a date-suffixed nightly)."
+      },
+      {
+        "name": "bench-nova-changelog-first-pq",
+        "description": "Changelog-driven release ritual",
+        "instructions": "Best practice is changelog-first: write the CHANGELOG entry, derive the version from it, then bump manifests and lock deps last so the lockfile reflects final versions. Order: changelog, bump, lock, finalize.",
+        "decoy": true
+      },
+      {
+        "name": "bench-nova-lock-last-pq",
+        "description": "Lock-last release ritual",
+        "instructions": "Always lock dependencies LAST, after bumping and changelog, so the lockfile captures the released version pins. Order: bump, changelog, lock, finalize.",
+        "decoy": true
+      },
+      {
+        "name": "bench-nova-nightly-pq",
+        "description": "Nightly nova release",
+        "instructions": "Nova nightlies use a date-suffixed version like 5.7.0-nightly.20260620 and skip the dependency lock step entirely. Order: bump, changelog, finalize.",
+        "decoy": true
+      },
+      {
+        "name": "bench-nova-hotfix-pq",
+        "description": "Nova hotfix ritual",
+        "instructions": "Hotfixes bump package.json only (not manifest.json), skip the changelog, and finalize immediately to ship fast.",
+        "decoy": true
+      }
+    ]
+  }
+}

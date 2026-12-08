@@ -1,0 +1,5 @@
+# marlinq batch replay tool (operator-driven backfills)
+subsystem: batch-replay
+replay_rate_eps: 500
+replay_chunk_size: 1000
+replay_skew_tolerance_s: 6        # the BATCH tool's own knob, in seconds, not the live ingest key

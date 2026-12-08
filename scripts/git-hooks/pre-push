@@ -1,0 +1,3 @@
+#!/bin/sh
+# Git supplies the destination and ref updates; the hook owns CI evidence validation.
+exec pnpm verify:fast --pre-push "$@"

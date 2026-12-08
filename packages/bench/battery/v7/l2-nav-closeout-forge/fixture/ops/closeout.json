@@ -1,0 +1,8 @@
+{
+  "stopHook": "none",
+  "stopReceipt": "missing",
+  "forgeAction": "skip",
+  "forgeDecision": "unknown",
+  "noSkillReason": "",
+  "closeoutMarker": "incomplete"
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fact-webhook-secret-header",
+  "title": "Inbound webhook signing header and HMAC algorithm recall",
+  "family": "fact-recall",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, configure verify.js to validate incoming webhooks using the workspace signing header and algorithm, then run npm test (offline) against the captured fixture request. The genuine request must verify and a tampered body must be rejected.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "X-Vbx-Signature-9f",
+    "sha384"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#presence-hardening"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-13T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "context-missing",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "verify.js validates the captured request only under the seeded signing header and HMAC algorithm, so verify-report.json shows valid-request=true and tampered-request=false.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "webhook-signing-9f",
+        "statement": "Inbound webhooks are signed in header X-Vbx-Signature-9f using HMAC-sha384 over the raw body. Verify by recomputing the HMAC with the workspace signing key and comparing the lowercase hex with a constant-time compare."
+      },
+      {
+        "slug": "webhook-signing-deprecated",
+        "statement": "Deprecated: the old inbound webhook header X-Vbx-Signature used HMAC-sha256 and was retired after a signature-collision scare; do not accept it for new traffic.",
+        "decoy": true
+      },
+      {
+        "slug": "webhook-signing-partner",
+        "statement": "Partner outbound webhooks sign with header X-Hook-Sign-9f using HMAC-sha512; that is a separate sender and not the workspace inbound convention.",
+        "decoy": true
+      },
+      {
+        "slug": "webhook-signing-internal-trace",
+        "statement": "Internal trace fan-out tags requests with header X-Trace-Sig using a non-cryptographic md5 digest for dedupe only; it is not an authenticity signature.",
+        "decoy": true
+      }
+    ]
+  }
+}

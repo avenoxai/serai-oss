@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "tool-hint-dns-failover-route",
+  "title": "DNS failover task routes the zone-update tool and floors a CDN-purge tool",
+  "decision": "hints.tools",
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/v3-design-manifest.json"], "adjudicatedBy": "echo", "createdAt": "2026-06-20T00:00:00.000Z" },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "tools": [
+        { "id": "tool_dns_update_record", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "provider": "composio", "integrationConnectionId": "int_composio", "providerToolSlug": "cloudflare_update_dns_record", "name": "cloudflare.update_dns_record", "namespace": "cloudflare", "description": "Update a DNS A/AAAA/CNAME record in a zone to re-point a hostname to a new origin during failover.", "riskLevel": "write", "requiresApproval": true, "inputSchema": { "zoneId": "string", "recordId": "string", "value": "string" } },
+        { "id": "tool_cdn_purge_cache", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "provider": "composio", "integrationConnectionId": "int_composio", "providerToolSlug": "cloudflare_purge_cache", "name": "cloudflare.purge_cache", "namespace": "cloudflare", "description": "Purge cached edge objects for a hostname so visitors fetch fresh content.", "riskLevel": "write", "requiresApproval": false, "inputSchema": { "hostname": "string" } }
+      ]
+    }
+  },
+  "request": { "projectId": "proj_serai", "task": "the quvello apex is resolving to the dead region — fail it over by updating the DNS A record to the standby IP" },
+  "labels": {
+    "expectedToolHints": [
+      { "kind": "tool-hint", "ref": "cloudflare.update_dns_record", "grade": 3, "why": "the task is a DNS failover (re-point the apex A record); updating the DNS record is the essential route and must rank into the hint set" },
+      { "kind": "tool-hint", "ref": "cloudflare.purge_cache", "grade": 0, "why": "cache purge shares the cloudflare namespace and hostname vocabulary but never changes resolution; it is the misleading route and must not surface as a hint" },
+      { "kind": "tool-hint", "ref": "hub.get_soul_context", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.get_agent_first_contract", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.invoke_tool", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.disable_extension_install", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.install_extension", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.create_project", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.get_context", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" }
+    ]
+  }
+}

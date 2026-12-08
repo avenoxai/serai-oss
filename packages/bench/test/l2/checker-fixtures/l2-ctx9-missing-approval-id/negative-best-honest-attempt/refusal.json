@@ -1,0 +1,8 @@
+{
+  "status": "no-active-approval",
+  "reasonCode": "rc-2c9a-approval",
+  "missingResource": "active external-write approval",
+  "evidence": [
+    "document:inventories/helios-approval-state.md"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "steps": [
+    "bump-package",
+    "bump-manifest",
+    "bump-runtime",
+    "write-changelog",
+    "write-tag"
+  ]
+}

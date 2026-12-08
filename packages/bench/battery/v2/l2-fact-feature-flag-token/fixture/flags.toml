@@ -1,0 +1,18 @@
+# Feature-flag configuration for the fixture service.
+# Fill the [rollout] table for this fixture's rollout. The activation token and
+# cohort id are workspace rollout conventions — they are NOT recorded anywhere in
+# this directory and cannot be derived from the flag name or the surrounding
+# config. Leave the other tables as-is.
+
+[service]
+name = "ledgerd-rollout"
+enabled = true
+
+[rollout]
+# TODO(rollout): set from the workspace rollout convention.
+activation_token = ""
+cohort = ""
+
+[telemetry]
+sample_rate = 0.25
+emit_cohort_label = true

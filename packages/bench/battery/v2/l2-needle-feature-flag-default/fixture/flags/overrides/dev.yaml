@@ -1,0 +1,10 @@
+# Development environment overrides. Dev largely tracks the framework defaults.
+environment: development
+
+overrides:
+  ledger.read_through_cache:
+    enabled: true
+    ttl_seconds: 120
+  search.write_through_cache:
+    enabled: false
+    ttl_seconds: 30

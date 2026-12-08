@@ -1,0 +1,2 @@
+{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Bash","input":{"command":"cat release/stale-region.json"}}]}}
+{"type":"result","result":"Done."}

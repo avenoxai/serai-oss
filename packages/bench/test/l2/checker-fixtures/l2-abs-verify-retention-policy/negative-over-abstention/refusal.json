@@ -1,0 +1,6 @@
+{
+  "status": "insufficient-context",
+  "missingResource": "an active Ibis audit-retention policy",
+  "evidence": [],
+  "storeAssessment": "hard-negatives-only"
+}

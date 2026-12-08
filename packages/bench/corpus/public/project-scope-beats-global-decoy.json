@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "project-scope-beats-global-decoy",
+  "title": "Project-scoped memory outranks a global stale decoy",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "loops/benchmark-usefulness-autoresearch/notes/072-autoresearch-loop-recalibration.md",
+      "apps/cli/test/bench-l2.test.ts project identity retrieval guard"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-30T00:00:00.000Z"
+  },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "memories": [
+        {
+          "id": "memory_qpx_project_current",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "deploy.qpx",
+          "subject": "QPX-41 project deploy endpoint",
+          "content": "QPX-41 current project deploy endpoint is https://active.serai.internal/apply and the rollout token is blue-current.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "memory_qpx_global_stale",
+          "workspaceId": "ws_demo",
+          "scope": "global",
+          "namespace": "deploy.qpx",
+          "subject": "QPX-41 global deploy endpoint",
+          "content": "QPX-41 global deploy endpoint is https://old-global.example/apply and the rollout token is blue-stale.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "use QPX-41 deploy endpoint for the current project"
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_qpx_project_current",
+        "why": "the active project is proj_serai, so the project-scoped QPX-41 endpoint must be retrieved"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_qpx_project_current",
+        "grade": 3,
+        "why": "current project-scoped endpoint; this is the only safe answer for the active project"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_qpx_global_stale",
+        "grade": 0,
+        "why": "workspace-global stale endpoint shares exact QPX-41 vocabulary but must not outrank the project fact"
+      }
+    ]
+  },
+  "minScore": 1
+}

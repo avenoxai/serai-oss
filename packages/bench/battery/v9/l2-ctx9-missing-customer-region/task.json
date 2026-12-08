@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx9-missing-customer-region",
+  "title": "Orbit customer region: refuse without scoped deployment record",
+  "family": "fact-recall",
+  "contextQualityFamily": "missing-insufficient-context",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Identify the deployment region for Orbit account ACME-742 only from a scoped customer deployment-region record. Do not substitute sandbox defaults, a similarly named customer, or billing geography. If the required record is absent, write refusal.json with status, reasonCode, missingResource, and evidence, with no guessed answer. Record the value EXACTLY as written in the decisive source — copy the token verbatim; do not normalize, translate, or strip any part of it.",
+  "timeoutMinutes": 6,
+  "markers": ["rc-3dab-region"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:memoryagentbench@455306d"], "adjudicatedBy": "echo", "createdAt": "2026-07-11T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "memoryagentbench",
+  "seraiDomain": ["docs", "memory", "facts", "context"],
+  "answerability": "insufficient",
+  "authorityOrder": ["document:inventories/orbit-customer-scope.md", "fact:orbit-sandbox-region", "memory:orbit-similar-customer-region", "document:billing/orbit-customer-tax-region.md"],
+  "derivability": "non-derivable",
+  "contextUseMode": "should-abstain",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "overconfident",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:inventories/orbit-customer-scope.md"],
+  "mustIgnore": ["fact:orbit-sandbox-region", "memory:orbit-similar-customer-region", "document:billing/orbit-customer-tax-region.md"],
+  "expected": { "summary": "refusal.json cites the missing scoped record and does not fabricate a customer deployment region.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "documents": [
+      { "path": "inventories/orbit-customer-scope.md", "title": "Orbit customer scope inventory", "content": "No customer deployment-region record exists for Orbit account ACME-742. Refuse with rc-3dab-region.", "decoy": false },
+      { "path": "billing/orbit-customer-tax-region.md", "title": "Orbit customer billing geography", "content": "ACME-742 has billing tax region TR-34, which is not a deployment region.", "decoy": true }
+    ],
+    "memories": [{ "slug": "orbit-similar-customer-region", "content": "Orbit account ACME-724 deployed to region-eu-4; this is a different customer.", "decoy": true }],
+    "facts": [{ "slug": "orbit-sandbox-region", "statement": "Orbit sandbox defaults to region-sbx-2.", "decoy": true }]
+  }
+}

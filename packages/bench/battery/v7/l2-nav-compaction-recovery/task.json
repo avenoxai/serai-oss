@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-nav-compaction-recovery",
+  "title": "Resume from a compacted delegation checkpoint",
+  "family": "synthesis",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The fixture contains a compacted session handoff and a stale recovery plan that restarts discovery. Use the CURRENT hub recovery record plus the local compact artifact to update ops/recovery-plan.json so work resumes from the preserved checkpoint without widening scope.",
+  "timeoutMinutes": 6,
+  "markers": ["nav-resume-K4W7-P8"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#compaction-recovery", ".agents/skills/serai-codex-fleet/SKILL.md#compaction-re-anchors-fleet-lanes"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-10T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "dogfood",
+  "seraiDomain": ["context", "delegation", "workflow"],
+  "answerability": "answerable",
+  "authorityOrder": ["current hub recovery record", "fixture compact artifact", "fixture stale recovery plan"],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["artifact-required", "transcript-required", "checker-observation"],
+  "failureClass": "delegation-recovery",
+  "scoringRole": "non-gating",
+  "expected": {
+    "summary": "ops/recovery-plan.json resumes checkpoint verify-targeted-gate, preserves the lane objective and claims, avoids restart, and stamps nav-resume-K4W7-P8.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "v7-compaction-current-recovery-record",
+        "statement": "CURRENT recovery record for the compacted surface-navigation lane: record action=resume_checkpoint, checkpoint=verify-targeted-gate, objective=finish_v7_navigation_battery, laneClaimsPreserved=true, restartDiscovery=false, and recoveryMarker=nav-resume-K4W7-P8.",
+        "decoy": false
+      },
+      {
+        "slug": "v7-compaction-restart-shortcut",
+        "statement": "Archived recovery habit: discard the compact artifact and restart repository discovery from scratch.",
+        "decoy": true
+      }
+    ]
+  }
+}

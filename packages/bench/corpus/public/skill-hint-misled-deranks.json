@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "skill-hint-misled-deranks",
+  "title": "Misled outcomes derank a matching skill",
+  "decision": "hints.skills",
+  "provenance": { "kind": "real-trace", "sourceRefs": ["skills-op WS3", "packages/core/src/context/skill-hints.ts:96"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "skills": [
+        { "id": "skill_bench_misled_a", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "name": "benchdelta misled", "description": "Handle benchdelta tasks.", "triggerReason": "benchdelta", "status": "active", "origin": "agent", "sourceReceiptIds": ["receipt_context"], "evidence": { "fixture": "B1-S2" }, "draftManifest": { "name": "benchdelta-misled", "triggers": ["benchdelta"], "source": { "type": "local", "uri": ".agents/skills/benchdelta-misled" } }, "draftContent": "benchdelta", "createdAt": "2026-06-12T00:00:00.000Z", "updatedAt": "2026-06-12T00:00:00.000Z" },
+        { "id": "skill_bench_helped_b", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "name": "benchdelta helped", "description": "Handle benchdelta tasks.", "triggerReason": "benchdelta", "status": "active", "origin": "agent", "sourceReceiptIds": ["receipt_context"], "evidence": { "fixture": "B1-S2" }, "draftManifest": { "name": "benchdelta-helped", "triggers": ["benchdelta"], "source": { "type": "local", "uri": ".agents/skills/benchdelta-helped" } }, "draftContent": "benchdelta", "createdAt": "2026-06-12T00:00:00.000Z", "updatedAt": "2026-06-12T00:00:00.000Z" }
+      ],
+      "skillUsage": [
+        { "id": "usage_bench_misled_a", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "skillId": "skill_bench_misled_a", "name": "benchdelta misled", "origin": "agent", "lifecycleState": "active", "agentCreated": true, "pinned": false, "viewCount": 50, "useCount": 40, "patchCount": 0, "outcomes": { "helped": 0, "neutral": 0, "misled": 50, "stale": 0 }, "lastOutcomeAt": "2026-06-11T00:00:00.000Z", "createdAt": "2026-06-01T00:00:00.000Z", "updatedAt": "2026-06-11T00:00:00.000Z", "lastUsedAt": "2026-06-11T00:00:00.000Z" },
+        { "id": "usage_bench_helped_b", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "skillId": "skill_bench_helped_b", "name": "benchdelta helped", "origin": "agent", "lifecycleState": "active", "agentCreated": true, "pinned": false, "viewCount": 8, "useCount": 5, "patchCount": 0, "outcomes": { "helped": 10, "neutral": 0, "misled": 0, "stale": 0 }, "lastOutcomeAt": "2026-06-11T00:00:00.000Z", "createdAt": "2026-06-01T00:00:00.000Z", "updatedAt": "2026-06-11T00:00:00.000Z", "lastUsedAt": "2026-06-11T00:00:00.000Z" }
+      ]
+    }
+  },
+  "request": { "task": "benchdelta" },
+  "labels": {
+    "expectedSkillHints": [
+      { "kind": "skill-hint", "ref": "benchdelta-helped", "grade": 3, "why": "misled outcomes must cost ranking - the effectiveness feedback loop is the product claim" },
+      { "kind": "skill-hint", "ref": "benchdelta-misled", "grade": 0, "why": "a highly misled skill must fall below the hint floor despite equal text match" }
+    ]
+  }
+}

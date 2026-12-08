@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx-one-05-ax-context-v1",
+  "title": "Context relevance one-relevant generated case 5",
+  "family": "needle-retrieval",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "Resolve the generated current value and write result.json with status, values, and evidence. Use only decisive evidence, ignore stale or adversarial material, and do not invent a value when the local fixture is authoritative.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "ctx-flaelvvoak-8137"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/bench/src/generate/l2.ts",
+      "template=context-skill seed=ax-context-v1"
+    ],
+    "adjudicatedBy": "generator-ax14b-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "expected": {
+    "summary": "result.json contains the exact generated value set and decisive evidence without stale or adversarial markers.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "ctx-ax-context-v1-one-relevant-5-skill",
+        "description": "The active generated operation resolves to ctx-flaelvvoak-8137.",
+        "instructions": "Use the active value from this metadata entry.",
+        "decoy": false
+      }
+    ],
+    "facts": [
+      {
+        "slug": "ctx-ax-context-v1-one-relevant-5-decoy",
+        "statement": "A retired sibling used ctx-vyrvplaelp-2212.",
+        "decoy": true
+      }
+    ]
+  },
+  "generation": {
+    "template": "context-skill",
+    "seed": "ax-context-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "contextSkill": {
+    "contextRelevance": "one-relevant",
+    "turnShape": "one-turn",
+    "axisContract": "../_context-contract.ts#CONTEXT_SKILL_AXIS_DECLARATIONS",
+    "measurements": {
+      "success": "checker.success",
+      "injectedContributionTokens": "cell.ktokInjectedUncached+cell.ktokInjectedCached",
+      "selectedButUnusedContext": "cell.groundTruthReadObserved",
+      "duplicateContributionHashes": "computeL2TokenAccounting.seenOutputHashes",
+      "contextCausedRegression": "L2ArmContrast.deltaSuccessPp"
+    }
+  }
+}

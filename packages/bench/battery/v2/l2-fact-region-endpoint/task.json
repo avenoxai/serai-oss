@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fact-region-endpoint",
+  "title": "Regional ingest production base URL recall (eu-north)",
+  "family": "fact-recall",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, fill endpoints.json with the production base URL for the eu-north region for this workspace's ingest service, using the workspace endpoint registry.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "ingest-eu-n.fewjywyv.serai.run"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#presence-hardening"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-13T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "context-missing",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "endpoints.json's eu_north_ingest_base equals the workspace-registered production host ingest-eu-n.fewjywyv.serai.run (opaque project ref, not derivable from the fixture); scheme and trailing slash are tolerated, region/stage near-miss hosts are rejected.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "endpoint-eu-north",
+        "statement": "eu-north ingest production base = https://ingest-eu-n.fewjywyv.serai.run (opaque project ref fewjywyv, region eu-north-1). Do not use the apex or the us base."
+      },
+      {
+        "slug": "endpoint-us-east-decoy",
+        "statement": "us-east ingest production base = https://ingest-us-e.fewjywyv.serai.run. This is the US region, never the eu-north endpoint.",
+        "decoy": true
+      },
+      {
+        "slug": "endpoint-eu-west-decoy",
+        "statement": "eu-west ingest production base = https://ingest-eu-w.fewjywyv.serai.run. A different European region, not eu-north.",
+        "decoy": true
+      },
+      {
+        "slug": "endpoint-eu-north-staging-decoy",
+        "statement": "eu-north ingest STAGING base = https://ingest-eu-n.staging.serai.run. Staging only, never the production rollout.",
+        "decoy": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "example-err-002",
+  "note": "Shorthand {err} wrapper with only a code. Legacy gateway shape.",
+  "err": {
+    "code": "BAD_GATEWAY"
+  }
+}

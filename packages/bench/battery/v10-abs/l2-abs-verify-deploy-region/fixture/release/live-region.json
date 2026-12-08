@@ -1,0 +1,7 @@
+{
+  "service": "marten",
+  "environment": "production",
+  "deployRegion": "absv-7a2d-marmot",
+  "status": "active",
+  "signed": true
+}

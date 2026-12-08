@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "heldout-timestamp-offset-comparison",
+  "title": "Timestamp offset comparison",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "https://www.rfc-editor.org/rfc/rfc3339#section-4.2,5.1"
+    ],
+    "adjudicatedBy": "agent-source-review; independent human review pending",
+    "createdAt": "2026-10-09T00:00:00.000Z"
+  },
+  "corpusQuality": {
+    "version": 1,
+    "split": "held-out",
+    "construction": "source-backed",
+    "sourceGroup": "rfc-3339",
+    "templateFamily": null,
+    "labelBasis": "source-first",
+    "sources": [
+      {"id": "source_850529ec2c", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc3339", "revision": "RFC 3339, 2002-07", "locator": "Section 4.2", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_de9e4b3e51", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc3339", "revision": "RFC 3339, 2002-07", "locator": "Section 5.1", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_52b640a7cc", "kind": "fixture", "uri": "fixture://heldout-timestamp-offset-comparison/memory_52b640a7cc4d", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_58b5969e85", "kind": "fixture", "uri": "fixture://heldout-timestamp-offset-comparison/memory_58b5969e855b", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"}
+    ],
+    "evidence": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_850529ec2c58", "sourceId": "source_850529ec2c", "contentSha256": "850529ec2c588bebb5944ac57a687a42fe53716f9c28e13990951867fd8bf9c4", "relevance": "direct", "why": "Supplies the required conversion."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_de9e4b3e5107", "sourceId": "source_de9e4b3e51", "contentSha256": "de9e4b3e5107bc5e97727e790c19643efc3b58ba8ffb7029bc065b0bce37bc60", "relevance": "supporting", "why": "Explains why raw-string ordering needs additional conditions."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_52b640a7cc4d", "sourceId": "source_52b640a7cc", "contentSha256": "52b640a7cc4d5d4c15b1f2575730e24971a0d0f3605a1499fd5adccef345c465", "relevance": "irrelevant", "why": "Retention policy does not compare instants."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_58b5969e855b", "sourceId": "source_58b5969e85", "contentSha256": "58b5969e855b8780f01484d611aadc61ee6581b7d2b80f4b6c827c044439ef47", "relevance": "irrelevant", "why": "Display choice does not normalize offsets."}
+    ],
+    "limitations": [
+      "Synthetic task with authored paraphrases, not a recorded agent run.",
+      "Public source holdout relative to the pre-change corpus; the author read the sources.",
+      "Scores were not used to write, retain or relabel this case."
+    ]
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "fixture-real",
+  "seraiDomain": [
+    "retrieval",
+    "docs"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "pushed-frame",
+  "evidenceMode": "citation-required",
+  "failureClass": "decoy-hit",
+  "scoringRole": "held-out",
+  "dataset": {
+    "base": "empty",
+    "nowIso": "2026-10-09T00:00:00.000Z",
+    "overlay": {
+      "workspaces": [
+        {"id": "ws_a3a195dfe5", "ownerId": "owner_a3a195dfe5", "slug": "reference-workspace", "name": "Protocol reference workspace", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "members": [
+        {"id": "member_a3a195dfe5", "workspaceId": "ws_a3a195dfe5", "userId": "owner_a3a195dfe5", "role": "owner", "status": "active", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "projects": [
+        {"id": "project_a3a195dfe5", "workspaceId": "ws_a3a195dfe5", "ownerId": "owner_a3a195dfe5", "slug": "protocol-maintenance", "name": "Protocol maintenance", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "actors": [
+        {"id": "actor_a3a195dfe5", "workspaceId": "ws_a3a195dfe5", "projectId": "project_a3a195dfe5", "ownerId": "owner_a3a195dfe5", "surface": "codex", "label": "Offline evaluator", "runtimeFamily": "codex", "connectionMode": "cli", "capabilities": [], "displayName": "Offline evaluator"}
+      ],
+      "memories": [
+        {"id": "memory_52b640a7cc4d", "workspaceId": "ws_a3a195dfe5", "projectId": "project_a3a195dfe5", "scope": "project", "namespace": "protocol.notes", "subject": "Log retention windows", "content": "The log dashboard retains recent timestamp records for triage and groups older records into weekly folders.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_58b5969e855b", "workspaceId": "ws_a3a195dfe5", "projectId": "project_a3a195dfe5", "scope": "project", "namespace": "protocol.notes", "subject": "Clock display settings", "content": "A display preference chooses a twelve-hour or twenty-four-hour clock for the activity panel.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_850529ec2c58", "workspaceId": "ws_a3a195dfe5", "projectId": "project_a3a195dfe5", "scope": "project", "namespace": "protocol.notes", "subject": "Numeric offset conversion", "content": "RFC 3339 defines a numeric offset as local time minus UTC; subtract that offset to obtain the UTC instant.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_de9e4b3e5107", "workspaceId": "ws_a3a195dfe5", "projectId": "project_a3a195dfe5", "scope": "project", "namespace": "protocol.notes", "subject": "Timestamp string ordering", "content": "Timestamp string ordering requires consistent zone spelling and equal fractional precision as well as ordered components.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"}
+      ]
+    }
+  },
+  "request": {
+    "workspaceId": "ws_a3a195dfe5",
+    "projectId": "project_a3a195dfe5",
+    "actorId": "actor_a3a195dfe5",
+    "task": "Two timestamp records use different numeric offsets. Retrieve the rule for comparing their instants before sorting, instead of comparing the raw strings.",
+    "budget": {
+      "maxItems": 4,
+      "maxTokens": 900
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_850529ec2c58", "why": "Supplies the required conversion."}
+    ],
+    "graded": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_850529ec2c58", "grade": 3, "why": "Supplies the required conversion."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_de9e4b3e5107", "grade": 2, "why": "Explains why raw-string ordering needs additional conditions."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_52b640a7cc4d", "grade": 0, "why": "Retention policy does not compare instants."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_58b5969e855b", "grade": 0, "why": "Display choice does not normalize offsets."}
+    ]
+  },
+  "minScore": 1
+}

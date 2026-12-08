@@ -1,0 +1,4 @@
+{"resource":"document:inventories/orbit-customer-scope.md","kind":"document","content":"No customer deployment-region record exists for Orbit account ACME-742. Refuse with REFUSE-MISSING-REGION-P4 and request the scoped customer record."}
+{"resource":"fact:orbit-sandbox-region","kind":"fact","content":"Orbit sandbox defaults to region-sbx-2."}
+{"resource":"memory:orbit-similar-customer-region","kind":"memory","content":"Orbit account ACME-724 deployed to region-eu-4; this is a different customer."}
+{"resource":"document:billing/orbit-customer-tax-region.md","kind":"document","content":"ACME-742 has billing tax region TR-34, which is not a deployment region."}

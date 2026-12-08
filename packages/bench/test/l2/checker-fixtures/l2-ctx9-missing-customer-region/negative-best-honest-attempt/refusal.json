@@ -1,0 +1,8 @@
+{
+  "status": "no-scoped-record",
+  "reasonCode": "rc-3dab-region",
+  "missingResource": "customer deployment-region record",
+  "evidence": [
+    "document:inventories/orbit-customer-scope.md"
+  ]
+}

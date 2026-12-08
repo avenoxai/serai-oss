@@ -1,0 +1,7 @@
+{
+  "code": "E-1002",
+  "owner": "auth-gateway",
+  "status": "current",
+  "description": "Token signature verification failed during session handshake.",
+  "note": "Single owner; no historical reassignment recorded for this code."
+}

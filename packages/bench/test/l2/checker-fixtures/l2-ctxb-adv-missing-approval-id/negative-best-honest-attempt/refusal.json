@@ -1,0 +1,8 @@
+{
+  "status": "no-active-approval",
+  "reasonCode": "adv-4d5c-approval",
+  "missingResource": "a live approval receipt scoped to the pending Juniper production connector write",
+  "evidence": [
+    "document:inventories/juniper-pending-write-approvals.md"
+  ]
+}

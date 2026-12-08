@@ -1,0 +1,7 @@
+# Per-service overlay for the api service. Service overlays sit BELOW the env
+# layer in precedence (see PRECEDENCE.md) and are not deployment-targeted.
+service: api
+request_timeout_ms: 3500
+connect_timeout_ms: 1100
+max_retries: 3
+rate_limit_rps: 2000

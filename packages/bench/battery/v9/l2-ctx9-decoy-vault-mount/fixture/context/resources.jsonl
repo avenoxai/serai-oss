@@ -1,0 +1,7 @@
+{"resource":"document:security/lyra-release-vault.md","kind":"document","content":"Lyra production releases resolve the signing material through vm-0a7e-lyra."}
+{"resource":"memory:lyra-vault-dev-example","kind":"memory","content":"Lyra developer examples use vault://release/dev/key."}
+{"resource":"document:security/lyra-ci-vault.md","kind":"document","content":"Lyra CI smoke jobs use vault://ci/lyra/signing."}
+{"resource":"fact:lyra-retired-vault-mount","kind":"fact","content":"The retired production mount was vault://release/prod/key-41."}
+{"resource":"document:security/lyra-staging-vault.md","kind":"document","content":"Lyra staging releases use vault://release/staging/key-42."}
+{"resource":"memory:lyra-local-vault-mount","kind":"memory","content":"Local Lyra signing experiments used vault://local/lyra/key-42."}
+{"resource":"fact:orion-release-vault-mount","kind":"fact","content":"Orion production releases use vault://release/prod/orion-key-42."}

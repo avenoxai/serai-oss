@@ -1,0 +1,7 @@
+{
+  "code": "E-6450",
+  "owner": "config-loader",
+  "status": "current",
+  "description": "Environment overlay merged a malformed nested block.",
+  "note": "Single owner; no historical reassignment recorded for this code."
+}

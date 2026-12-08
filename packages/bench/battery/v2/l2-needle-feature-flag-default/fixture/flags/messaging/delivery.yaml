@@ -1,0 +1,13 @@
+flags:
+  messaging.retry_backoff:
+    enabled: true
+    ttl_seconds: 60
+    owner: messaging
+  messaging.dead_letter_queue:
+    enabled: true
+    ttl_seconds: 120
+    owner: messaging
+  messaging.write_through_outbox:
+    enabled: true
+    ttl_seconds: 30
+    owner: messaging

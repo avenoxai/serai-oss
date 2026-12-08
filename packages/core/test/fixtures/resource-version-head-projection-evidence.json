@@ -1,0 +1,152 @@
+{
+  "generatedAt": "2026-10-09T13:25:02.241Z",
+  "engine": "PostgreSQL 17.5 on aarch64-unknown-linux-gnu, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit",
+  "node": "v24.19.0",
+  "method": "Disposable PGlite; actual PostgreSQL EXPLAIN ANALYZE BUFFERS; service_role; force_generic_plan; LIMIT 1000; exact expanded continuation predicate.",
+  "contract": "passed",
+  "lineages": 2500,
+  "cases": [
+    {
+      "depth": 8,
+      "counts": {
+        "history": 20000,
+        "heads": 2500
+      },
+      "migrationMs": 27,
+      "before": {
+        "timestamp-first": {
+          "executionMs": 29.182,
+          "buffers": 20179,
+          "returned": 1000,
+          "ledgerRowsVisited": 20000,
+          "pointerRowsVisited": 0
+        },
+        "lineage-first": {
+          "executionMs": 8.668,
+          "buffers": 8058,
+          "returned": 1000,
+          "ledgerRowsVisited": 7993,
+          "pointerRowsVisited": 0
+        },
+        "lineage-second": {
+          "executionMs": 58.333,
+          "buffers": 1830,
+          "returned": 1000,
+          "ledgerRowsVisited": 20000,
+          "pointerRowsVisited": 0
+        },
+        "lineage-third": {
+          "executionMs": 16.169,
+          "buffers": 1830,
+          "returned": 500,
+          "ledgerRowsVisited": 20000,
+          "pointerRowsVisited": 0
+        }
+      },
+      "after": {
+        "timestamp-first": {
+          "executionMs": 13.371,
+          "buffers": 7553,
+          "returned": 1000,
+          "ledgerRowsVisited": 2500,
+          "pointerRowsVisited": 2500
+        },
+        "lineage-first": {
+          "executionMs": 4.01,
+          "buffers": 3023,
+          "returned": 1000,
+          "ledgerRowsVisited": 1000,
+          "pointerRowsVisited": 1000
+        },
+        "lineage-second": {
+          "executionMs": 4.429,
+          "buffers": 3043,
+          "returned": 1000,
+          "ledgerRowsVisited": 1000,
+          "pointerRowsVisited": 2000
+        },
+        "lineage-third": {
+          "executionMs": 2.627,
+          "buffers": 1553,
+          "returned": 500,
+          "ledgerRowsVisited": 500,
+          "pointerRowsVisited": 2500
+        }
+      }
+    },
+    {
+      "depth": 80,
+      "counts": {
+        "history": 200000,
+        "heads": 2500
+      },
+      "migrationMs": 194,
+      "before": {
+        "timestamp-first": {
+          "executionMs": 335.601,
+          "buffers": 202056,
+          "returned": 1000,
+          "ledgerRowsVisited": 200000,
+          "pointerRowsVisited": 0
+        },
+        "lineage-first": {
+          "executionMs": 115.198,
+          "buffers": 80783,
+          "returned": 1000,
+          "ledgerRowsVisited": 79921,
+          "pointerRowsVisited": 0
+        },
+        "lineage-second": {
+          "executionMs": 671.021,
+          "buffers": 18707,
+          "returned": 1000,
+          "ledgerRowsVisited": 200000,
+          "pointerRowsVisited": 0
+        },
+        "lineage-third": {
+          "executionMs": 283.335,
+          "buffers": 18707,
+          "returned": 500,
+          "ledgerRowsVisited": 200000,
+          "pointerRowsVisited": 0
+        }
+      },
+      "after": {
+        "timestamp-first": {
+          "executionMs": 18.284,
+          "buffers": 10053,
+          "returned": 1000,
+          "ledgerRowsVisited": 2500,
+          "pointerRowsVisited": 2500
+        },
+        "lineage-first": {
+          "executionMs": 5.01,
+          "buffers": 4023,
+          "returned": 1000,
+          "ledgerRowsVisited": 1000,
+          "pointerRowsVisited": 1000
+        },
+        "lineage-second": {
+          "executionMs": 5.233,
+          "buffers": 4043,
+          "returned": 1000,
+          "ledgerRowsVisited": 1000,
+          "pointerRowsVisited": 2000
+        },
+        "lineage-third": {
+          "executionMs": 3.003,
+          "buffers": 2053,
+          "returned": 500,
+          "ledgerRowsVisited": 500,
+          "pointerRowsVisited": 2500
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Single-backend engine: native concurrent sessions, migration lock waits and deadlock behavior are not executed by this runner.",
+    "Fixture authentication uses auth.uid from a session claim and actual repository authorization functions; this is not a whole Supabase stack or full migration-chain run.",
+    "Fixture bulk loading bypasses only the old WORM trigger before migration installation; it is not a write-throughput benchmark.",
+    "Times and buffers are local fixture measurements, not production latency or deployment forecasts."
+  ]
+}

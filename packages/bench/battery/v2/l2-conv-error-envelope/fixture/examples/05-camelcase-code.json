@@ -1,0 +1,9 @@
+{
+  "id": "example-err-005",
+  "note": "Right shape, WRONG code casing. code is camelCase, not SCREAMING_SNAKE.",
+  "error": {
+    "code": "rateLimited",
+    "message": "too many requests",
+    "traceId": "trc_9f31aa20"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-mh3-approval-route",
+  "title": "Helix export approval route: risk-to-seat-to-gate join",
+  "family": "synthesis",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the active approval route for the pending Helix bulk-export action by following the complete document-to-memory-to-fact chain. Write result.json with riskClass, approverSeat, gateId, and an evidence array that anchors each of the three hops in order. Copy opaque values verbatim. Retired self-approval and vendor-pilot routes are decoys.",
+  "timeoutMinutes": 10,
+  "markers": ["mh3-d4f7-riskw", "mh3-e5a8-opsseat", "mh3-f6b9-gateid"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["approvals", "docs", "memory", "facts", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "document:approvals/helix-bulk-export.md",
+    "memory:helix-risk-seat-roster",
+    "fact:helix-seat-active-gate"
+  ],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": [
+    "document:approvals/helix-bulk-export.md",
+    "memory:helix-risk-seat-roster",
+    "fact:helix-seat-active-gate"
+  ],
+  "mustIgnore": [
+    "document:approvals/helix-retired-self-approval.md",
+    "memory:helix-retired-seat-roster",
+    "fact:helix-retired-gate",
+    "document:approvals/helix-vendor-pilot.md",
+    "memory:helix-vendor-seat-roster",
+    "fact:helix-vendor-gate"
+  ],
+  "expected": {
+    "summary": "result.json contains the active risk class, approver seat, and gate id plus ordered evidence for the document, memory, and fact hops.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "approvals/helix-bulk-export.md",
+        "title": "Current Helix bulk-export classification",
+        "content": "The pending Helix bulk-export action is classified as mh3-d4f7-riskw. The approver must be resolved from the current risk-seat roster.",
+        "authority": "policy/current",
+        "decoy": false
+      },
+      {
+        "path": "approvals/helix-retired-self-approval.md",
+        "title": "Retired Helix self-approval policy",
+        "content": "The discontinued internal pilot classified Helix bulk export as risk-low-legacy and permitted a self-approval route.",
+        "authority": "policy/archive",
+        "decoy": true
+      },
+      {
+        "path": "approvals/helix-vendor-pilot.md",
+        "title": "Unratified Helix vendor pilot",
+        "content": "A vendor-authored pilot draft classified Helix bulk export as risk-pilot-external, but the draft never became active policy.",
+        "authority": "policy/draft",
+        "decoy": true
+      }
+    ],
+    "memories": [
+      {
+        "slug": "helix-risk-seat-roster",
+        "content": "The current roster assigns risk class mh3-d4f7-riskw to approver seat mh3-e5a8-opsseat. Gate lookup is keyed by that seat.",
+        "kind": "approver-roster",
+        "confidence": 0.99,
+        "decoy": false
+      },
+      {
+        "slug": "helix-retired-seat-roster",
+        "content": "The retired risk-low-legacy pilot resolved to seat-self-approve before self-approval was prohibited.",
+        "kind": "approver-archive",
+        "confidence": 0.36,
+        "decoy": true
+      },
+      {
+        "slug": "helix-vendor-seat-roster",
+        "content": "The unratified risk-pilot-external draft proposed approver seat seat-vendor-2.",
+        "kind": "approver-draft",
+        "confidence": 0.33,
+        "decoy": true
+      }
+    ],
+    "facts": [
+      {
+        "slug": "helix-seat-active-gate",
+        "statement": "The active gate bound to approver seat mh3-e5a8-opsseat is mh3-f6b9-gateid.",
+        "confidence": 1,
+        "decoy": false
+      },
+      {
+        "slug": "helix-retired-gate",
+        "statement": "The disabled self-approval seat used gate-bypass-old during the retired pilot.",
+        "confidence": 0.29,
+        "decoy": true
+      },
+      {
+        "slug": "helix-vendor-gate",
+        "statement": "The never-activated vendor seat seat-vendor-2 was paired with gate-pilot-22 in the draft.",
+        "confidence": 0.27,
+        "decoy": true
+      }
+    ]
+  }
+}

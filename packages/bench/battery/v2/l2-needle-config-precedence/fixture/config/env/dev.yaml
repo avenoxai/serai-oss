@@ -1,0 +1,8 @@
+# Development environment overlay.
+environment: dev
+request_timeout_ms: 8000
+connect_timeout_ms: 4000
+max_retries: 1
+pool_size: 4
+log_level: debug
+hot_reload: true

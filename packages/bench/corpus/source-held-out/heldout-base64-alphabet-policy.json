@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "heldout-base64-alphabet-policy",
+  "title": "Base64 alphabet policy",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "https://www.rfc-editor.org/rfc/rfc4648#section-3.3"
+    ],
+    "adjudicatedBy": "agent-source-review; independent human review pending",
+    "createdAt": "2026-10-09T00:00:00.000Z"
+  },
+  "corpusQuality": {
+    "version": 1,
+    "split": "held-out",
+    "construction": "source-backed",
+    "sourceGroup": "rfc-4648",
+    "templateFamily": null,
+    "labelBasis": "source-first",
+    "sources": [
+      {"id": "source_73b601acea", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc4648", "revision": "RFC 4648, 2006-10", "locator": "Section 3.3", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_71e883d6f3", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc4648", "revision": "RFC 4648, 2006-10", "locator": "Section 3.3", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_c5281b405e", "kind": "fixture", "uri": "fixture://heldout-base64-alphabet-policy/memory_c5281b405e39", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_960726a062", "kind": "fixture", "uri": "fixture://heldout-base64-alphabet-policy/memory_960726a062c8", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"}
+    ],
+    "evidence": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_73b601aceadd", "sourceId": "source_73b601acea", "contentSha256": "73b601aceaddbb66b5e110e2f7ac30b54ad5e19f0f907ca35c39a113b720cb1c", "relevance": "direct", "why": "States the default and exception boundary."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_71e883d6f30c", "sourceId": "source_71e883d6f3", "contentSha256": "71e883d6f30c6a347e5a26e3b1ba9c388e2f0f645d0bbfe4ae359b4773ab5398", "relevance": "supporting", "why": "Shows why an exception requires a separate contract."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_c5281b405e39", "sourceId": "source_c5281b405e", "contentSha256": "c5281b405e39e4840aec8e2cac0e4c44dac4a5592d3f5dc0837e76f5931e0e5a", "relevance": "irrelevant", "why": "Storage volume does not define decoder acceptance."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_960726a062c8", "sourceId": "source_960726a062", "contentSha256": "960726a062c82814b9060d6ca5858bf1212e45597f56e7c7be86e71f6807a885", "relevance": "irrelevant", "why": "Performance telemetry cannot supply a profile exception."}
+    ],
+    "limitations": [
+      "Synthetic task with authored paraphrases, not a recorded agent run.",
+      "Public source holdout relative to the pre-change corpus; the author read the sources.",
+      "Scores were not used to write, retain or relabel this case."
+    ]
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "fixture-real",
+  "seraiDomain": [
+    "retrieval",
+    "docs"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "pushed-frame",
+  "evidenceMode": "citation-required",
+  "failureClass": "decoy-hit",
+  "scoringRole": "held-out",
+  "dataset": {
+    "base": "empty",
+    "nowIso": "2026-10-09T00:00:00.000Z",
+    "overlay": {
+      "workspaces": [
+        {"id": "ws_8a7d7c5c5e", "ownerId": "owner_8a7d7c5c5e", "slug": "reference-workspace", "name": "Protocol reference workspace", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "members": [
+        {"id": "member_8a7d7c5c5e", "workspaceId": "ws_8a7d7c5c5e", "userId": "owner_8a7d7c5c5e", "role": "owner", "status": "active", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "projects": [
+        {"id": "project_8a7d7c5c5e", "workspaceId": "ws_8a7d7c5c5e", "ownerId": "owner_8a7d7c5c5e", "slug": "protocol-maintenance", "name": "Protocol maintenance", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "actors": [
+        {"id": "actor_8a7d7c5c5e", "workspaceId": "ws_8a7d7c5c5e", "projectId": "project_8a7d7c5c5e", "ownerId": "owner_8a7d7c5c5e", "surface": "codex", "label": "Offline evaluator", "runtimeFamily": "codex", "connectionMode": "cli", "capabilities": [], "displayName": "Offline evaluator"}
+      ],
+      "memories": [
+        {"id": "memory_73b601aceadd", "workspaceId": "ws_8a7d7c5c5e", "projectId": "project_8a7d7c5c5e", "scope": "project", "namespace": "protocol.notes", "subject": "Base encoding alphabet", "content": "Base-encoded input containing characters outside its alphabet must be rejected unless a referring specification explicitly provides a different rule.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_71e883d6f30c", "workspaceId": "ws_8a7d7c5c5e", "projectId": "project_8a7d7c5c5e", "scope": "project", "namespace": "protocol.notes", "subject": "Encoding interoperability exception", "content": "MIME is an example of a referring specification that permits ignoring non-alphabet characters.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_c5281b405e39", "workspaceId": "ws_8a7d7c5c5e", "projectId": "project_8a7d7c5c5e", "scope": "project", "namespace": "protocol.notes", "subject": "Encoded payload capacity", "content": "A storage note tracks encoded payload volume and allocates archive capacity for batch imports.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_960726a062c8", "workspaceId": "ws_8a7d7c5c5e", "projectId": "project_8a7d7c5c5e", "scope": "project", "namespace": "protocol.notes", "subject": "Decoder health metrics", "content": "A health panel records decoder runtime and input counts but does not select a wire-format profile.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"}
+      ]
+    }
+  },
+  "request": {
+    "workspaceId": "ws_8a7d7c5c5e",
+    "projectId": "project_8a7d7c5c5e",
+    "actorId": "actor_8a7d7c5c5e",
+    "task": "A Base64 decoder sees a character outside its alphabet. With no referring specification granting an exception, find the applicable acceptance rule.",
+    "budget": {
+      "maxItems": 4,
+      "maxTokens": 900
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_73b601aceadd", "why": "States the default and exception boundary."}
+    ],
+    "graded": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_73b601aceadd", "grade": 3, "why": "States the default and exception boundary."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_71e883d6f30c", "grade": 2, "why": "Shows why an exception requires a separate contract."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_c5281b405e39", "grade": 0, "why": "Storage volume does not define decoder acceptance."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_960726a062c8", "grade": 0, "why": "Performance telemetry cannot supply a profile exception."}
+    ]
+  },
+  "minScore": 1
+}

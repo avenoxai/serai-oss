@@ -1,0 +1,67 @@
+{
+  "name": "@serai/bench",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --incremental --tsBuildInfoFile dist/.tsbuildinfo && node ../../scripts/finalize-package-dist.mjs .",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "lint": "tsc -p tsconfig.test.json",
+    "test": "node ../../scripts/run-package-tests.mjs",
+    "test:watch": "vitest",
+    "jev": "tsx src/jev/cli.ts",
+    "prepare:runtime": "pnpm --filter @serai/core build && pnpm run build",
+    "preperf:capture": "pnpm run prepare:runtime",
+    "preperf:compare": "pnpm run prepare:runtime",
+    "preperf:gate": "pnpm run prepare:runtime",
+    "preperf:protect": "pnpm run prepare:runtime",
+    "perf:capture": "tsx src/system-eval/perf/cli.ts capture --goal goals/serai-perf.v2.json --root ../..",
+    "perf:compare": "tsx src/system-eval/perf/cli.ts compare --goal goals/serai-perf.v2.json",
+    "perf:gate": "tsx src/system-eval/perf/cli.ts gate --goal goals/serai-perf.v2.json --root ../..",
+    "perf:protect": "tsx src/system-eval/perf/cli.ts protect --goal goals/serai-perf.v2.json --root ../..",
+    "perf:timing-status": "tsx src/system-eval/perf/timing-status-cli.ts",
+    "readiness:offline": "tsx src/context-readiness-offline-cli.ts",
+    "propose:candidates": "tsx src/candidates/propose-cli.ts",
+    "gen:l0": "tsx src/generate/cli.ts",
+    "repin": "tsx --tsconfig tsconfig.test.json src/repin-cli.ts",
+    "premeasure:all": "pnpm run prepare:runtime",
+    "premeasure:steering": "pnpm run prepare:runtime",
+    "premeasure:release": "pnpm run prepare:runtime",
+    "premeasure:truth": "pnpm run prepare:runtime",
+    "preeval:full": "pnpm run prepare:runtime",
+    "preeval:truth": "pnpm run prepare:runtime",
+    "preeval:probe": "pnpm run prepare:runtime",
+    "preeval:attribution": "pnpm run prepare:runtime",
+    "measure:all": "tsx src/system-eval/measure-all.ts --steering",
+    "measure:steering": "tsx src/system-eval/measure-all.ts --steering",
+    "measure:release": "tsx src/system-eval/measure-all.ts --release",
+    "measure:truth": "tsx src/system-eval/truth-run.ts",
+    "measure:history": "tsx src/system-eval/history-cli.ts --root ../..",
+    "measure:skill-retrieval": "tsx src/skill-retrieval-compare-cli.ts",
+    "compile:skill-retrieval-corpus": "tsx src/skill-retrieval-corpus-cli.ts",
+    "eval:full": "tsx src/system-eval/measure-all.ts",
+    "eval:truth": "tsx src/system-eval/truth-run.ts",
+    "eval:probe": "tsx src/system-eval/run.ts",
+    "eval:attribution": "tsx src/system-eval/attribution-cli.ts --root ../..",
+    "measure:system": "tsx src/system-measure/cli.ts",
+    "premeasure:system": "pnpm run prepare:runtime",
+    "analyze:l2": "node --import tsx src/l2/outcome-analysis-cli.ts",
+    "measure:continuous": "node --import tsx src/system-measure/continuous-cli.ts"
+  },
+  "dependencies": {
+    "@serai/core": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "vitest": "^3.2.6"
+  }
+}

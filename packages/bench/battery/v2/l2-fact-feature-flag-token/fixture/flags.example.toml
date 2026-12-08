@@ -1,0 +1,15 @@
+# Shape-only template for a rollout flags file.
+# Placeholders below are ILLUSTRATIVE — they are not the token or cohort for this
+# fixture. Copy the structure, not the values.
+
+[service]
+name = "example-service"
+enabled = true
+
+[rollout]
+activation_token = "flgtok_REPLACE_ME"
+cohort = "cohort-XXXX"
+
+[telemetry]
+sample_rate = 0.1
+emit_cohort_label = false

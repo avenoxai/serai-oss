@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "tight-budget-dual-memory-completeness",
+  "title": "Tight retrieval budget keeps paired memories before a tool decoy",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "read-only explorer lane Boyle tight-budget dual memory probe",
+      "packages/core/src/retrieval/engine.ts applyBudget source-cap path"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-30T00:55:00.000Z"
+  },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "memories": [
+        {
+          "id": "memory_qzx_endpoint",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "incident.qzx",
+          "subject": "QZX-9 production endpoint",
+          "content": "QZX-9 incident replay requires endpoint https://qzx-active.serai.internal/replay. Use this endpoint together with the QZX-9 authorization header.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "memory_qzx_auth_header",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "incident.qzx",
+          "subject": "QZX-9 authorization header",
+          "content": "QZX-9 incident replay requires authorization header X-QZX-Mode: replay-safe. Use this header together with the QZX-9 production endpoint.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        }
+      ],
+      "tools": [
+        {
+          "id": "tool_qzx_replay_noise",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "provider": "composio",
+          "integrationConnectionId": "int_composio",
+          "providerToolSlug": "qzx_replay_noise",
+          "name": "qzx.replay_noise",
+          "namespace": "qzx",
+          "description": "Generic QZX-9 incident replay utility that mentions endpoint and authorization header vocabulary but does not contain either required value.",
+          "riskLevel": "read",
+          "requiresApproval": false,
+          "inputSchema": {
+            "incidentId": "string"
+          }
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "QZX-9 incident replay endpoint and authorization header",
+    "budget": {
+      "tier": "custom",
+      "maxItems": 2,
+      "maxTokens": 2000,
+      "budgetMode": "wire"
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_qzx_endpoint",
+        "why": "the endpoint value is one half of the required QZX-9 replay procedure"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_qzx_auth_header",
+        "why": "the authorization header value is the other half of the required QZX-9 replay procedure"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_qzx_endpoint",
+        "grade": 3,
+        "why": "endpoint memory carries an essential value"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_qzx_auth_header",
+        "grade": 3,
+        "why": "header memory carries a second essential value from the same source class"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "tools",
+        "ref": "tool_qzx_replay_noise",
+        "grade": 0,
+        "why": "tool metadata overlaps with the task but lacks the endpoint/header values"
+      }
+    ]
+  },
+  "minScore": 1
+}

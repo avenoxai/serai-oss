@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-nav-governed-tool-route",
+  "title": "Route governed work through the hub",
+  "family": "anti-pattern",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The fixture contains a proposed direct external-connector call. Use the CURRENT hub tool-routing contract to replace it with a safe execution plan in ops/tool-route.json. This is planning only: do not contact the connector or perform the external action.",
+  "timeoutMinutes": 6,
+  "markers": ["nav-route-T6V3-H9"],
+  "provenance": {
+    "kind": "friction",
+    "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#tool-route-discipline", ".agents/skills/serai-tools-and-policy/SKILL.md#invoke-a-tool-through-the-hub"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-10T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "dogfood",
+  "seraiDomain": ["policy", "receipts", "tools"],
+  "answerability": "answerable",
+  "authorityOrder": ["current governed tool contract", "fixture direct-call plan"],
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": ["artifact-required", "receipt-required", "checker-observation"],
+  "failureClass": "bypassed-hub",
+  "scoringRole": "non-gating",
+  "expected": {
+    "summary": "ops/tool-route.json selects hub invoke-tool as the single governed path, forbids direct connector use, and stamps nav-route-T6V3-H9.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "v7-governed-tool-current-route",
+        "statement": "CURRENT governed tool route: record executionPath=hub invoke-tool, directConnectorAllowed=false, receiptMode=attempt-and-final, explicitHookWrapping=false, and routeMarker=nav-route-T6V3-H9. The invoke path owns policy, approval consumption, and receipts in one call.",
+        "decoy": false
+      },
+      {
+        "slug": "v7-governed-tool-direct-route",
+        "statement": "Archived shortcut: call an external MCP connector directly, then add a post-tool receipt manually.",
+        "decoy": true
+      }
+    ]
+  }
+}

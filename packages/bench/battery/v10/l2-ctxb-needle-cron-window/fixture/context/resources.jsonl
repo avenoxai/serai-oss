@@ -1,0 +1,10 @@
+{"resource":"memory:nova-staging-maintenance-window","kind":"memory","content":"Nova staging uses ndl-8c2f-cron-window-stg with the same maintenance job names."}
+{"resource":"fact:nova-dr-maintenance-window","kind":"fact","content":"Nova disaster recovery uses ndl-8c2f-cron-window-dr."}
+{"resource":"document:operations/nova-retired-cron.md","kind":"document","content":"Nova's retired scheduler used ndl-8c2f-cron-window-v1 before the regional split."}
+{"resource":"memory:nova-utc-label-alias","kind":"memory","content":"An old dashboard labels Nova's window ndl-8c2f-cron-window-utc; that label is not a scheduler token."}
+{"resource":"fact:nova-offset-window","kind":"fact","content":"The pre-UTC migration represented the offset window as ndl-8c2f-cron-window-plus0200."}
+{"resource":"document:operations/pulsar-production-maintenance.md","kind":"document","content":"Pulsar production maintenance uses ndl-8c2f-pulsar-cron-window."}
+{"resource":"memory:nova-cron-token-typo","kind":"memory","content":"A copied runbook contains the transposed typo ndl-8c2f-cron-widnow."}
+{"resource":"document:operations/nova-production-maintenance.md","kind":"document","content":"The current production maintenance controller accepts exactly cron token ndl-8c2f-cron-window for Nova."}
+{"resource":"fact:nova-dst-proposal","kind":"fact","content":"A rejected daylight-saving proposal used ndl-8c2f-cron-window-dst."}
+{"resource":"document:operations/nova-local-runner.md","kind":"document","content":"The local runner example uses ndl-8c2f-cron-window-local and is not deployed."}

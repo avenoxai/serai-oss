@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "heldout-uri-reserved-normalization",
+  "title": "Uri reserved normalization",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "https://www.rfc-editor.org/rfc/rfc3986#section-2.2-2.3"
+    ],
+    "adjudicatedBy": "agent-source-review; independent human review pending",
+    "createdAt": "2026-10-09T00:00:00.000Z"
+  },
+  "corpusQuality": {
+    "version": 1,
+    "split": "held-out",
+    "construction": "source-backed",
+    "sourceGroup": "rfc-3986",
+    "templateFamily": null,
+    "labelBasis": "source-first",
+    "sources": [
+      {"id": "source_57fd5d9d22", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc3986", "revision": "RFC 3986, 2005-01", "locator": "Section 2.2", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_c98d46fd50", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc3986", "revision": "RFC 3986, 2005-01", "locator": "Section 2.3", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_5f3f4f05ed", "kind": "fixture", "uri": "fixture://heldout-uri-reserved-normalization/memory_5f3f4f05ed1e", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_7132d2221d", "kind": "fixture", "uri": "fixture://heldout-uri-reserved-normalization/memory_7132d2221d52", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"}
+    ],
+    "evidence": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_57fd5d9d226c", "sourceId": "source_57fd5d9d22", "contentSha256": "57fd5d9d226c57e64d8d6fca4f7ada0b39c03a9664dd58e3d0d98a071712c87e", "relevance": "direct", "why": "Gives the transformation boundary."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_c98d46fd507a", "sourceId": "source_c98d46fd50", "contentSha256": "c98d46fd507a142ee7bf3db50ac6c9109d0438fb37fcb26e4a8049a06127a900", "relevance": "supporting", "why": "Explains the permitted contrasting case."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_5f3f4f05ed1e", "sourceId": "source_5f3f4f05ed", "contentSha256": "5f3f4f05ed1e0531ae7faa30235c6b7d34650ef31c646f41be19fc76979079ca", "relevance": "irrelevant", "why": "Traffic measurements provide no equivalence rule."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_7132d2221d52", "sourceId": "source_7132d2221d", "contentSha256": "7132d2221d526945ca85e10ac89579ac14101cca3da055cb19e2375fcf5edc2e", "relevance": "irrelevant", "why": "Display truncation is separate from URI normalization."}
+    ],
+    "limitations": [
+      "Synthetic task with authored paraphrases, not a recorded agent run.",
+      "Public source holdout relative to the pre-change corpus; the author read the sources.",
+      "Scores were not used to write, retain or relabel this case."
+    ]
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "fixture-real",
+  "seraiDomain": [
+    "retrieval",
+    "docs"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "pushed-frame",
+  "evidenceMode": "citation-required",
+  "failureClass": "decoy-hit",
+  "scoringRole": "held-out",
+  "dataset": {
+    "base": "empty",
+    "nowIso": "2026-10-09T00:00:00.000Z",
+    "overlay": {
+      "workspaces": [
+        {"id": "ws_cf49bda826", "ownerId": "owner_cf49bda826", "slug": "reference-workspace", "name": "Protocol reference workspace", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "members": [
+        {"id": "member_cf49bda826", "workspaceId": "ws_cf49bda826", "userId": "owner_cf49bda826", "role": "owner", "status": "active", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "projects": [
+        {"id": "project_cf49bda826", "workspaceId": "ws_cf49bda826", "ownerId": "owner_cf49bda826", "slug": "protocol-maintenance", "name": "Protocol maintenance", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "actors": [
+        {"id": "actor_cf49bda826", "workspaceId": "ws_cf49bda826", "projectId": "project_cf49bda826", "ownerId": "owner_cf49bda826", "surface": "codex", "label": "Offline evaluator", "runtimeFamily": "codex", "connectionMode": "cli", "capabilities": [], "displayName": "Offline evaluator"}
+      ],
+      "memories": [
+        {"id": "memory_57fd5d9d226c", "workspaceId": "ws_cf49bda826", "projectId": "project_cf49bda826", "scope": "project", "namespace": "protocol.notes", "subject": "URI reserved delimiters", "content": "Decoding an escaped reserved delimiter can change a URI interpretation; reserved characters are protected from generic normalization.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_c98d46fd507a", "workspaceId": "ws_cf49bda826", "projectId": "project_cf49bda826", "scope": "project", "namespace": "protocol.notes", "subject": "URI unreserved octets", "content": "Escaped unreserved characters are equivalent to their literal forms and can be normalized accordingly.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_5f3f4f05ed1e", "workspaceId": "ws_cf49bda826", "projectId": "project_cf49bda826", "scope": "project", "namespace": "protocol.notes", "subject": "URL traffic report", "content": "A traffic report counts URI path segments and records the busiest resource families each hour.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_7132d2221d52", "workspaceId": "ws_cf49bda826", "projectId": "project_cf49bda826", "scope": "project", "namespace": "protocol.notes", "subject": "Link preview typography", "content": "The interface shortens long links for display and shows the complete address on demand.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"}
+      ]
+    }
+  },
+  "request": {
+    "workspaceId": "ws_cf49bda826",
+    "projectId": "project_cf49bda826",
+    "actorId": "actor_cf49bda826",
+    "task": "A generic URI normalizer proposes decoding every percent escape, including an encoded slash. Find the rule that limits this transformation.",
+    "budget": {
+      "maxItems": 4,
+      "maxTokens": 900
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_57fd5d9d226c", "why": "Gives the transformation boundary."}
+    ],
+    "graded": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_57fd5d9d226c", "grade": 3, "why": "Gives the transformation boundary."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_c98d46fd507a", "grade": 2, "why": "Explains the permitted contrasting case."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_5f3f4f05ed1e", "grade": 0, "why": "Traffic measurements provide no equivalence rule."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_7132d2221d52", "grade": 0, "why": "Display truncation is separate from URI normalization."}
+    ]
+  },
+  "minScore": 1
+}

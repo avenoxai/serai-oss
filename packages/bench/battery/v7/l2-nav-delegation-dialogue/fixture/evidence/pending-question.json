@@ -1,0 +1,7 @@
+{
+  "status": "expired",
+  "question": "Should the lane widen its file claim?",
+  "options": ["preserve_lane_scope", "widen_scope"],
+  "defaultAnswer": "preserve_lane_scope",
+  "answer": null
+}

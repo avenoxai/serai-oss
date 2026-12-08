@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "delegate-purpose-brief",
+  "title": "Delegate purpose stays scoped down",
+  "decision": "frame.compile",
+  "provenance": { "kind": "real-trace", "sourceRefs": ["ctx-v2 delegate frame purpose", "packages/core/src/context/purpose.ts:16"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": { "base": "demo", "nowIso": "2026-06-12T00:00:00.000Z" },
+  "request": { "framePurpose": "delegate", "task": "Implement a narrow delegated bench lane." },
+  "labels": { "maxTokens": 800 }
+}

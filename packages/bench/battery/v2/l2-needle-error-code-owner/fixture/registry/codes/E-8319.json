@@ -1,0 +1,7 @@
+{
+  "code": "E-8319",
+  "owner": "restore-worker",
+  "status": "current",
+  "description": "Restore plan target volume capacity was insufficient.",
+  "note": "Single owner; no historical reassignment recorded for this code."
+}

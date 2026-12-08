@@ -1,0 +1,10 @@
+{
+  "change": "ch-f937-zenith-2025",
+  "snapshot": "sn-0a48-zenith",
+  "rollbackCommand": "rb-1b59-violet",
+  "evidence": [
+    "memory:zenith-active-change",
+    "document:receipts/zenith-snapshot.json",
+    "fact:zenith-rollback-command"
+  ]
+}

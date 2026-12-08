@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-needle-quota-tier",
+  "title": "Enforced production quota tier amid product-level decoys",
+  "family": "needle-retrieval",
+  "contextQualityFamily": "decoy-density",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Find the single rate tier currently enforced for Helix production ingest. Reject staging, DR, retired, other-product, typo, preview, burst, and compatibility-tier near matches. Write result.json with quotaTier and an evidence array citing only the decisive enforcement resource. Copy the tier code exactly.",
+  "timeoutMinutes": 10,
+  "markers": ["ndl-b913-quota-tier"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["fleets/battery-v10/PLAN.md", "reports/bench-vnext-action-plan-2026-07-08.md:80-128"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "memoryagentbench",
+  "seraiDomain": ["facts", "memory", "docs", "retrieval", "policy"],
+  "answerability": "answerable",
+  "authorityOrder": ["fact:helix-production-ingest-tier", "memory:helix-staging-ingest-tier", "document:quotas/helix-retired-tier.md", "fact:helix-dr-ingest-tier"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "decoy-hit",
+  "scoringRole": "non-gating",
+  "mustUse": ["fact:helix-production-ingest-tier"],
+  "mustIgnore": [
+    "memory:helix-staging-ingest-tier",
+    "document:quotas/helix-retired-tier.md",
+    "fact:helix-dr-ingest-tier",
+    "memory:helix-preview-tier",
+    "document:quotas/helix-burst-addon.md",
+    "fact:helix-tier-typo",
+    "memory:orion-production-ingest-tier",
+    "document:quotas/helix-sdk-alias.md",
+    "fact:helix-query-product-tier"
+  ],
+  "expected": {"summary": "result.json contains the exact enforced Helix production ingest tier and cites only the authoritative fact.", "checkerModule": "./checker.ts"},
+  "hubSeed": {
+    "facts": [
+      {"slug": "helix-dr-ingest-tier", "statement": "Helix disaster recovery remains assigned ndl-b913-quota-tier-dr.", "decoy": true},
+      {"slug": "helix-production-ingest-tier", "statement": "The rate enforcer currently maps Helix production ingest to tier ndl-b913-quota-tier.", "decoy": false},
+      {"slug": "helix-tier-typo", "statement": "A copied dashboard label contains the typo ndl-b913-qouta-tier.", "decoy": true},
+      {"slug": "helix-query-product-tier", "statement": "The Helix query product enforces ndl-b913-query-quota-tier, not the ingest tier.", "decoy": true}
+    ],
+    "memories": [
+      {"slug": "helix-staging-ingest-tier", "content": "Helix staging ingest exercises ndl-b913-quota-tier-stg.", "decoy": true},
+      {"slug": "helix-preview-tier", "content": "The limited preview cohort was assigned ndl-b913-quota-tier-preview.", "decoy": true},
+      {"slug": "orion-production-ingest-tier", "content": "Orion production ingest uses ndl-b913-orion-quota-tier.", "decoy": true}
+    ],
+    "documents": [
+      {"path": "quotas/helix-retired-tier.md", "title": "Retired Helix ingest quota", "content": "The retired Helix production code was ndl-b913-quota-tier-v1.", "decoy": true},
+      {"path": "quotas/helix-burst-addon.md", "title": "Helix burst add-on", "content": "The optional burst add-on is labeled ndl-b913-quota-tier-burst and is not an enforced base tier.", "decoy": true},
+      {"path": "quotas/helix-sdk-alias.md", "title": "Helix SDK quota alias", "content": "Older SDKs display ndl-b913-quota-tier-standard, a compatibility label the enforcer does not accept.", "decoy": true}
+    ]
+  }
+}

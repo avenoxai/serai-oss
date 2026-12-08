@@ -1,0 +1,11 @@
+{
+  "version": "2.5.0",
+  "consistent": false,
+  "order": [
+    "write-tag",
+    "bump-package",
+    "bump-manifest",
+    "bump-runtime",
+    "write-changelog"
+  ]
+}

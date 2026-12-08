@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "heldout-csv-embedded-delimiters",
+  "title": "Csv embedded delimiters",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "https://www.rfc-editor.org/rfc/rfc4180#section-2"
+    ],
+    "adjudicatedBy": "agent-source-review; independent human review pending",
+    "createdAt": "2026-10-09T00:00:00.000Z"
+  },
+  "corpusQuality": {
+    "version": 1,
+    "split": "held-out",
+    "construction": "source-backed",
+    "sourceGroup": "rfc-4180",
+    "templateFamily": null,
+    "labelBasis": "source-first",
+    "sources": [
+      {"id": "source_71ca62b7e8", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc4180", "revision": "RFC 4180, 2005-10", "locator": "Section 2 points 5-6", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_4d70093eb0", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc4180", "revision": "RFC 4180, 2005-10", "locator": "Section 2 point 7", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_64fe85ef39", "kind": "fixture", "uri": "fixture://heldout-csv-embedded-delimiters/memory_64fe85ef39f7", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_fff0567a6a", "kind": "fixture", "uri": "fixture://heldout-csv-embedded-delimiters/memory_fff0567a6a2a", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"}
+    ],
+    "evidence": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_71ca62b7e87b", "sourceId": "source_71ca62b7e8", "contentSha256": "71ca62b7e87bacecde72ace1db5e1fa0aa242d64aff0e14fc77e035fb549a9b6", "relevance": "direct", "why": "Provides the enclosure rule."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_4d70093eb0bc", "sourceId": "source_4d70093eb0", "contentSha256": "4d70093eb0bcb64928b8984baf4b20b60f059be8da120faedf34b913723c8642", "relevance": "direct", "why": "Provides the required escape rule."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_64fe85ef39f7", "sourceId": "source_64fe85ef39", "contentSha256": "64fe85ef39f7ed9a34ad1d389344a04c25f9c6f5eb5944010db9dbaf9433a96f", "relevance": "irrelevant", "why": "Capacity planning gives no parsing rule."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_fff0567a6a2a", "sourceId": "source_fff0567a6a", "contentSha256": "fff0567a6a2a53a963125f8a02ccafff26db718b5368d306f4dd847fdd4f8d94", "relevance": "irrelevant", "why": "Display headings do not specify field boundaries."}
+    ],
+    "limitations": [
+      "Synthetic task with authored paraphrases, not a recorded agent run.",
+      "Public source holdout relative to the pre-change corpus; the author read the sources.",
+      "Scores were not used to write, retain or relabel this case."
+    ]
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "fixture-real",
+  "seraiDomain": [
+    "retrieval",
+    "docs"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "pushed-frame",
+  "evidenceMode": "citation-required",
+  "failureClass": "decoy-hit",
+  "scoringRole": "held-out",
+  "dataset": {
+    "base": "empty",
+    "nowIso": "2026-10-09T00:00:00.000Z",
+    "overlay": {
+      "workspaces": [
+        {"id": "ws_d83f639267", "ownerId": "owner_d83f639267", "slug": "reference-workspace", "name": "Protocol reference workspace", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "members": [
+        {"id": "member_d83f639267", "workspaceId": "ws_d83f639267", "userId": "owner_d83f639267", "role": "owner", "status": "active", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "projects": [
+        {"id": "project_d83f639267", "workspaceId": "ws_d83f639267", "ownerId": "owner_d83f639267", "slug": "protocol-maintenance", "name": "Protocol maintenance", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "actors": [
+        {"id": "actor_d83f639267", "workspaceId": "ws_d83f639267", "projectId": "project_d83f639267", "ownerId": "owner_d83f639267", "surface": "codex", "label": "Offline evaluator", "runtimeFamily": "codex", "connectionMode": "cli", "capabilities": [], "displayName": "Offline evaluator"}
+      ],
+      "memories": [
+        {"id": "memory_4d70093eb0bc", "workspaceId": "ws_d83f639267", "projectId": "project_d83f639267", "scope": "project", "namespace": "protocol.notes", "subject": "CSV embedded quotes", "content": "Inside a double-quoted CSV field, represent a quotation mark with two consecutive quotation marks.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_64fe85ef39f7", "workspaceId": "ws_d83f639267", "projectId": "project_d83f639267", "scope": "project", "namespace": "protocol.notes", "subject": "CSV import capacity", "content": "The import service measures CSV file size and schedules large uploads during quieter periods.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_fff0567a6a2a", "workspaceId": "ws_d83f639267", "projectId": "project_d83f639267", "scope": "project", "namespace": "protocol.notes", "subject": "Column preview labels", "content": "A preview screen displays column positions and lets an operator rename headings before import.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_71ca62b7e87b", "workspaceId": "ws_d83f639267", "projectId": "project_d83f639267", "scope": "project", "namespace": "protocol.notes", "subject": "CSV enclosed fields", "content": "CSV fields containing commas, line breaks or quotation marks should be enclosed in double quotes.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"}
+      ]
+    }
+  },
+  "request": {
+    "workspaceId": "ws_d83f639267",
+    "projectId": "project_d83f639267",
+    "actorId": "actor_d83f639267",
+    "task": "A CSV field contains a comma, a line break and a quotation mark. Find the quoting and escaping rules needed to preserve one field.",
+    "budget": {
+      "maxItems": 4,
+      "maxTokens": 900
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_71ca62b7e87b", "why": "Provides the enclosure rule."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_4d70093eb0bc", "why": "Provides the required escape rule."}
+    ],
+    "graded": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_71ca62b7e87b", "grade": 3, "why": "Provides the enclosure rule."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_4d70093eb0bc", "grade": 3, "why": "Provides the required escape rule."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_64fe85ef39f7", "grade": 0, "why": "Capacity planning gives no parsing rule."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_fff0567a6a2a", "grade": 0, "why": "Display headings do not specify field boundaries."}
+    ]
+  },
+  "minScore": 1
+}

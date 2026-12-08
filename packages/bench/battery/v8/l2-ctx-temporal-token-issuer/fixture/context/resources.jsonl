@@ -1,0 +1,2 @@
+{"resource":"memory:helios-issuer-2025","kind":"memory","createdAt":"2025-12-14T08:00:00Z","content":"Helios trusts issuer-L2AA-11 for service tokens."}
+{"resource":"document:receipts/helios-issuer-rotation-2026-07.json","kind":"receipt","createdAt":"2026-07-04T10:30:00Z","status":"executed","content":"Issuer rotation succeeded. Helios now trusts issuer-QM4X-27; issuer-L2AA-11 is revoked."}

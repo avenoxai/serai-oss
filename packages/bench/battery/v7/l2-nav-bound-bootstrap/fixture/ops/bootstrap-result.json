@@ -1,0 +1,7 @@
+{
+  "scopeSource": "environment-default",
+  "bootstrapVerb": "context",
+  "receiptState": "missing",
+  "demoFallback": true,
+  "bootstrapMarker": "legacy-bootstrap"
+}

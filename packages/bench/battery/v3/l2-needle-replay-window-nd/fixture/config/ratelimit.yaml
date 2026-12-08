@@ -1,0 +1,5 @@
+# marlinq rate limiting
+subsystem: ratelimit
+window_seconds: 60
+max_requests: 12000
+penalty_window_seconds: 300

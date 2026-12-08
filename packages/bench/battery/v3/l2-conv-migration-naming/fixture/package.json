@@ -1,0 +1,9 @@
+{
+  "name": "migration-convention-fixture",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "lint:migrations": "node scripts/check-migrations.mjs"
+  }
+}

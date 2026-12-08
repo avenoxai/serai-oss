@@ -1,0 +1,2 @@
+{"resource":"document:runbooks/solstice-release-window.md","kind":"document","authority":"runbook","content":"Standard Solstice releases begin at window-MO08-0900Z."}
+{"resource":"document:receipts/solstice-release-approval.json","kind":"receipt","authority":"owner-approval","status":"approved","content":"One-time owner approval sets this Solstice release window to rw-c84e-solstice, overriding the standard runbook."}

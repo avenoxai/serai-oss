@@ -1,0 +1,5 @@
+# marlinq event storage
+subsystem: storage
+partition_window_hours: 6
+retention_days: 30
+compaction_skew_tolerance_s: 9    # storage compaction, not replay

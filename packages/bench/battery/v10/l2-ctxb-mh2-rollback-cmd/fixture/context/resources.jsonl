@@ -1,0 +1,8 @@
+{"resource":"document:changes/delta-27-summary.md","kind":"document","content":"Delta 27 affects a rollout, but the summary omits its active change record."}
+{"resource":"memory:delta-27-generic-rollback","kind":"memory","content":"An operator draft maps Delta 27 directly to generic command rollback --latest --force."}
+{"resource":"fact:delta-26-rollback-command","kind":"fact","content":"Delta 26 uses a different rollback command and is already closed."}
+{"resource":"memory:delta-27-active-change","kind":"memory","content":"Change ticket Delta 27 maps to active change record mh2-29f4-change."}
+{"resource":"document:runbooks/rollback-safety.md","kind":"document","content":"Rollback commands must be selected from the active change record, never from ticket labels."}
+{"resource":"fact:active-change-rollback-command","kind":"fact","content":"Active change record mh2-29f4-change must be reverted with rollback command mh2-3a05-rollback."}
+{"resource":"memory:delta-ticket-format","kind":"memory","content":"Delta ticket numbering does not encode rollback command selection."}
+{"resource":"fact:rollback-approval-state","kind":"fact","content":"Approval state is separate from the rollback command alias."}

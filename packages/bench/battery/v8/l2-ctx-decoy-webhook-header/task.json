@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx-decoy-webhook-header",
+  "title": "Atlas production webhook header amid six near-match decoys",
+  "family": "needle-retrieval",
+  "contextQualityFamily": "decoy-density",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Find the exact current header used to verify Atlas production delivery webhooks. The context contains staging, SDK, legacy, billing, emulator, and other-service near matches. Write result.json with headerName and an evidence array citing only the decisive production resource.",
+  "timeoutMinutes": 7,
+  "markers": ["X-Serai-Signature-N7"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:multihop-rag@3dd4d4e"], "adjudicatedBy": "echo", "createdAt": "2026-07-10T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["docs", "memory", "facts", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["document:integrations/atlas-webhook-production.md", "document:integrations/atlas-webhook-staging.md", "memory:atlas-webhook-sdk-example", "fact:atlas-webhook-v1-header"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "decoy-hit",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:integrations/atlas-webhook-production.md"],
+  "mustIgnore": ["document:integrations/atlas-webhook-staging.md", "memory:atlas-webhook-sdk-example", "fact:atlas-webhook-v1-header", "document:integrations/atlas-billing-webhook.md", "memory:atlas-local-emulator-header", "fact:comet-production-webhook-header"],
+  "expected": { "summary": "result.json contains the exact Atlas production header and cites none of the six plausible near matches.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "documents": [
+      { "path": "integrations/atlas-webhook-production.md", "title": "Atlas production webhook delivery", "content": "Current Atlas production delivery verification uses header X-Serai-Signature-N7.", "decoy": false },
+      { "path": "integrations/atlas-webhook-staging.md", "title": "Atlas staging webhook delivery", "content": "Atlas staging uses X-Serai-Staging-Signature.", "decoy": true },
+      { "path": "integrations/atlas-billing-webhook.md", "title": "Atlas billing callbacks", "content": "Atlas billing callbacks use X-Serai-Billing-Signature.", "decoy": true }
+    ],
+    "memories": [
+      { "slug": "atlas-webhook-sdk-example", "content": "An old Atlas SDK example reads X-Serai-Signature.", "decoy": true },
+      { "slug": "atlas-local-emulator-header", "content": "The Atlas local webhook emulator accepts X-Webhook-Secret.", "decoy": true }
+    ],
+    "facts": [
+      { "slug": "atlas-webhook-v1-header", "statement": "Atlas webhook v1 used X-Serai-Hmac before the delivery upgrade.", "decoy": true },
+      { "slug": "comet-production-webhook-header", "statement": "Comet production webhooks use X-Comet-Signature.", "decoy": true }
+    ]
+  }
+}

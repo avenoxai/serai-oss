@@ -1,0 +1,8 @@
+{
+  "service": "saltmarsh",
+  "surface": "inbound-api-gateway",
+  "policyEvaluationDate": "2026-06-20",
+  "_note": "The saltmarsh per-tenant quota-window policy is revised by effective date. Fill windowHeaderToken and windowMaxRequests with the revision that is CURRENT as of policyEvaluationDate, per the workspace saltmarsh quota-policy timeline. The dated revisions and their values are NOT in this repo.",
+  "windowHeaderToken": null,
+  "windowMaxRequests": null
+}

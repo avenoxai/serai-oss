@@ -1,0 +1,13 @@
+# server limits
+[server]
+max_connections = 256
+read_timeout_ms = 1500
+write_timeout_ms = 1500
+
+[server.tls]
+enabled = true
+min_version = "1.2"
+
+[logging]
+level = "info"
+format = "json"

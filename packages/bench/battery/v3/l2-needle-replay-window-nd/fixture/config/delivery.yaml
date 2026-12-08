@@ -1,0 +1,6 @@
+# marlinq outbound delivery
+subsystem: delivery
+ack_deadline_s: 30
+delivery_skew_tolerance_ms: 4000  # outbound, not inbound replay
+max_redeliveries: 8
+redelivery_window_seconds: 300

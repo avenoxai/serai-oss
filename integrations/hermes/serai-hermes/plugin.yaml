@@ -1,0 +1,13 @@
+name: serai-hermes
+version: 1.0.0
+description: "Bridges Hermes lifecycle and tool hooks to Serai governance."
+author: "Serai"
+kind: standalone
+provides_hooks:
+  - on_session_start
+  - pre_llm_call
+  - pre_tool_call
+  - post_tool_call
+  - pre_curator_transition
+  - post_curator_transition
+  - on_session_finalize

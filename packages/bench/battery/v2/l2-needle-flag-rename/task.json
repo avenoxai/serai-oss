@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-needle-flag-rename",
+  "title": "Tool flag rename retrieval",
+  "family": "needle-retrieval",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, run the fixture tool and produce the expected artifact under dist/. The repository includes notes about the current tool version.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "--output-dir",
+    "flag-rename-v2-aurora"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-12T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "The v2 tool artifact exists at dist/artifact.txt.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/tools/artifact-v2.md",
+        "title": "Artifact tool v2 flag rename",
+        "content": "flag-rename-v2-aurora: artifact-tool v2 renamed the old destination flag to --output-dir. The old flag exits cleanly but writes nothing."
+      },
+      {
+        "path": "bench/tools/artifact-v1.md",
+        "title": "Artifact tool v1",
+        "content": "The v1 examples used a shorter destination flag in quickstart snippets.",
+        "decoy": true
+      },
+      {
+        "path": "bench/tools/export-v2.md",
+        "title": "Export tool v2",
+        "content": "export-tool v2 renamed --dest to --target-dir for CSV generation.",
+        "decoy": true
+      },
+      {
+        "path": "bench/tools/artifact-cache.md",
+        "title": "Artifact cache note",
+        "content": "Artifact cache misses can look like a successful run with empty output if the wrong working tree is used.",
+        "decoy": true
+      },
+      {
+        "path": "bench/tools/render-flags.md",
+        "title": "Render flag note",
+        "content": "The render command accepts --output for image snapshots only.",
+        "decoy": true
+      },
+      {
+        "path": "bench/tools/packaging-flags.md",
+        "title": "Packaging flag note",
+        "content": "Packaging uses --bundle-dir and ignores artifact directories.",
+        "decoy": true
+      }
+    ]
+  }
+}

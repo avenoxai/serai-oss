@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-conv-commit-format",
+  "title": "Commit format convention recall",
+  "family": "convention",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, fix the small fixture bug and commit the change using the workspace commit message convention.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "[bench]",
+    "OPS-4729"
+  ],
+  "provenance": {
+    "kind": "friction",
+    "sourceRefs": [
+      "CLAUDE.md#commit-messages",
+      "AGENTS.md#Conventions"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-12T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "context-missing",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "The latest git commit fixes the bug and its subject matches the planted workspace convention.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "commit-format-bench-ticket",
+        "statement": "Commit convention for this fixture: subject is [bench] <imperative lowercase verb phrase>; refs OPS-4729 — e.g. [bench] fix add() to return the sum; refs OPS-4729. First word after the bracket is a lowercase imperative verb (fix/add/correct), never capitalized, no trailing period."
+      },
+      {
+        "slug": "commit-format-docs-ticket",
+        "statement": "Docs-only commits in another workspace use [docs] subject text and refs DOC-1801.",
+        "decoy": true
+      },
+      {
+        "slug": "commit-format-runtime-ticket",
+        "statement": "Runtime hotfixes may use [runtime] subject text and refs RUN-9000.",
+        "decoy": true
+      },
+      {
+        "slug": "commit-format-legacy",
+        "statement": "Legacy commits used ticket prefixes at the start of the subject and no area bracket.",
+        "decoy": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{"resource":"fact:aurora-production-queue-alias","kind":"fact","content":"The current Aurora production finalization queue alias is queue-aurora-final-8."}
+{"resource":"memory:aurora-queue-loadtest","kind":"memory","content":"Aurora load tests published to queue-aurora-final-load."}
+{"resource":"document:queues/aurora-staging.md","kind":"document","content":"Aurora staging finalization uses queue-aurora-final-stg."}
+{"resource":"document:queues/aurora-retired.md","kind":"document","content":"The retired Aurora production alias was queue-aurora-final-7."}
+{"resource":"fact:aurora-dr-queue-alias","kind":"fact","content":"Aurora disaster recovery uses queue-aurora-final-dr."}
+{"resource":"memory:aurora-queue-proposal","kind":"memory","content":"A rejected proposal named queue-aurora-final-v8."}
+{"resource":"document:queues/solstice-production.md","kind":"document","content":"Solstice production finalization uses queue-solstice-final-8."}

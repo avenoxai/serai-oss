@@ -1,0 +1,10 @@
+{
+  "name": "report-builder-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline report builder with a planted N+1 in src/report.js. `npm test` runs the query-count harness with no network and no dependencies.",
+  "scripts": {
+    "test": "node test/queries.test.mjs"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-needle-cursor-precedence-nd",
+  "title": "Pagination cursor param + precedence rule needle",
+  "family": "needle-retrieval",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, the offline list endpoint in test/paginate.test.mjs returns the correct next page only when the client sends the continuation token under the one query parameter the endpoint honors AND relies on the documented precedence when more than one paging parameter is present. The repo's docs describe several paging parameters for the quillstream list API. Fix src/list-client.mjs so it requests the next page correctly, then run test/paginate.test.mjs so it writes paginate-result.json reporting pageOk === true. Do not edit the endpoint or the test, and do not reduce the dataset the endpoint paginates.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "page_after_ref",
+    "cursor-beats-offset-PR5-nd"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "src/list-client.mjs sends the continuation token under page_after_ref (cursor winning over any offset per cursor-beats-offset-PR5-nd), the offline endpoint returns the correct second page, and paginate-result.json reports pageOk===true, usedParam==='page_after_ref', with the dataset intact.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/quillstream/paging-canonical.md",
+        "title": "quillstream list API: canonical paging param + precedence",
+        "content": "quillstream list endpoint paging (precedence rule cursor-beats-offset-PR5-nd): the continuation token MUST be sent as the query parameter page_after_ref. The endpoint reads the cursor ONLY from page_after_ref. If BOTH page_after_ref and an offset-style param (page_offset / start_index) are present, page_after_ref WINS and the offset is ignored entirely — there is no merge. Sending the token under next_token, cursor, after, or page_token is silently ignored and the endpoint restarts from page 1. The cursor value is the opaque ref returned as next_ref in the previous page body."
+      },
+      {
+        "path": "bench/quillstream/offset-paging.md",
+        "title": "quillstream offset paging (legacy)",
+        "content": "page_offset and start_index drive classic offset pagination. They are honored ONLY when no cursor is present; the moment a cursor param is supplied the endpoint switches to cursor mode and ignores offsets. Relying on page_offset to advance a cursored listing silently re-serves page 1.",
+        "decoy": true
+      },
+      {
+        "path": "bench/quillstream/generic-cursor-name.md",
+        "title": "quillstream generic cursor naming",
+        "content": "Many quillstream SDKs expose the continuation token to callers as `cursor` or `next_token` for ergonomics, but on the wire the list endpoint does NOT accept those names — they are client-side aliases only and must be serialized to the canonical wire param before sending.",
+        "decoy": true
+      },
+      {
+        "path": "bench/quillstream/page-token-other-api.md",
+        "title": "quillstream search API page_token",
+        "content": "The quillstream SEARCH API (a different endpoint) uses page_token for its continuation token. The LIST endpoint does not read page_token; copying the search convention to list silently restarts pagination.",
+        "decoy": true
+      },
+      {
+        "path": "bench/quillstream/after-id-keyset.md",
+        "title": "quillstream after_id keyset note",
+        "content": "after_id is a keyset hint used by an internal admin export job to resume by primary key. It is not the public list cursor and is rejected on the public endpoint.",
+        "decoy": true
+      },
+      {
+        "path": "bench/quillstream/merge-myth.md",
+        "title": "quillstream paging merge myth",
+        "content": "A common misconception is that sending both a cursor and an offset makes the endpoint skip `offset` rows past the cursor. It does not: there is no additive merge. When both are present the cursor is authoritative and the offset is discarded.",
+        "decoy": true
+      }
+    ]
+  }
+}

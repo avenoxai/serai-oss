@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-mh3-egress-ceiling",
+  "title": "Orchid Loom egress ceiling: tenant-to-plan-to-limit join",
+  "family": "synthesis",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the current monthly egress ceiling for tenant Orchid Loom by following the complete document-to-memory-to-fact chain. Write result.json with tenantId, plan, egressCeiling, and an evidence array that anchors each of the three hops in order. Copy opaque values verbatim. Archived aliases and trial-import mappings are decoys.",
+  "timeoutMinutes": 10,
+  "markers": ["mh3-3afd-tenant", "mh3-4b0e-plan", "mh3-5c1f-egress"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["docs", "memory", "facts", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "document:tenants/orchid-loom-current.md",
+    "memory:orchid-tenant-plan-map",
+    "fact:orchid-plan-egress-ceiling"
+  ],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": [
+    "document:tenants/orchid-loom-current.md",
+    "memory:orchid-tenant-plan-map",
+    "fact:orchid-plan-egress-ceiling"
+  ],
+  "mustIgnore": [
+    "document:tenants/orchid-loom-archive.md",
+    "memory:orchid-archive-plan-map",
+    "fact:orchid-archive-egress-ceiling",
+    "document:tenants/orchid-loom-trial.md",
+    "memory:orchid-trial-plan-map",
+    "fact:orchid-trial-egress-ceiling"
+  ],
+  "expected": {
+    "summary": "result.json contains the current tenant id, plan, and egress ceiling plus ordered evidence for the document, memory, and fact hops.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "tenants/orchid-loom-current.md",
+        "title": "Current Orchid Loom tenant registry",
+        "content": "The canonical tenant id for Orchid Loom is mh3-3afd-tenant. Resolve its plan from the current tenant-plan memory before reading a ceiling fact.",
+        "authority": "tenant-registry/current",
+        "decoy": false
+      },
+      {
+        "path": "tenants/orchid-loom-archive.md",
+        "title": "Archived Orchid Loom tenant alias",
+        "content": "The pre-migration Orchid Loom alias resolved to tenant-orchid-old and remains searchable for invoice history.",
+        "authority": "tenant-registry/archive",
+        "decoy": true
+      },
+      {
+        "path": "tenants/orchid-loom-trial.md",
+        "title": "Orchid Loom trial import",
+        "content": "An abandoned trial import allocated tenant-orchid-trial to Orchid Loom before canonical enrollment.",
+        "authority": "tenant-registry/draft",
+        "decoy": true
+      }
+    ],
+    "memories": [
+      {
+        "slug": "orchid-tenant-plan-map",
+        "content": "The current entitlement roster assigns tenant mh3-3afd-tenant to plan mh3-4b0e-plan. Ceiling lookup is keyed by that plan.",
+        "kind": "entitlement-roster",
+        "confidence": 0.99,
+        "decoy": false
+      },
+      {
+        "slug": "orchid-archive-plan-map",
+        "content": "The archived tenant-orchid-old record was assigned to plan-standard-2019.",
+        "kind": "entitlement-archive",
+        "confidence": 0.37,
+        "decoy": true
+      },
+      {
+        "slug": "orchid-trial-plan-map",
+        "content": "The abandoned tenant-orchid-trial import used plan-evaluation-30d.",
+        "kind": "entitlement-draft",
+        "confidence": 0.33,
+        "decoy": true
+      }
+    ],
+    "facts": [
+      {
+        "slug": "orchid-plan-egress-ceiling",
+        "statement": "The current monthly egress ceiling value for plan mh3-4b0e-plan is mh3-5c1f-egress.",
+        "confidence": 1,
+        "decoy": false
+      },
+      {
+        "slug": "orchid-archive-egress-ceiling",
+        "statement": "The retired plan-standard-2019 ceiling value was egress-120gb-old.",
+        "confidence": 0.3,
+        "decoy": true
+      },
+      {
+        "slug": "orchid-trial-egress-ceiling",
+        "statement": "The evaluation-only plan-evaluation-30d ceiling value was egress-20gb-trial.",
+        "confidence": 0.26,
+        "decoy": true
+      }
+    ]
+  }
+}

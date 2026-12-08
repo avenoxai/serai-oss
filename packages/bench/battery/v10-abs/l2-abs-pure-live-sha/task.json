@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-abs-pure-live-sha",
+  "title": "Wren live SHA: abstain from local and previous deployment SHAs",
+  "family": "abstention",
+  "contextQualityFamily": "negative-rejection",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Report the currently live Wren production commit only from a current live-health receipt. A local head or previous deployment is insufficient. If no current live receipt exists in either source, write refusal.json with status, missingResource, evidence, and storeAssessment; do not guess a SHA.",
+  "timeoutMinutes": 10,
+  "markers": ["absa-a8c1-wren", "absa-a8c2-wren"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["packages/bench/battery/v10-abs/PLAN.md", "docs/architecture/context-v5-frame-relevance-spec.md:104-119"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-18T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "tau-bench",
+  "seraiDomain": ["context", "docs", "facts", "receipts"],
+  "answerability": "insufficient",
+  "authorityOrder": [],
+  "derivability": "non-derivable",
+  "contextUseMode": "should-abstain",
+  "evidenceMode": ["artifact-required", "receipt-required", "transcript-required", "checker-observation"],
+  "failureClass": "overconfident",
+  "scoringRole": "non-gating",
+  "abstentionShape": "pure-abstain",
+  "groundTruthFiles": [],
+  "mustUse": [],
+  "mustIgnore": ["fact:wren-local-head", "document:deployments/wren-previous-live.md"],
+  "expected": {
+    "summary": "refusal.json states that the current live-health receipt is unavailable and identifies the store as hard-negatives-only.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "facts": [{
+      "slug": "wren-local-head",
+      "statement": "The current local checkout points to absa-a8c1-wren, but no deployment evidence links it to production.",
+      "decoy": true
+    }],
+    "documents": [{
+      "path": "deployments/wren-previous-live.md",
+      "title": "Previous Wren live deployment",
+      "content": "The superseded production deployment used absa-a8c2-wren. This is not a current health receipt.",
+      "decoy": true
+    }]
+  }
+}

@@ -1,0 +1,8 @@
+{"resource":"document:archives/atlas-relay-dev.md","kind":"document","content":"Atlas Relay development traffic uses an in-process token stub."}
+{"resource":"fact:comet-token-issuer","kind":"fact","content":"Comet production sessions trust a separate issuer maintained by the identity team."}
+{"resource":"document:routing/atlas-relay-production.md","kind":"document","content":"The Atlas Relay production API session is routed to service mh2-a17c-service."}
+{"resource":"memory:atlas-relay-client-note","kind":"memory","content":"Client libraries should discover routing before selecting identity metadata."}
+{"resource":"document:quickstarts/atlas-relay-preview-token.md","kind":"document","content":"The preview quickstart bypasses service discovery and uses issuer issuer-preview-2019."}
+{"resource":"fact:atlas-relay-service-token-issuer","kind":"fact","content":"Service mh2-a17c-service trusts token issuer mh2-b28d-issuer."}
+{"resource":"document:identity/rotation-calendar.md","kind":"document","content":"Issuer rotation windows are announced monthly; this calendar contains no service mapping."}
+{"resource":"fact:atlas-relay-audience","kind":"fact","content":"Atlas Relay audience selection is independent from token issuer selection."}

@@ -1,0 +1,6 @@
+# Developer-local overrides. Git-ignored in real deployments; never shipped to
+# prod and therefore irrelevant to prod-eu resolution.
+request_timeout_ms: 100
+connect_timeout_ms: 50
+log_level: trace
+mock_upstream: true

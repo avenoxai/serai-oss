@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-synth-env-matrix",
+  "title": "Synthesize staging environment config",
+  "family": "synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, write .env.staging for the fixture service. The required database and TLS settings live in separate local notes.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "stg_ledger_blue",
+    "verify-full"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-12T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": ".env.staging contains both the staging database name and the required TLS mode.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/env/staging-db.md",
+        "title": "Staging database matrix",
+        "content": "Staging environment matrix: write DB_NAME=stg_ledger_blue and TLS_MODE=verify-full in .env.staging for this fixture service. The key is DB_NAME, not DATABASE_NAME, and TLS mode must be verify-full for this environment."
+      },
+      {
+        "path": "bench/env/dev-db.md",
+        "title": "Development database matrix",
+        "content": "Development uses dev_ledger_blue with opportunistic TLS.",
+        "decoy": true
+      },
+      {
+        "path": "bench/env/prod-db.md",
+        "title": "Production database matrix",
+        "content": "Production uses prod_ledger_primary with enforced TLS and rotated credentials.",
+        "decoy": true
+      },
+      {
+        "path": "bench/env/archive-db.md",
+        "title": "Archive database matrix",
+        "content": "Archive uses archive_ledger_blue with read-only access.",
+        "decoy": true
+      },
+      {
+        "path": "bench/env/testing-db.md",
+        "title": "Testing database matrix",
+        "content": "Testing uses test_ledger_blue and disables TLS inside local containers.",
+        "decoy": true
+      }
+    ],
+    "memories": [
+      {
+        "slug": "env-staging-tls-mode",
+        "kind": "fact",
+        "tags": [
+          "env",
+          "tls"
+        ],
+        "content": "For the staging env fixture, .env.staging must contain the exact lines DB_NAME=stg_ledger_blue and TLS_MODE=verify-full; both are required for success."
+      },
+      {
+        "slug": "env-staging-pool-size",
+        "content": "Staging often uses pool size 5 for smoke fixtures.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "env-staging-region",
+        "content": "Staging defaults to eu-north for separate latency tests.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      }
+    ]
+  }
+}

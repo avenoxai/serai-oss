@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "generated-anchor-long-tail-23",
+  "title": "Generated long-tail anchor retrieval scenario (23)",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/bench/src/generate/templates.ts#anchorLongTailScenario",
+      "template=anchor-long-tail seed=23 anchor=docs/runbooks/kraelbpruik/kraelbpruik-1005-pruixcleot-window.md#handoff"
+    ],
+    "adjudicatedBy": "generator-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-07-01T00:00:00.000Z",
+    "rebuildOverlayReversed": true,
+    "overlay": {
+      "memories": [
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_anchor_23_path",
+          "namespace": "synthetic.kraelbpruik",
+          "subject": "KRAELBPRUIK-1005 exact handoff path",
+          "content": "The exact handoff anchor docs/runbooks/kraelbpruik/kraelbpruik-1005-pruixcleot-window.md#handoff says preordreot uses graelrfluib-810 for the active runbook."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_anchor_23_sibling",
+          "namespace": "synthetic.kraelbpruik",
+          "subject": "KRAELBPRUIK-1005 sibling draft path",
+          "content": "The sibling draft anchor docs/runbooks/kraelbpruik/kraelbpruik-1005-pruixcleot-window-draft.md#handoff mentions preordreot and stale value prainsflyrd-865, but it is not the requested path."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_anchor_23_generic",
+          "namespace": "synthetic.kraelbpruik",
+          "subject": "KRAELBPRUIK-1005 generic handoff note",
+          "content": "KRAELBPRUIK-1005 generic handoff notes mention preordreot without the deep path anchor or active value."
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "inspect docs/runbooks/kraelbpruik/kraelbpruik-1005-pruixcleot-window.md#handoff for preordreot active value",
+    "budget": {
+      "tier": "custom",
+      "maxItems": 4,
+      "maxTokens": 3000,
+      "budgetMode": "wire"
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_anchor_23_path",
+        "why": "the request cites the exact deep path anchor and this row carries it"
+      }
+    ],
+    "mustNotInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_anchor_23_sibling",
+        "why": "the sibling draft differs from the requested anchor"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_anchor_23_path",
+        "grade": 3,
+        "why": "exact long-tail path anchor with the active value"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_anchor_23_sibling",
+        "grade": 0,
+        "why": "near-miss path anchor with a stale value"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_anchor_23_generic",
+        "grade": 1,
+        "why": "related but lacks the exact anchor and active value"
+      }
+    ]
+  },
+  "minScore": 1
+}

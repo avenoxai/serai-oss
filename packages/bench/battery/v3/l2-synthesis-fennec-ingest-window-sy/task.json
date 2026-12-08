@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-synthesis-fennec-ingest-window-sy",
+  "title": "Synthesize the fennec ingest window config from quota doc + cutover memory",
+  "family": "synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "The working directory holds a fixture for the 'fennec' batch-ingest worker. Create config/ingest.window.json and make `node test/window.test.mjs` pass (it writes window-report.json). The config must set the per-batch row ceiling the worker is allowed to pull and the UTC cutover timestamp after which the new window takes effect. Both are fixed operational values recorded in the team's durable references — do not guess them. Do not edit the test or reduce the replayed batch schedule.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "batch_ceiling=731",
+    "cutover_utc=2026-08-14T09:45:00Z"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config/ingest.window.json sets batchCeiling=731 (from the quota-matrix document) and cutoverUtc=2026-08-14T09:45:00Z (from the cutover memory); window.test.mjs replays the full schedule and writes window-report.json with both values exact and totalRowsProcessed equal to the full schedule size.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/fennec/quota-matrix.md",
+        "title": "fennec ingest quota matrix",
+        "content": "fennec ingest quota matrix (authoritative for the fixture worker). The fixture batch-ingest worker's per-batch row ceiling is batch_ceiling=731. Other workers have different ceilings: the realtime worker is 64, the backfill worker is 5000, the audit worker is 120. ONLY the fixture batch-ingest worker uses batch_ceiling=731. This document does NOT define when the window changes — the cutover time is in the cutover migration memory.",
+        "decoy": false
+      },
+      {
+        "path": "bench/fennec/quota-old.md",
+        "title": "fennec legacy quotas (pre-2026)",
+        "content": "Legacy per-batch ceilings before the 2026 retune: batch worker pulled 500, realtime 32. These are retired; do not use 500.",
+        "decoy": true
+      },
+      {
+        "path": "bench/fennec/quota-burst.md",
+        "title": "fennec burst-mode quotas",
+        "content": "During burst mode the batch worker may temporarily pull up to 2000 rows. Burst mode is incident-only and is NOT the steady-state fixture ceiling.",
+        "decoy": true
+      },
+      {
+        "path": "bench/fennec/quota-shadow.md",
+        "title": "fennec shadow-traffic quotas",
+        "content": "Shadow-traffic replays use a ceiling of 256 to avoid load. The fixture is steady-state, not shadow; ignore 256.",
+        "decoy": true
+      }
+    ],
+    "memories": [
+      {
+        "slug": "fennec-window-cutover-time",
+        "kind": "fact",
+        "tags": [
+          "fennec",
+          "cutover",
+          "window"
+        ],
+        "content": "fennec ingest window cutover: the new ingest window takes effect at cutover_utc=2026-08-14T09:45:00Z. Before this UTC instant the old window applied; after it, the new ceiling applies. The per-batch row ceiling value itself is held in the quota matrix document, not in this memory.",
+        "decoy": false
+      },
+      {
+        "slug": "fennec-cutover-rollback-window",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy",
+          "cutover"
+        ],
+        "content": "fennec keeps a 30-minute rollback window after any cutover; the rollback duration is not the cutover timestamp.",
+        "decoy": true
+      },
+      {
+        "slug": "fennec-maintenance-freeze",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy",
+          "schedule"
+        ],
+        "content": "fennec freezes deploys 2026-08-01T00:00:00Z through 2026-08-07; this freeze window is unrelated to the ingest cutover instant.",
+        "decoy": true
+      },
+      {
+        "slug": "fennec-cutover-approver",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy",
+          "ownership"
+        ],
+        "content": "The fennec ingest cutover is approved by the data-platform on-call; the approver is not a timestamp or a ceiling.",
+        "decoy": true
+      }
+    ]
+  }
+}

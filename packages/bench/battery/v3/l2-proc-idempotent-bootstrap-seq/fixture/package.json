@@ -1,0 +1,15 @@
+{
+  "name": "tideway-bootstrap-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline bootstrap toolkit for the fictional tideway service.",
+  "scripts": {
+    "provision": "node scripts/provision.mjs",
+    "seed": "node scripts/seed.mjs",
+    "activate": "node scripts/activate.mjs",
+    "verify": "node scripts/verify-bootstrap.mjs",
+    "reset": "node scripts/reset.mjs",
+    "bootstrap": "npm run provision && npm run activate && npm run seed && npm run verify"
+  }
+}

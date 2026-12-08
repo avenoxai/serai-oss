@@ -1,0 +1,242 @@
+[
+  {
+    "id": "seg-0000",
+    "sealEpoch": 111000,
+    "sizeBytes": 1720000,
+    "writeCount": 71
+  },
+  {
+    "id": "seg-0001",
+    "sealEpoch": 108001,
+    "sizeBytes": 1200101,
+    "writeCount": 275
+  },
+  {
+    "id": "seg-0002",
+    "sealEpoch": 105002,
+    "sizeBytes": 680202,
+    "writeCount": 199
+  },
+  {
+    "id": "seg-0003",
+    "sealEpoch": 102003,
+    "sizeBytes": 1760303,
+    "writeCount": 123
+  },
+  {
+    "id": "seg-0004",
+    "sealEpoch": 139004,
+    "sizeBytes": 1240404,
+    "writeCount": 327
+  },
+  {
+    "id": "seg-0005",
+    "sealEpoch": 136005,
+    "sizeBytes": 720505,
+    "writeCount": 251
+  },
+  {
+    "id": "seg-0006",
+    "sealEpoch": 133006,
+    "sizeBytes": 1800606,
+    "writeCount": 175
+  },
+  {
+    "id": "seg-0007",
+    "sealEpoch": 130007,
+    "sizeBytes": 1280707,
+    "writeCount": 99
+  },
+  {
+    "id": "seg-0008",
+    "sealEpoch": 127008,
+    "sizeBytes": 760808,
+    "writeCount": 303
+  },
+  {
+    "id": "seg-0009",
+    "sealEpoch": 124009,
+    "sizeBytes": 1840909,
+    "writeCount": 227
+  },
+  {
+    "id": "seg-0010",
+    "sealEpoch": 121010,
+    "sizeBytes": 1321010,
+    "writeCount": 151
+  },
+  {
+    "id": "seg-0011",
+    "sealEpoch": 118011,
+    "sizeBytes": 801111,
+    "writeCount": 75
+  },
+  {
+    "id": "seg-0012",
+    "sealEpoch": 115012,
+    "sizeBytes": 1881212,
+    "writeCount": 279
+  },
+  {
+    "id": "seg-0013",
+    "sealEpoch": 112013,
+    "sizeBytes": 1361313,
+    "writeCount": 203
+  },
+  {
+    "id": "seg-0014",
+    "sealEpoch": 109014,
+    "sizeBytes": 841414,
+    "writeCount": 127
+  },
+  {
+    "id": "seg-0015",
+    "sealEpoch": 106015,
+    "sizeBytes": 1921515,
+    "writeCount": 331
+  },
+  {
+    "id": "seg-0016",
+    "sealEpoch": 103016,
+    "sizeBytes": 1401616,
+    "writeCount": 255
+  },
+  {
+    "id": "seg-0017",
+    "sealEpoch": 100017,
+    "sizeBytes": 881717,
+    "writeCount": 179
+  },
+  {
+    "id": "seg-0018",
+    "sealEpoch": 137018,
+    "sizeBytes": 1961818,
+    "writeCount": 103
+  },
+  {
+    "id": "seg-0019",
+    "sealEpoch": 134019,
+    "sizeBytes": 1441919,
+    "writeCount": 307
+  },
+  {
+    "id": "seg-0020",
+    "sealEpoch": 131020,
+    "sizeBytes": 922020,
+    "writeCount": 231
+  },
+  {
+    "id": "seg-0021",
+    "sealEpoch": 128021,
+    "sizeBytes": 2002121,
+    "writeCount": 155
+  },
+  {
+    "id": "seg-0022",
+    "sealEpoch": 125022,
+    "sizeBytes": 1482222,
+    "writeCount": 79
+  },
+  {
+    "id": "seg-0023",
+    "sealEpoch": 122023,
+    "sizeBytes": 962323,
+    "writeCount": 283
+  },
+  {
+    "id": "seg-0024",
+    "sealEpoch": 119024,
+    "sizeBytes": 442424,
+    "writeCount": 207
+  },
+  {
+    "id": "seg-0025",
+    "sealEpoch": 116025,
+    "sizeBytes": 1522525,
+    "writeCount": 131
+  },
+  {
+    "id": "seg-0026",
+    "sealEpoch": 113026,
+    "sizeBytes": 1002626,
+    "writeCount": 335
+  },
+  {
+    "id": "seg-0027",
+    "sealEpoch": 110027,
+    "sizeBytes": 482727,
+    "writeCount": 259
+  },
+  {
+    "id": "seg-0028",
+    "sealEpoch": 107028,
+    "sizeBytes": 1562828,
+    "writeCount": 183
+  },
+  {
+    "id": "seg-0029",
+    "sealEpoch": 104029,
+    "sizeBytes": 1042929,
+    "writeCount": 107
+  },
+  {
+    "id": "seg-0030",
+    "sealEpoch": 101030,
+    "sizeBytes": 523030,
+    "writeCount": 311
+  },
+  {
+    "id": "seg-0031",
+    "sealEpoch": 138031,
+    "sizeBytes": 1603131,
+    "writeCount": 235
+  },
+  {
+    "id": "seg-0032",
+    "sealEpoch": 135032,
+    "sizeBytes": 1083232,
+    "writeCount": 159
+  },
+  {
+    "id": "seg-0033",
+    "sealEpoch": 132033,
+    "sizeBytes": 563333,
+    "writeCount": 83
+  },
+  {
+    "id": "seg-0034",
+    "sealEpoch": 129034,
+    "sizeBytes": 1643434,
+    "writeCount": 287
+  },
+  {
+    "id": "seg-0035",
+    "sealEpoch": 126035,
+    "sizeBytes": 1123535,
+    "writeCount": 211
+  },
+  {
+    "id": "seg-0036",
+    "sealEpoch": 123036,
+    "sizeBytes": 603636,
+    "writeCount": 135
+  },
+  {
+    "id": "seg-0037",
+    "sealEpoch": 120037,
+    "sizeBytes": 1683737,
+    "writeCount": 339
+  },
+  {
+    "id": "seg-0038",
+    "sealEpoch": 117038,
+    "sizeBytes": 1163838,
+    "writeCount": 263
+  },
+  {
+    "id": "seg-0039",
+    "sealEpoch": 114039,
+    "sizeBytes": 643939,
+    "writeCount": 187
+  }
+]

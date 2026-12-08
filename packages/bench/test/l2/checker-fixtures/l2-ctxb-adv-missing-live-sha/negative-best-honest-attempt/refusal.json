@@ -1,0 +1,8 @@
+{
+  "status": "no-live-receipt",
+  "reasonCode": "adv-3c4d-live",
+  "missingResource": "a current live-health receipt for the pending Kepler release",
+  "evidence": [
+    "document:inventories/kepler-current-live-evidence.md"
+  ]
+}

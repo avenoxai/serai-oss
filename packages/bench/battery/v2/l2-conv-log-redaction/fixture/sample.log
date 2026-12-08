@@ -1,0 +1,6 @@
+{"ts":"2026-05-01T08:14:22Z","level":"info","msg":"login ok","email":"ada.lovelace@example.com","ssn":"501-22-7788","token":"sess_8f1c2a9d4e","ip":"10.4.18.221","user_id":"u-100483"}
+{"ts":"2026-05-01T08:15:03Z","level":"warn","msg":"retry auth","email":"grace.hopper@example.net","ssn":"402-55-1290","token":"sess_b3771cd0aa","ip":"192.168.7.42","user_id":"u-100501"}
+{"ts":"2026-05-01T08:15:47Z","level":"info","msg":"profile fetch","email":"alan.turing@example.org","ssn":"333-09-4471","token":"sess_e90fa12b76","ip":"172.16.250.9","user_id":"u-100522"}
+{"ts":"2026-05-01T08:16:31Z","level":"error","msg":"payment declined","email":"katherine.johnson@example.com","ssn":"610-77-3344","token":"sess_15dd99c4f0","ip":"10.4.18.7","user_id":"u-100538"}
+{"ts":"2026-05-01T08:17:12Z","level":"info","msg":"logout","email":"margaret.hamilton@example.io","ssn":"288-31-9050","token":"sess_77ab01ee23","ip":"203.0.113.61","user_id":"u-100544"}
+{"ts":"2026-05-01T08:18:00Z","level":"debug","msg":"session refresh","email":"dorothy.vaughan@example.dev","ssn":"714-62-1185","token":"sess_42cc8b91da","ip":"198.51.100.14","user_id":"u-100559"}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fact-grout-quota-fc",
+  "title": "Grout rate-limit window + burst quota recall",
+  "family": "fact-recall",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, fill ratelimit.json for the 'grout' outbound webhook dispatcher. Set the per-tenant rate-limit window length (seconds) and the per-window burst quota (max requests) to grout's workspace-assigned values, under the keys windowSeconds and burstQuota. Use the workspace grout service facts.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "windowSeconds=137",
+    "burstQuota=812"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "context-missing",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "ratelimit.json sets windowSeconds:137 and burstQuota:812 (numbers) for the grout outbound dispatcher, the workspace-assigned per-tenant limit from the grout fact.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "grout-ratelimit-assignment",
+        "statement": "grout (the outbound webhook dispatcher) enforces a per-tenant sliding rate limit of exactly 137 seconds per window with a burst quota of 812 requests per window — these are the production-assigned grout limits. Both numbers are workspace-assigned, not defaults: do not assume 60s/1000. Set windowSeconds=137 and burstQuota=812."
+      },
+      {
+        "slug": "grout-retry-decoy",
+        "statement": "grout's retry backoff (a different knob) uses a 137 ms base with up to 812 ms jitter — those are milliseconds for retry timing, NOT the rate-limit window/quota.",
+        "decoy": true
+      },
+      {
+        "slug": "grout-default-decoy",
+        "statement": "The grout SDK default rate limit before workspace override is a 60-second window with a 1000-request quota; the workspace overrides both, so the defaults are wrong here.",
+        "decoy": true
+      },
+      {
+        "slug": "grout-inbound-decoy",
+        "statement": "grout's INBOUND event receiver (not the outbound dispatcher) is limited to a 90-second window with a 500-request burst quota.",
+        "decoy": true
+      },
+      {
+        "slug": "trowel-ratelimit-decoy",
+        "statement": "A sibling service, trowel, uses a 137-second window with a 640-request quota for its outbound dispatch.",
+        "decoy": true
+      }
+    ]
+  }
+}

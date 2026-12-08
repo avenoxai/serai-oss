@@ -1,0 +1,352 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------------------------------
+   Above-the-fold hero entrance — pure CSS so the headline/subline/CTAs are legible at FIRST
+   PAINT, before framer-motion (~46KB gz) downloads and hydrates. These classes replace, for
+   the hero's above-fold usages only, the framer MaskReveal/Reveal initial states that today
+   render the copy hidden (translateY(115%) inside an overflow-hidden clip; opacity 0) until
+   JS arrives. Below-the-fold scroll-triggered reveals keep their framer whileInView path.
+
+   Parity mapping (framer config -> CSS):
+     MaskReveal line: initial y:"115%" -> animate y:0, 0.85s, ease [0.22,1,0.36,1]
+                      => @keyframes hero-rise-line, cubic-bezier(0.22,1,0.36,1), 0.85s
+     Reveal:          initial {opacity:0, y} -> {opacity:1, y:0}, 0.7s, ease [0.22,1,0.36,1]
+                      => @keyframes hero-rise-fade, cubic-bezier(0.22,1,0.36,1), 0.7s
+   No springs are used on the hero text path, so the bezier is an exact translation.
+   `animation-fill-mode: both` makes the pre-delay pose equal the old framer initial hidden
+   state, so there is no flash-of-visible-then-restart when hydration attaches. Per-element
+   duration/delay/travel are set inline to mirror each framer call exactly. The travel of the
+   fade is read from the --hero-rise-y custom property so one keyframe serves y=12 and y=14.
+   Reduced motion freezes both — see the kill-switch in the reduce media query below. ------ */
+@keyframes hero-rise-line {
+  from {
+    transform: translateY(115%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-rise-fade {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hero-rise-y, 18px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rise-line {
+  animation: hero-rise-line 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-rise-fade {
+  animation: hero-rise-fade 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 10%;
+    --primary: 222 47% 11%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 14% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 220 14% 94%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 222 47% 11%;
+    --radius: 0.5rem;
+
+    --status-live: 142 71% 45%;
+    --status-idle: 220 9% 60%;
+    --status-healthy: 142 71% 45%;
+    --status-pending: 38 92% 50%;
+    --status-committed: 142 71% 45%;
+    --risk-read: 142 71% 45%;
+    --risk-write: 38 92% 50%;
+    --risk-external: 0 72% 51%;
+    --risk-destructive: 0 84% 45%;
+
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 0% 96%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 9%;
+    --muted-foreground: 0 0% 67%;
+    --accent: 0 0% 10%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 96%;
+    --border: 0 0% 14%;
+    --input: 0 0% 15%;
+    --ring: 0 0% 82%;
+
+    --status-live: 142 71% 50%;
+    --status-idle: 220 9% 55%;
+    --status-healthy: 142 71% 50%;
+    --status-pending: 38 92% 55%;
+    --status-committed: 142 71% 50%;
+    --risk-read: 142 71% 50%;
+    --risk-write: 38 92% 55%;
+    --risk-external: 0 72% 55%;
+    --risk-destructive: 0 84% 55%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  /* Anchor jumps glide instead of teleporting — marketing surface only (the .grain
+     root marks it), so hub panels keep instant programmatic scrolls. Skipped under
+     reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html:has(.grain) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Global complement to the per-component useReducedMotion guards (which only cover the
+     JS/framer-motion animations): when the OS asks for reduced motion, freeze the decorative
+     *infinite* CSS animations too — ember flicker, the agents marquee, the ping ring, the
+     brand pulse dot. Skeleton `animate-pulse` is intentionally left running: a frozen loading
+     skeleton reads as a stalled page, not a calmer one. */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-ember-flicker,
+    .animate-marquee,
+    .animate-ping,
+    .animate-pulse-dot,
+    .hero-rise-line,
+    .hero-rise-fade {
+      animation: none !important;
+    }
+  }
+
+  /* Text selection in the brand register — ember on night, everywhere. */
+  ::selection {
+    background: rgba(214, 133, 47, 0.85);
+    color: #000000;
+  }
+
+  body {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  button,
+  a {
+    transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+  }
+}
+
+@layer utilities {
+  /* Film grain — fixed overlay so the whole marketing surface breathes like real footage.
+     Viewport-fixed (not document-height): the compositor keeps one screen-sized noise layer
+     instead of repainting a page-tall blend surface on scroll, and static grain over moving
+     content is how real film grain behaves anyway. */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Editorial serif rendering for the marketing headlines. */
+  .font-serif {
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Ember radial glow used behind the gate / hero focal points. */
+  .ember-radial {
+    background: radial-gradient(
+      60% 60% at 50% 40%,
+      rgba(214, 133, 47, 0.22) 0%,
+      rgba(58, 27, 18, 0.12) 38%,
+      transparent 72%
+    );
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    );
+  }
+}
+
+/* React Flow (Logic Graph) → app design tokens. Deliberately unlayered and `html`-prefixed
+   so these override @xyflow/react/dist/style.css (which is imported unlayered) in BOTH light
+   and dark. The tokens themselves flip with the `.dark` class on <html>, so the whole canvas
+   — pane, nodes, edges, controls, minimap — tracks the active theme automatically. */
+html .react-flow {
+  --xy-background-color: hsl(var(--card));
+  --xy-background-pattern-color: hsl(var(--border));
+  --xy-node-background-color: hsl(var(--card));
+  --xy-node-color: hsl(var(--card-foreground));
+  --xy-node-border: 1px solid hsl(var(--border));
+  --xy-node-boxshadow-hover: 0 0 0 1px hsl(var(--ring) / 0.35);
+  --xy-node-boxshadow-selected: 0 0 0 1px hsl(var(--ring) / 0.6);
+  --xy-edge-stroke: hsl(var(--muted-foreground) / 0.55);
+  --xy-edge-stroke-selected: hsl(var(--ring));
+  --xy-edge-label-background-color: hsl(var(--card));
+  --xy-edge-label-color: hsl(var(--card-foreground));
+  --xy-controls-button-background-color: hsl(var(--card));
+  --xy-controls-button-background-color-hover: hsl(var(--muted));
+  --xy-controls-button-color: hsl(var(--card-foreground));
+  --xy-controls-button-color-hover: hsl(var(--card-foreground));
+  --xy-controls-button-border-color: hsl(var(--border));
+  --xy-controls-box-shadow: 0 0 0 1px hsl(var(--border) / 0.6);
+  --xy-minimap-background-color: hsl(var(--card));
+  --xy-minimap-mask-background-color: hsl(var(--background) / 0.65);
+  --xy-minimap-node-background-color: hsl(var(--muted-foreground));
+  --xy-attribution-background-color: transparent;
+}
+
+/* Obsidian-style callouts (rendered by remarkCallouts in markdown-document.tsx). A tone accent —
+   recovered from the surviving `callout-<tone>` class — drives the left border, icon, and title
+   colour; the box is the accent at low alpha over the card surface. Prefixed with `.prose` so these
+   beat the typography plugin's zero-specificity `:where()` defaults in both light and dark. */
+.prose .callout {
+  --callout-accent: var(--muted-foreground);
+  margin: 1.1rem 0;
+  border: 1px solid hsl(var(--callout-accent) / 0.3);
+  border-left: 3px solid hsl(var(--callout-accent));
+  border-radius: 0.5rem;
+  background: hsl(var(--callout-accent) / 0.07);
+  padding: 0.7rem 0.9rem;
+}
+.prose .callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  color: hsl(var(--callout-accent));
+}
+.prose .callout-icon {
+  display: inline-flex;
+  align-items: center;
+  color: hsl(var(--callout-accent));
+}
+.prose .callout-body {
+  margin-top: 0.4rem;
+}
+.prose .callout-body > :first-child {
+  margin-top: 0;
+}
+.prose .callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Foldable callout ([!type]+/-): the <summary> carries the title; hide the native disclosure marker
+   (the callout already shows its own icon) and add a chevron that rotates with the open state. */
+.prose details.callout > summary.callout-summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+}
+.prose details.callout > summary.callout-summary::-webkit-details-marker {
+  display: none;
+}
+.prose details.callout > summary.callout-summary::after {
+  content: "›";
+  margin-left: auto;
+  padding-left: 0.5rem;
+  font-size: 1rem;
+  line-height: 1;
+  color: hsl(var(--callout-accent));
+  transition: transform 0.15s ease;
+}
+.prose details.callout[open] > summary.callout-summary::after {
+  transform: rotate(90deg);
+}
+
+.prose .callout-note {
+  --callout-accent: 217 70% 55%;
+}
+.prose .callout-info {
+  --callout-accent: 199 89% 48%;
+}
+.prose .callout-tip {
+  --callout-accent: 172 66% 45%;
+}
+.prose .callout-success {
+  --callout-accent: 142 71% 42%;
+}
+.prose .callout-question {
+  --callout-accent: 38 92% 50%;
+}
+.prose .callout-warning {
+  --callout-accent: 32 95% 50%;
+}
+.prose .callout-failure {
+  --callout-accent: 0 72% 51%;
+}
+.prose .callout-danger {
+  --callout-accent: 0 84% 58%;
+}
+.prose .callout-bug {
+  --callout-accent: 0 72% 51%;
+}
+.prose .callout-example {
+  --callout-accent: 271 70% 62%;
+}
+.prose .callout-quote {
+  --callout-accent: 220 9% 46%;
+}

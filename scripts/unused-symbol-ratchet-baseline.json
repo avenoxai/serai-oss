@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "packages": {
+    "core": 692,
+    "cli": 321,
+    "mcp": 4,
+    "web": 2
+  }
+}

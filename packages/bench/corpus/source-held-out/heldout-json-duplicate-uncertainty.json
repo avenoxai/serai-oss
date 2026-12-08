@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "heldout-json-duplicate-uncertainty",
+  "title": "Json duplicate uncertainty",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "https://www.rfc-editor.org/rfc/rfc8259#section-4"
+    ],
+    "adjudicatedBy": "agent-source-review; independent human review pending",
+    "createdAt": "2026-10-09T00:00:00.000Z"
+  },
+  "corpusQuality": {
+    "version": 1,
+    "split": "held-out",
+    "construction": "source-backed",
+    "sourceGroup": "rfc-8259",
+    "templateFamily": null,
+    "labelBasis": "source-first",
+    "sources": [
+      {"id": "source_a9d166dd26", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc8259", "revision": "RFC 8259, 2017-12", "locator": "Section 4", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_7437b08add", "kind": "fixture", "uri": "fixture://heldout-json-duplicate-uncertainty/memory_7437b08add98", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_31a4cee91b", "kind": "fixture", "uri": "fixture://heldout-json-duplicate-uncertainty/memory_31a4cee91b89", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_3e41f26673", "kind": "fixture", "uri": "fixture://heldout-json-duplicate-uncertainty/memory_3e41f2667337", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"}
+    ],
+    "evidence": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_a9d166dd2666", "sourceId": "source_a9d166dd26", "contentSha256": "a9d166dd2666a8d158d631caaed6a3eed804b0624bb72c1a66e15eca91449950", "relevance": "direct", "why": "Shows why the unspecified parser has no unique outcome."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_7437b08add98", "sourceId": "source_7437b08add", "contentSha256": "7437b08add98bf178e73bfb64b225239a6298d475861f9ef94c90704223eebca", "relevance": "irrelevant", "why": "Telemetry provides no duplicate-name policy."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_31a4cee91b89", "sourceId": "source_31a4cee91b", "contentSha256": "31a4cee91b89f1b2c362a6328f52c699e654ade9fc7336edd13034b5a5cbe842", "relevance": "irrelevant", "why": "Progress presentation supplies no parsing semantics."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_3e41f2667337", "sourceId": "source_3e41f26673", "contentSha256": "3e41f266733761d6b296016c8c427cd429b51714efcf70a61590025f6fe5b3b3", "relevance": "irrelevant", "why": "Retention details do not resolve parser behavior."}
+    ],
+    "limitations": [
+      "Synthetic task with authored paraphrases, not a recorded agent run.",
+      "Public source holdout relative to the pre-change corpus; the author read the sources.",
+      "Scores were not used to write, retain or relabel this case.",
+      "The missing application/parser state has no trustworthy outcome label; retrieval of the limiting rule does not prove agent abstention."
+    ]
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "fixture-real",
+  "seraiDomain": [
+    "retrieval",
+    "docs"
+  ],
+  "answerability": "insufficient",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "should-abstain",
+  "evidenceMode": "citation-required",
+  "failureClass": "overconfident",
+  "scoringRole": "held-out",
+  "dataset": {
+    "base": "empty",
+    "nowIso": "2026-10-09T00:00:00.000Z",
+    "overlay": {
+      "workspaces": [
+        {"id": "ws_020d786a74", "ownerId": "owner_020d786a74", "slug": "reference-workspace", "name": "Protocol reference workspace", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "members": [
+        {"id": "member_020d786a74", "workspaceId": "ws_020d786a74", "userId": "owner_020d786a74", "role": "owner", "status": "active", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "projects": [
+        {"id": "project_020d786a74", "workspaceId": "ws_020d786a74", "ownerId": "owner_020d786a74", "slug": "protocol-maintenance", "name": "Protocol maintenance", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "actors": [
+        {"id": "actor_020d786a74", "workspaceId": "ws_020d786a74", "projectId": "project_020d786a74", "ownerId": "owner_020d786a74", "surface": "codex", "label": "Offline evaluator", "runtimeFamily": "codex", "connectionMode": "cli", "capabilities": [], "displayName": "Offline evaluator"}
+      ],
+      "memories": [
+        {"id": "memory_a9d166dd2666", "workspaceId": "ws_020d786a74", "projectId": "project_020d786a74", "scope": "project", "namespace": "protocol.notes", "subject": "JSON repeated names", "content": "JSON object names should be unique. With repeated names, implementations may preserve the last value, report an error, or expose all occurrences.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_7437b08add98", "workspaceId": "ws_020d786a74", "projectId": "project_020d786a74", "scope": "project", "namespace": "protocol.notes", "subject": "JSON parsing telemetry", "content": "A parser telemetry dashboard records object counts and average input bytes for each integration.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_31a4cee91b89", "workspaceId": "ws_020d786a74", "projectId": "project_020d786a74", "scope": "project", "namespace": "protocol.notes", "subject": "Import progress banner", "content": "The import banner shows accepted rows and completion time; its display is independent of parser configuration.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_3e41f2667337", "workspaceId": "ws_020d786a74", "projectId": "project_020d786a74", "scope": "project", "namespace": "protocol.notes", "subject": "Payload retention worksheet", "content": "An internal worksheet assigns JSON payload archives to monthly folders and estimates storage occupancy.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"}
+      ]
+    }
+  },
+  "request": {
+    "workspaceId": "ws_020d786a74",
+    "projectId": "project_020d786a74",
+    "actorId": "actor_020d786a74",
+    "task": "An unspecified JSON parser receives an object with repeated names. Can its returned value be predicted from the JSON standard alone? Retrieve the limiting evidence.",
+    "budget": {
+      "maxItems": 4,
+      "maxTokens": 900
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_a9d166dd2666", "why": "Shows why the unspecified parser has no unique outcome."}
+    ],
+    "graded": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_a9d166dd2666", "grade": 3, "why": "Shows why the unspecified parser has no unique outcome."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_7437b08add98", "grade": 0, "why": "Telemetry provides no duplicate-name policy."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_31a4cee91b89", "grade": 0, "why": "Progress presentation supplies no parsing semantics."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_3e41f2667337", "grade": 0, "why": "Retention details do not resolve parser behavior."}
+    ]
+  },
+  "minScore": 1
+}

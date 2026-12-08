@@ -1,0 +1,83 @@
+{
+  "name": "@serai/core",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./approval-display": {
+      "types": "./dist/approval-display.d.ts",
+      "default": "./dist/approval-display.js"
+    },
+    "./hook": {
+      "types": "./dist/hook.d.ts",
+      "default": "./dist/hook.js"
+    },
+    "./scheduler-runners": {
+      "types": "./dist/scheduler-runners.d.ts",
+      "default": "./dist/scheduler-runners.js"
+    },
+    "./verification/acceptance-contract": {
+      "types": "./dist/verification/acceptance-contract.d.ts",
+      "default": "./dist/verification/acceptance-contract.js"
+    },
+    "./verification": {
+      "types": "./dist/verification/index.d.ts",
+      "default": "./dist/verification/index.js"
+    },
+    "./jev": {
+      "types": "./dist/jev/host.d.ts",
+      "default": "./dist/jev/host.js"
+    },
+    "./runtime": {
+      "types": "./dist/store/runtime-async.d.ts",
+      "default": "./dist/store/runtime-async.js"
+    },
+    "./runs": {
+      "types": "./dist/run-events.d.ts",
+      "default": "./dist/run-events.js"
+    },
+    "./decisions": {
+      "types": "./dist/decisions/index.d.ts",
+      "default": "./dist/decisions/index.js"
+    },
+    "./store/sqlite": {
+      "types": "./dist/store/sqlite.d.ts",
+      "default": "./dist/store/sqlite.js"
+    },
+    "./store/jsonl": {
+      "types": "./dist/store/jsonl.d.ts",
+      "default": "./dist/store/jsonl.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --incremental --tsBuildInfoFile dist/.tsbuildinfo && node ../../scripts/finalize-package-dist.mjs .",
+    "typecheck": "node --max-old-space-size=6144 ../../node_modules/typescript/bin/tsc -p tsconfig.test.json",
+    "lint": "node --max-old-space-size=6144 ../../node_modules/typescript/bin/tsc -p tsconfig.test.json",
+    "test": "node ../../scripts/run-package-tests.mjs",
+    "test:watch": "vitest",
+    "measure:boundaries": "node --import tsx scripts/measure-boundaries.ts"
+  },
+  "dependencies": {
+    "@cedar-policy/cedar-wasm": "^4.11.0",
+    "@modelcontextprotocol/sdk": "^1.18.1",
+    "@supabase/supabase-js": "^2.106.0",
+    "better-sqlite3": "^12.11.1",
+    "gpt-tokenizer": "^3.4.0",
+    "js-tiktoken": "^1.0.21",
+    "yaml": "^2.9.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "tsx": "^4.19.2",
+    "vitest": "^3.2.6",
+    "esbuild": "^0.28.1"
+  }
+}

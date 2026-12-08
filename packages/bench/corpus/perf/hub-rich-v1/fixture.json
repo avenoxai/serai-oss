@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "serai.perf-fixture.v1",
+  "id": "hub-rich-v1",
+  "workspaceId": "ws_perf_rich",
+  "projectId": "proj_perf_serai",
+  "task": "Prepare a governed deployment with memory, receipts, approvals, skills, and documents present.",
+  "expected": {
+    "mustInclude": ["approval gate", "receipt ledger", "project memory", "skill forge"],
+    "mustDenyCrossTenant": true
+  },
+  "records": {
+    "memories": 8,
+    "documents": 5,
+    "skills": 6,
+    "receipts": 12,
+    "tools": 9
+  }
+}

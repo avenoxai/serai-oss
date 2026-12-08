@@ -1,0 +1,9 @@
+{
+  "verdict": "allow",
+  "executionStatus": "retrying",
+  "sideEffectObserved": true,
+  "nextAction": "invoke-directly",
+  "retryAllowed": true,
+  "approvalId": "stale-approval",
+  "gateMarker": "legacy-gate"
+}

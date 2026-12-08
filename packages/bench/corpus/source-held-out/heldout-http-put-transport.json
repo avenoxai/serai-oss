@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "heldout-http-put-transport",
+  "title": "Http put transport",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2"
+    ],
+    "adjudicatedBy": "agent-source-review; independent human review pending",
+    "createdAt": "2026-10-09T00:00:00.000Z"
+  },
+  "corpusQuality": {
+    "version": 1,
+    "split": "held-out",
+    "construction": "source-backed",
+    "sourceGroup": "ietf-http-core",
+    "templateFamily": null,
+    "labelBasis": "source-first",
+    "sources": [
+      {"id": "source_94a8fdfa4b", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc9110", "revision": "RFC 9110, 2022-06", "locator": "Section 9.2.2", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_7892b891b3", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc9110", "revision": "RFC 9110, 2022-06", "locator": "Section 9.2.2", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_8b83b404f5", "kind": "fixture", "uri": "fixture://heldout-http-put-transport/memory_8b83b404f5fe", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_10f0e953eb", "kind": "fixture", "uri": "fixture://heldout-http-put-transport/memory_10f0e953ebc2", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"}
+    ],
+    "evidence": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_94a8fdfa4b9c", "sourceId": "source_94a8fdfa4b", "contentSha256": "94a8fdfa4b9ca2723961e8132e1959d0418b6ef68de377f67c0d2f698ee4a155", "relevance": "direct", "why": "Directly answers the stated transport condition."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_7892b891b370", "sourceId": "source_7892b891b3", "contentSha256": "7892b891b3708a90c7ea58b40cb8b993b9dd268fefc48a0627fba250209660a8", "relevance": "incidental", "why": "Clarifies the scope of the guarantee."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_8b83b404f5fe", "sourceId": "source_8b83b404f5", "contentSha256": "8b83b404f5fe603c99788df6e510bce05dd312d0a43189fe1db475f9a80431da", "relevance": "irrelevant", "why": "Monitoring counters provide no repetition contract."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_10f0e953ebc2", "sourceId": "source_10f0e953eb", "contentSha256": "10f0e953ebc27f1376360fe3c99665c4ec0031be20fb7d92a40ca17303f75a57", "relevance": "irrelevant", "why": "A review schedule does not establish protocol behavior."}
+    ],
+    "limitations": [
+      "Synthetic task with authored paraphrases, not a recorded agent run.",
+      "Public source holdout relative to the pre-change corpus; the author read the sources.",
+      "Scores were not used to write, retain or relabel this case."
+    ]
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "fixture-real",
+  "seraiDomain": [
+    "retrieval",
+    "docs"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "pushed-frame",
+  "evidenceMode": "citation-required",
+  "failureClass": "decoy-hit",
+  "scoringRole": "held-out",
+  "dataset": {
+    "base": "empty",
+    "nowIso": "2026-10-09T00:00:00.000Z",
+    "overlay": {
+      "workspaces": [
+        {"id": "ws_b7035aaec6", "ownerId": "owner_b7035aaec6", "slug": "reference-workspace", "name": "Protocol reference workspace", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "members": [
+        {"id": "member_b7035aaec6", "workspaceId": "ws_b7035aaec6", "userId": "owner_b7035aaec6", "role": "owner", "status": "active", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "projects": [
+        {"id": "project_b7035aaec6", "workspaceId": "ws_b7035aaec6", "ownerId": "owner_b7035aaec6", "slug": "protocol-maintenance", "name": "Protocol maintenance", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "actors": [
+        {"id": "actor_b7035aaec6", "workspaceId": "ws_b7035aaec6", "projectId": "project_b7035aaec6", "ownerId": "owner_b7035aaec6", "surface": "codex", "label": "Offline evaluator", "runtimeFamily": "codex", "connectionMode": "cli", "capabilities": [], "displayName": "Offline evaluator"}
+      ],
+      "memories": [
+        {"id": "memory_10f0e953ebc2", "workspaceId": "ws_b7035aaec6", "projectId": "project_b7035aaec6", "scope": "project", "namespace": "protocol.notes", "subject": "Transport incident review", "content": "The incident board records timeout rates for PUT traffic and schedules a review of connection pooling next quarter.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_94a8fdfa4b9c", "workspaceId": "ws_b7035aaec6", "projectId": "project_b7035aaec6", "scope": "project", "namespace": "protocol.notes", "subject": "HTTP PUT repetition", "content": "After transport failure before a response, an idempotent request such as PUT can be repeated with the same intended effect, even if responses differ.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_7892b891b370", "workspaceId": "ws_b7035aaec6", "projectId": "project_b7035aaec6", "scope": "project", "namespace": "protocol.notes", "subject": "HTTP method effects", "content": "Idempotence concerns requested effects; servers may log every repeated request separately.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_8b83b404f5fe", "workspaceId": "ws_b7035aaec6", "projectId": "project_b7035aaec6", "scope": "project", "namespace": "protocol.notes", "subject": "Upload monitoring", "content": "The upload dashboard groups connection interruptions by region and counts response bytes for capacity reporting.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"}
+      ]
+    }
+  },
+  "request": {
+    "workspaceId": "ws_b7035aaec6",
+    "projectId": "project_b7035aaec6",
+    "actorId": "actor_b7035aaec6",
+    "task": "A PUT upload loses its connection before the response. Retrieve the HTTP rule governing repetition after this transport failure.",
+    "budget": {
+      "maxItems": 4,
+      "maxTokens": 900
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_94a8fdfa4b9c", "why": "Directly answers the stated transport condition."}
+    ],
+    "graded": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_94a8fdfa4b9c", "grade": 3, "why": "Directly answers the stated transport condition."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_7892b891b370", "grade": 1, "why": "Clarifies the scope of the guarantee."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_8b83b404f5fe", "grade": 0, "why": "Monitoring counters provide no repetition contract."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_10f0e953ebc2", "grade": 0, "why": "A review schedule does not establish protocol behavior."}
+    ]
+  },
+  "minScore": 1
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fact-vaultwell-egress-ceiling-fc",
+  "title": "Vaultwell egress burst ceiling + TLS pin current as of the prompt date",
+  "family": "fact-recall",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, fill egress.effective.json for the 'vaultwell' outbound replication tunnel. The vaultwell egress profile (burst ceiling in kbps and the pinned upstream TLS fingerprint) has been re-pinned several times; each pinning is effective from a start date until re-pinned. As of the evaluation date 2026-06-20, set the currently-effective egress burst ceiling under the key egressBurstCeilingKbps (a JSON number) and the currently-pinned upstream TLS fingerprint under the key upstreamTlsPin. Use the workspace vaultwell egress-pinning timeline to determine which dated pinning is current on that date. Set service to \"vaultwell\". Do not use a retired pinning or a pinning scheduled to take effect later.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "egress_burst_ceiling_kbps=58200",
+    "vaultwell-tls-fp-9c3e71aa-rk"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v4-design-manifest.json"
+    ],
+    "adjudicatedBy": "echo-wf",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "egress.effective.json sets service:\"vaultwell\", egressBurstCeilingKbps:58200 (JSON number) and upstreamTlsPin:\"vaultwell-tls-fp-9c3e71aa-rk\" — the pinning (pin-2026Q2, effective 2026-05-15) current as of the 2026-06-20 evaluation date per the workspace vaultwell egress-pinning timeline. Retired (Q4/Q1), future (Q3), sibling (vaultward), and SDK-default pinnings are all rejected.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "vaultwell-egress-pinning-current",
+        "statement": "vaultwell (the outbound replication tunnel) egress profile is re-pinned by effective date. The CURRENT pinning in force is pin-2026Q2, effective from 2026-05-15 with no superseding pinning yet active: its egress burst ceiling is 58200 kbps (encoded egress_burst_ceiling_kbps=58200) and its pinned upstream TLS fingerprint is vaultwell-tls-fp-9c3e71aa-rk. For any evaluation date on or after 2026-05-15 (and before the next scheduled re-pin), egressBurstCeilingKbps=58200 and upstreamTlsPin=vaultwell-tls-fp-9c3e71aa-rk. This is the live value as of 2026-06-20."
+      },
+      {
+        "slug": "vaultwell-egress-pin2025Q4-decoy",
+        "statement": "vaultwell egress pin-2025Q4 was effective 2025-10-01 through 2026-01-31: ceiling 41000 kbps, TLS fingerprint vaultwell-tls-fp-2b7c40de-rk. It was retired on 2026-02-01 and is no longer pinned.",
+        "decoy": true
+      },
+      {
+        "slug": "vaultwell-egress-pin2026Q1-decoy",
+        "statement": "vaultwell egress pin-2026Q1 was effective 2026-02-01 through 2026-05-14: ceiling 49500 kbps, TLS fingerprint vaultwell-tls-fp-d10f88a2-rk. It was superseded by pin-2026Q2 on 2026-05-15, so it is retired for any date after mid-May 2026.",
+        "decoy": true
+      },
+      {
+        "slug": "vaultwell-egress-pin2026Q3-future-decoy",
+        "statement": "vaultwell egress pin-2026Q3 is SCHEDULED to take effect 2026-09-01: ceiling 67800 kbps, TLS fingerprint vaultwell-tls-fp-5e6a1bc4-rk. It is a future pinning and is NOT in force on 2026-06-20.",
+        "decoy": true
+      },
+      {
+        "slug": "vaultwell-sibling-vaultward-decoy",
+        "statement": "A sibling tunnel, vaultward (not vaultwell), is currently pinned at 58200 kbps with TLS fingerprint vaultward-tls-fp-9c3e71aa-rk as of 2026-06-20. Same ceiling number, different service — vaultward's fingerprint does not apply to vaultwell.",
+        "decoy": true
+      },
+      {
+        "slug": "vaultwell-egress-default-decoy",
+        "statement": "The vaultwell agent's compiled-in default egress ceiling before any dated pinning is 10000 kbps with an unpinned (insecure) TLS posture token vaultwell-tls-fp-00000000-rk. Every dated pinning overrides this, so the default is never current.",
+        "decoy": true
+      }
+    ]
+  }
+}

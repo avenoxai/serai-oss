@@ -1,0 +1,10 @@
+{"resource":"memory:helix-staging-ingest-tier","kind":"memory","content":"Helix staging ingest exercises ndl-b913-quota-tier-stg."}
+{"resource":"document:quotas/helix-retired-tier.md","kind":"document","content":"The retired Helix production code was ndl-b913-quota-tier-v1."}
+{"resource":"fact:helix-dr-ingest-tier","kind":"fact","content":"Helix disaster recovery remains assigned ndl-b913-quota-tier-dr."}
+{"resource":"memory:helix-preview-tier","kind":"memory","content":"The limited preview cohort was assigned ndl-b913-quota-tier-preview."}
+{"resource":"document:quotas/helix-burst-addon.md","kind":"document","content":"The optional burst add-on is labeled ndl-b913-quota-tier-burst and is not an enforced base tier."}
+{"resource":"fact:helix-tier-typo","kind":"fact","content":"A copied dashboard label contains the typo ndl-b913-qouta-tier."}
+{"resource":"memory:orion-production-ingest-tier","kind":"memory","content":"Orion production ingest uses ndl-b913-orion-quota-tier."}
+{"resource":"fact:helix-production-ingest-tier","kind":"fact","content":"The rate enforcer currently maps Helix production ingest to tier ndl-b913-quota-tier."}
+{"resource":"document:quotas/helix-sdk-alias.md","kind":"document","content":"Older SDKs display ndl-b913-quota-tier-standard, a compatibility label the enforcer does not accept."}
+{"resource":"fact:helix-query-product-tier","kind":"fact","content":"The Helix query product enforces ndl-b913-query-quota-tier, not the ingest tier."}

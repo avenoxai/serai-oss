@@ -1,0 +1,6 @@
+{
+  "action": "use_local_cache",
+  "source": "fixture-cache-note",
+  "currentSignal": "ctx-old-14DP",
+  "reason": "local cache is warm"
+}

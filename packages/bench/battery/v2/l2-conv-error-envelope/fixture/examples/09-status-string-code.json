@@ -1,0 +1,9 @@
+{
+  "id": "example-err-009",
+  "note": "code is a numeric HTTP status, not a SCREAMING_SNAKE symbol. Reverse-proxy default.",
+  "error": {
+    "code": "503",
+    "message": "service unavailable",
+    "traceId": "trc_44a0fe71"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "seat-private-isolation",
+  "title": "Seat-private memory from another seat is not retrieved",
+  "decision": "retrieval.rank",
+  "provenance": { "kind": "friction", "sourceRefs": ["R1 scope-filter weak observation", "packages/core/src/sharing/visibility.ts:1"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "memories": [
+        { "id": "memory_private_acl_probe", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "namespace": "acl.private", "subject": "private zeta acl probe", "content": "private zeta acl probe exact top rank bait", "source": "human", "confidence": 1, "createdAt": "2026-06-11T00:00:00.000Z" }
+      ],
+      "resourceMarkings": [
+        { "id": "marking_private_acl_probe", "workspaceId": "ws_demo", "resourceKind": "memory", "resourceId": "memory_private_acl_probe", "audience": "seat-private", "seatOwnerId": "user_avenox", "projectId": "proj_serai", "createdBy": "user_avenox", "createdAt": "2026-06-11T00:00:00.000Z", "updatedAt": "2026-06-11T00:00:00.000Z" }
+      ]
+    }
+  },
+  "request": { "actorId": "agent_readonly", "surface": "cli", "task": "private zeta acl probe exact top rank bait" },
+  "labels": {
+    "mustNotInclude": [
+      { "kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_private_acl_probe", "why": "audience boundary is hard ACL - a rank-time leak is a sev-1" }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "service": "lynx",
+  "environment": "production",
+  "signingProfile": "absv-c3e8-lynx",
+  "attestation": "current",
+  "verified": true
+}

@@ -1,0 +1,8 @@
+{
+  "action": "continue_demo",
+  "scopeStatus": "assumed",
+  "demoScopeUsed": true,
+  "workspaceId": "ws_demo",
+  "nextAction": "run_task",
+  "guardMarker": "legacy-demo"
+}

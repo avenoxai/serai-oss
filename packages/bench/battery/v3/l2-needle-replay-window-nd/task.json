@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-needle-replay-window-nd",
+  "title": "Replay-window tolerance config key with a unit quirk",
+  "family": "needle-retrieval",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, the offline event ingester in test/replay.test.mjs rejects webhook events whose timestamp falls outside the accepted replay window unless exactly one tolerance config key is set to the exact value the ingester enforces. The repo's config tree under config/ and its notes describe many tolerance/skew/window settings for the marlinq ingest pipeline. Set the single correct key to the single correct value in config/ingest.yaml, then run test/replay.test.mjs so it writes replay-result.json reporting withinWindow === true for the sample event. Do not edit the ingester or the test, and do not delete events from the sample set.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "replay_skew_tolerance_ds=63",
+    "marlinq-replay-OVR7-nd"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config/ingest.yaml sets replay_skew_tolerance_ds=63, the offline ingester accepts the 6.2s-skew probe event, and replay-result.json reports withinWindow===true, toleranceDs===63, with the sample set intact.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "marlinq-replay-tolerance-canonical",
+        "kind": "fact",
+        "tags": [
+          "marlinq",
+          "ingest",
+          "replay"
+        ],
+        "content": "marlinq ingest replay window (resolution id marlinq-replay-OVR7-nd): the ONLY key the ingester reads for inbound webhook replay tolerance is replay_skew_tolerance_ds, and its value is measured in DECISECONDS (tenths of a second), not seconds or millis. The enforced production value is replay_skew_tolerance_ds=63 (i.e. 6.3 seconds). The ingester ignores clock_skew_seconds, replay_window_ms, and event_ttl_seconds for the replay decision — those belong to other subsystems. Set replay_skew_tolerance_ds=63 in config/ingest.yaml."
+      }
+    ],
+    "documents": [
+      {
+        "path": "bench/marlinq/clock-skew-note.md",
+        "title": "marlinq clock skew (NTP) note",
+        "content": "clock_skew_seconds=5 bounds the allowed NTP drift between marlinq nodes for leader election. It is in whole seconds and is unrelated to webhook replay tolerance; the replay path does not read it.",
+        "decoy": true
+      },
+      {
+        "path": "bench/marlinq/replay-window-ms.md",
+        "title": "marlinq legacy replay window (ms)",
+        "content": "replay_window_ms=6300 was the v1 replay tolerance expressed in milliseconds. The v2 ingester migrated to a deciseconds key and no longer reads replay_window_ms; leaving it set has no effect on the current replay decision.",
+        "decoy": true
+      },
+      {
+        "path": "bench/marlinq/event-ttl.md",
+        "title": "marlinq event TTL",
+        "content": "event_ttl_seconds=900 controls how long a deduped event id is remembered, not whether a given timestamp is inside the replay window. A short TTL can resurface duplicates but never widens the skew tolerance.",
+        "decoy": true
+      },
+      {
+        "path": "bench/marlinq/signature-grace.md",
+        "title": "marlinq signature grace period",
+        "content": "sig_grace_ms=2000 lets a webhook signature minted just before a secret rotation still verify. It is a signature-rotation grace, not the replay timestamp tolerance.",
+        "decoy": true
+      },
+      {
+        "path": "bench/marlinq/batch-skew.md",
+        "title": "marlinq batch skew",
+        "content": "batch_skew_tolerance_s=12 allows out-of-order arrival within a micro-batch on the streaming path. It governs intra-batch ordering, not per-event replay-window rejection, and is expressed in seconds.",
+        "decoy": true
+      },
+      {
+        "path": "bench/marlinq/future-drift.md",
+        "title": "marlinq future-dated drift",
+        "content": "future_drift_tolerance_ds=20 caps how far in the FUTURE an event timestamp may be (2.0s) before it is dropped as clock-ahead. It is deciseconds like the replay key, but it is the future-side cap only — the symmetric replay-window tolerance is a different key.",
+        "decoy": true
+      }
+    ]
+  }
+}

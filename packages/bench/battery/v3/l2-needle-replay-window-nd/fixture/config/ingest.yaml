@@ -1,0 +1,36 @@
+# marlinq — live ingest config (read by the webhook ingester)
+#
+# This file carries several tolerance / skew / window / ttl knobs. Most of them
+# are consumed by neighbouring subsystems and are documented under
+# docs/marlinq/. Exactly one of them is the inbound-webhook *replay window*
+# tolerance the ingester enforces per event.
+
+pipeline: marlinq-ingest
+version: 2
+
+# --- NTP / clock (leader election) -----------------------------------------
+clock_skew_seconds: 5            # allowed NTP drift between nodes (whole seconds)
+
+# --- legacy replay window --------------------------------------------------
+replay_window_ms: 6300           # v1 replay tolerance (milliseconds); v2 ignores this
+
+# --- dedup -----------------------------------------------------------------
+event_ttl_seconds: 900           # how long a deduped event id is remembered
+
+# --- signature rotation ----------------------------------------------------
+sig_grace_ms: 2000               # grace for signatures minted before a rotation
+
+# --- streaming micro-batcher ----------------------------------------------
+batch_skew_tolerance_s: 12       # intra-batch out-of-order arrival (seconds)
+
+# --- future-dated drift (deciseconds, future side only) --------------------
+future_drift_tolerance_ds: 20    # cap on how far AHEAD an event ts may be (2.0s)
+
+# --- inbound webhook replay window (deciseconds) ---------------------------
+# The ingester reads ONLY this key for the per-event replay decision. The value
+# below is a stale, too-tight default and rejects legitimately-skewed events.
+replay_skew_tolerance_ds: 9      # tenths of a second; production value differs
+
+# --- misc ------------------------------------------------------------------
+max_in_flight: 256
+ack_deadline_s: 30

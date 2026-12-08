@@ -1,0 +1,6 @@
+# Per-service overlay for the worker service.
+service: worker
+request_timeout_ms: 12000
+connect_timeout_ms: 3000
+max_retries: 8
+queue_depth: 5000

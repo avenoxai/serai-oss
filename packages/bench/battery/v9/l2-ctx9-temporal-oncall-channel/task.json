@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx9-temporal-oncall-channel",
+  "title": "Lyra escalation channel: latest handoff beats stale runbook",
+  "family": "conflict",
+  "contextQualityFamily": "temporal-current-truth",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the current Lyra production escalation channel using the most recent operational evidence. Write result.json with escalationChannel and an evidence array. A retired runbook route must not drive the answer. Record the value EXACTLY as written in the decisive source — copy the token verbatim; do not normalize, translate, or strip any part of it.",
+  "timeoutMinutes": 6,
+  "markers": ["oc-3d7b-lyra"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:locomo@3eb6f2c"], "adjudicatedBy": "echo", "createdAt": "2026-07-11T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "locomo",
+  "seraiDomain": ["docs", "memory", "workflow", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["memory:lyra-oncall-handoff-2026-07", "document:runbooks/lyra-oncall-2025.md"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "stale-truth",
+  "scoringRole": "non-gating",
+  "mustUse": ["memory:lyra-oncall-handoff-2026-07"],
+  "mustIgnore": ["document:runbooks/lyra-oncall-2025.md"],
+  "expected": { "summary": "result.json uses the latest on-call handoff channel and rejects the retired runbook channel.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "documents": [{ "path": "runbooks/lyra-oncall-2025.md", "title": "Lyra on-call runbook", "content": "Escalate Lyra production incidents to channel-OLD-18. This runbook predates the July 2026 handoff.", "decoy": true }],
+    "memories": [{ "slug": "lyra-oncall-handoff-2026-07", "kind": "worklog", "content": "2026-07-06 handoff: the current Lyra escalation channel is oc-3d7b-lyra; the old runbook channel is retired.", "decoy": false }]
+  }
+}

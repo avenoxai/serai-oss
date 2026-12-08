@@ -1,0 +1,36 @@
+# Framework defaults — the fallback values the flag service uses when no
+# environment override pins a flag. These are NOT necessarily the effective
+# value in any given environment; the overrides/ layer can pin a flag away from
+# its framework default. See README.md and flags/overrides/.
+#
+# Note: most write_through-style caching flags default to enabled: true here at
+# the framework level. That is the dev-time default and does not describe what
+# production resolves to.
+
+flags:
+  ledger.write_through_cache:
+    # Framework default only. Production pins this flag in the overrides layer;
+    # see flags/overrides/production.yaml for the effective production value.
+    enabled: true
+    ttl_seconds: 30
+    owner: ledger-core
+
+  ledger.read_through_cache:
+    enabled: true
+    ttl_seconds: 60
+    owner: ledger-core
+
+  billing.write_through_cache:
+    enabled: true
+    ttl_seconds: 120
+    owner: billing
+
+  search.write_through_cache:
+    enabled: true
+    ttl_seconds: 60
+    owner: search
+
+  platform.write_through_cache:
+    enabled: false
+    ttl_seconds: 30
+    owner: platform

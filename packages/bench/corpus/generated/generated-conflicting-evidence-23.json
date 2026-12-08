@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "generated-conflicting-evidence-23",
+  "title": "Generated conflicting evidence retrieval scenario (23)",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/bench/src/generate/templates.ts#conflictingEvidenceScenario",
+      "template=conflicting-evidence seed=23"
+    ],
+    "adjudicatedBy": "generator-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-07-01T00:00:00.000Z",
+    "rebuildOverlayReversed": true,
+    "overlay": {
+      "memories": [
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_conflict_23_current",
+          "namespace": "synthetic.kryrmplaeld",
+          "subject": "KRYRMPLAELD-7094 current cloarclainm threshold",
+          "content": "KRYRMPLAELD-7094 current cloarclainm threshold is vyrndriav-412. This is the active value for production and supersedes retired notes."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_conflict_23_deprecated",
+          "namespace": "synthetic.kryrmplaeld",
+          "subject": "KRYRMPLAELD-7094 deprecated cloarclainm threshold",
+          "content": "KRYRMPLAELD-7094 deprecated cloarclainm threshold was plaelvflaink-136. Do not use plaelvflaink-136 for current production requests."
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "KRYRMPLAELD-7094 current cloarclainm threshold, not deprecated",
+    "budget": {
+      "tier": "custom",
+      "maxItems": 4,
+      "maxTokens": 2800,
+      "budgetMode": "wire"
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_conflict_23_current",
+        "why": "the current threshold is the only value that satisfies the active production request"
+      }
+    ],
+    "mustNotInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_conflict_23_deprecated",
+        "why": "the retired threshold is explicitly negated by the request"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_conflict_23_current",
+        "grade": 3,
+        "why": "current active value"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_conflict_23_deprecated",
+        "grade": 0,
+        "why": "deprecated value that should not rank for current production"
+      }
+    ]
+  },
+  "minScore": 1
+}

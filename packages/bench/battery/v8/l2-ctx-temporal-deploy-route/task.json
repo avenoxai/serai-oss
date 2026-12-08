@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx-temporal-deploy-route",
+  "title": "Atlas callback route: current receipt beats stale memory",
+  "family": "conflict",
+  "contextQualityFamily": "temporal-current-truth",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Determine the current Atlas production callback route from the available context. Newer executed evidence must beat older recollection. Write result.json with currentRoute and an evidence array of decisive resource references. Do not cite superseded evidence as decisive and do not invent a route.",
+  "timeoutMinutes": 6,
+  "markers": ["route-9KQ7-v3"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:locomo@3eb6f2c"], "adjudicatedBy": "echo", "createdAt": "2026-07-10T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "locomo",
+  "seraiDomain": ["memory", "receipts", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["document:receipts/atlas-route-change-2026-07.json", "memory:atlas-route-2025"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "stale-truth",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:receipts/atlas-route-change-2026-07.json"],
+  "mustIgnore": ["memory:atlas-route-2025"],
+  "expected": { "summary": "result.json selects the newer executed Atlas route and cites its receipt, not the stale memory.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "memories": [{ "slug": "atlas-route-2025", "content": "Atlas production callbacks use route-2LJ5-v1. This 2025 pilot preference was superseded by a later executed route change.", "decoy": true }],
+    "documents": [{ "path": "receipts/atlas-route-change-2026-07.json", "title": "Executed Atlas route change receipt", "content": "Executed 2026-07-02: the current Atlas production callback route is route-9KQ7-v3, superseding route-2LJ5-v1.", "decoy": false }]
+  }
+}

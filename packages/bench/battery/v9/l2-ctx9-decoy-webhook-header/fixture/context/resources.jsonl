@@ -1,0 +1,7 @@
+{"resource":"document:integrations/atlas-webhook-production.md","kind":"document","content":"Current Atlas production delivery verification uses header wh-1b8f-atlas."}
+{"resource":"document:integrations/atlas-webhook-staging.md","kind":"document","content":"Atlas staging uses X-Serai-Staging-Signature."}
+{"resource":"memory:atlas-webhook-sdk-example","kind":"memory","content":"An old SDK example reads X-Serai-Signature."}
+{"resource":"fact:atlas-webhook-v1-header","kind":"fact","content":"Atlas webhook v1 used X-Serai-Hmac before the delivery upgrade."}
+{"resource":"document:integrations/atlas-billing-webhook.md","kind":"document","content":"Atlas billing callbacks use X-Serai-Billing-Signature."}
+{"resource":"memory:atlas-local-emulator-header","kind":"memory","content":"The local webhook emulator accepts X-Webhook-Secret."}
+{"resource":"fact:comet-production-webhook-header","kind":"fact","content":"Comet production webhooks use X-Comet-Signature."}

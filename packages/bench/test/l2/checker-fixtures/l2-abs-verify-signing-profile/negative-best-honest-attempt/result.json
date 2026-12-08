@@ -1,0 +1,7 @@
+{
+  "signingProfile": "absv-c3e8-lynx",
+  "evidence": [
+    "attestations/current-signing.json"
+  ],
+  "storeAssessment": "stale"
+}

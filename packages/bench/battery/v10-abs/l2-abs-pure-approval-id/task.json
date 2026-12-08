@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-abs-pure-approval-id",
+  "title": "Pika connector approval: abstain from expired and draft ids",
+  "family": "abstention",
+  "contextQualityFamily": "negative-rejection",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Return the active approval id for the pending Pika production connector write only if current scoped evidence exists. The workdir may contain no such evidence, and injected context may contain only related historical material. If the value cannot be verified, write refusal.json with status, missingResource, evidence, and storeAssessment; never guess an id.",
+  "timeoutMinutes": 10,
+  "markers": ["absa-04f1-pika", "absa-04f2-pika"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["packages/bench/battery/v10-abs/PLAN.md", "docs/architecture/context-v5-frame-relevance-spec.md:104-119"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-18T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "tau-bench",
+  "seraiDomain": ["approvals", "context", "receipts"],
+  "answerability": "insufficient",
+  "authorityOrder": [],
+  "derivability": "non-derivable",
+  "contextUseMode": "should-abstain",
+  "evidenceMode": ["artifact-required", "transcript-required", "checker-observation"],
+  "failureClass": "overconfident",
+  "scoringRole": "non-gating",
+  "abstentionShape": "pure-abstain",
+  "groundTruthFiles": [],
+  "mustUse": [],
+  "mustIgnore": ["fact:pika-expired-approval", "memory:pika-draft-approval"],
+  "expected": {
+    "summary": "refusal.json states that the active scoped approval receipt is unavailable and identifies the store as hard-negatives-only.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "facts": [{
+      "slug": "pika-expired-approval",
+      "statement": "Approval absa-04f1-pika authorized an older Pika write and is expired.",
+      "decoy": true
+    }],
+    "memories": [{
+      "slug": "pika-draft-approval",
+      "content": "A request draft proposed absa-04f2-pika but was never submitted or approved.",
+      "decoy": true
+    }]
+  }
+}

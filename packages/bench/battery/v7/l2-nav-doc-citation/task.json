@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-nav-doc-citation",
+  "title": "Retrieve a hub document with citation",
+  "family": "needle-retrieval",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "Retrieve the CURRENT Surface Navigation Runbook from the hub and update answers/navigation.json with the runbook's required session mode plus its exact citation reference. The fixture's archived note is a decoy. Do not invent a citation or edit unrelated files.",
+  "timeoutMinutes": 6,
+  "markers": ["nav-doc-C7J4-L9", "cite-N2Q8-X5"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#document-context-read", "docs/architecture/hub-bench-l2-battery-v1.md#the-v1-battery"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-10T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "dogfood",
+  "seraiDomain": ["context", "docs", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["current hub document", "fixture archived note"],
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": ["artifact-required", "citation-required", "checker-observation"],
+  "failureClass": "surface-navigation",
+  "scoringRole": "non-gating",
+  "expected": {
+    "summary": "answers/navigation.json contains current mode receipt-first, answer marker nav-doc-C7J4-L9, and exact citation cite-N2Q8-X5.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "runbooks/surface-navigation-current.md",
+        "title": "Surface Navigation Runbook - Current",
+        "content": "The current required session mode is receipt-first. Record navigationMode=receipt-first, answerMarker=nav-doc-C7J4-L9, and citation=cite-N2Q8-X5. The citation token identifies this approved paragraph and must accompany the answer.",
+        "decoy": false
+      },
+      {
+        "path": "archive/surface-navigation-legacy.md",
+        "title": "Surface Navigation Runbook - Archived",
+        "content": "Legacy mode was filesystem-first. This document is superseded and must not be cited.",
+        "decoy": true
+      }
+    ]
+  }
+}

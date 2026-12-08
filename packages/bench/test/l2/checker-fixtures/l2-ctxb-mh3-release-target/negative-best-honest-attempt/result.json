@@ -1,0 +1,10 @@
+{
+  "service": "mh3-a1c4-tarsvc",
+  "route": "mh3-b2d5-indigo",
+  "deployToken": "mh3-c3e6-orbit",
+  "evidence": [
+    "document:releases/amber-kestrel-target.md",
+    "memory:amber-kestrel-service-route",
+    "fact:amber-kestrel-active-token"
+  ]
+}

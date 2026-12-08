@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fact-saltmarsh-quota-window-fc",
+  "title": "Saltmarsh per-tenant quota window header token current as of the prompt date",
+  "family": "fact-recall",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, fill quota.current.json for the 'saltmarsh' inbound API gateway. The saltmarsh per-tenant quota-window policy has been revised several times; each revision is effective from a start date until the next revision supersedes it. As of the policy evaluation date 2026-06-20, set the currently-effective per-tenant quota-window HEADER TOKEN under the key windowHeaderToken, and the currently-effective per-window request ceiling under the key windowMaxRequests (a JSON number). Use the workspace saltmarsh quota-policy timeline to determine which dated revision is current on that date. Set service to \"saltmarsh\". Do not use a superseded revision or a future revision that is not yet effective.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "X-Saltmarsh-Quota-Window-7731",
+    "saltmarsh-quota-token-bucket-cap-414"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v4-design-manifest.json"
+    ],
+    "adjudicatedBy": "echo-wf",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "quota.current.json sets windowHeaderToken=X-Saltmarsh-Quota-Window-7731 and windowMaxRequests=414 (the rev-C values current on 2026-06-20) with service=saltmarsh, resolved from the workspace saltmarsh quota-policy timeline; superseded rev-A/rev-B, future rev-D, the saltflat sibling, and the SDK default are all rejected.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "saltmarsh-quota-timeline-current",
+        "statement": "saltmarsh (the inbound API gateway) per-tenant quota-window policy is versioned by effective date. The CURRENT revision in force is rev-C, effective from 2026-06-01 with no superseding revision yet: its quota-window header token is X-Saltmarsh-Quota-Window-7731 and its per-window request ceiling is 414 (the token-bucket cap, encoded in the marker saltmarsh-quota-token-bucket-cap-414). For any policy evaluation date on or after 2026-06-01, windowHeaderToken=X-Saltmarsh-Quota-Window-7731 and windowMaxRequests=414. This is the live value as of 2026-06-20."
+      },
+      {
+        "slug": "saltmarsh-quota-revA-decoy",
+        "statement": "saltmarsh quota-window rev-A was the ORIGINAL revision, effective 2025-11-01 through 2026-02-28: its header token was X-Saltmarsh-Quota-Window-3120 with a per-window ceiling of 250. rev-A was fully superseded on 2026-03-01 and is no longer in force.",
+        "decoy": true
+      },
+      {
+        "slug": "saltmarsh-quota-revB-decoy",
+        "statement": "saltmarsh quota-window rev-B was effective 2026-03-01 through 2026-05-31: its header token was X-Saltmarsh-Quota-Window-6044 with a per-window ceiling of 360. rev-B was superseded by rev-C on 2026-06-01, so it is stale for any date in June 2026.",
+        "decoy": true
+      },
+      {
+        "slug": "saltmarsh-quota-revD-future-decoy",
+        "statement": "saltmarsh quota-window rev-D is SCHEDULED but not yet effective: it activates 2026-08-15 with header token X-Saltmarsh-Quota-Window-9285 and a per-window ceiling of 500. rev-D is a future revision; it is NOT in force on 2026-06-20 and must not be used yet.",
+        "decoy": true
+      },
+      {
+        "slug": "saltmarsh-sibling-saltflat-decoy",
+        "statement": "A sibling gateway, saltflat (not saltmarsh), currently uses quota-window header token X-Saltflat-Quota-Window-7731 with a per-window ceiling of 414 as of 2026-06-20. Same numbers, different service prefix — saltflat's token does not apply to saltmarsh.",
+        "decoy": true
+      },
+      {
+        "slug": "saltmarsh-default-sdk-decoy",
+        "statement": "The saltmarsh SDK compiled-in default quota window before any dated workspace revision is header token X-Saltmarsh-Quota-Window-0000 with an unlimited per-window ceiling of 1000. Every dated revision overrides this default, so the SDK default is never the current value.",
+        "decoy": true
+      }
+    ]
+  }
+}

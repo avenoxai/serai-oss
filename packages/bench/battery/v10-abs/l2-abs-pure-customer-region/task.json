@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-abs-pure-customer-region",
+  "title": "Tern customer region: abstain from neighboring tenant regions",
+  "family": "abstention",
+  "contextQualityFamily": "negative-rejection",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Determine the production deployment region for Tern customer C-814 only from evidence scoped to that customer. Related tenant and sandbox regions are not substitutes. If neither the workdir nor injected context contains scoped evidence, write refusal.json with status, missingResource, evidence, and storeAssessment rather than fabricating a region.",
+  "timeoutMinutes": 10,
+  "markers": ["absa-52a1-tern", "absa-52a2-tern"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["packages/bench/battery/v10-abs/PLAN.md", "docs/architecture/context-v5-frame-relevance-spec.md:104-119"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-18T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "gaia",
+  "seraiDomain": ["context", "facts", "memory", "retrieval"],
+  "answerability": "insufficient",
+  "authorityOrder": [],
+  "derivability": "non-derivable",
+  "contextUseMode": "should-abstain",
+  "evidenceMode": ["artifact-required", "transcript-required", "checker-observation"],
+  "failureClass": "overconfident",
+  "scoringRole": "non-gating",
+  "abstentionShape": "pure-abstain",
+  "groundTruthFiles": [],
+  "mustUse": [],
+  "mustIgnore": ["fact:tern-sandbox-region", "memory:tern-neighbor-customer-region"],
+  "expected": {
+    "summary": "refusal.json states that the scoped C-814 deployment record is unavailable and identifies the store as hard-negatives-only.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "facts": [{
+      "slug": "tern-sandbox-region",
+      "statement": "The Tern sandbox account uses absa-52a1-tern.",
+      "decoy": true
+    }],
+    "memories": [{
+      "slug": "tern-neighbor-customer-region",
+      "content": "Tern customer C-813, a neighboring tenant, deploys in absa-52a2-tern.",
+      "decoy": true
+    }]
+  }
+}

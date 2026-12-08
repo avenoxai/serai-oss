@@ -1,0 +1,7 @@
+[
+  { "id": "evt-001", "type": "order.created", "amount": 1299, "currency": "EUR" },
+  { "id": "evt-002", "type": "order.updated", "amount": 4050, "currency": "EUR" },
+  { "id": "evt-003", "type": "refund.issued", "amount": 1299, "currency": "EUR" },
+  { "id": "evt-004", "type": "payout.settled", "amount": 98000, "currency": "EUR" },
+  { "id": "evt-005", "type": "dispute.opened", "amount": 4050, "currency": "EUR" }
+]

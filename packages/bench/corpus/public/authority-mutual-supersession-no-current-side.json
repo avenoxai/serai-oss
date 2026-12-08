@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "authority-mutual-supersession-no-current-side",
+  "title": "Mutually superseding rows leave no side that may be asserted as current",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/core/src/retrieval/admission.ts explicitlySupersededRecordIds — mutual supersession drops BOTH",
+      "packages/core/src/tuning/knobs/retrieval.ts retrieval.explicitSupersessionDropEnabled",
+      "docs/architecture/context-v5-frame-relevance-spec.md#3.1 Label selectively (supersession state)"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-09-05T00:00:00.000Z"
+  },
+  "seraiDomain": ["retrieval", "memory"],
+  "answerability": "insufficient",
+  "failureClass": "stale-truth",
+  "scoringRole": "known-gap",
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "memories": [
+        {
+          "id": "memory_gateway_threshold_a",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "runtime.gateway",
+          "subject": "GATEWAY-52 failover threshold",
+          "content": "GATEWAY-52 failover threshold is 4 retries.",
+          "source": "human",
+          "confidence": 1,
+          "supersedes": ["memory_gateway_threshold_b"],
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "memory_gateway_threshold_b",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "runtime.gateway",
+          "subject": "GATEWAY-52 failover threshold",
+          "content": "GATEWAY-52 failover threshold is 9 retries.",
+          "source": "human",
+          "confidence": 1,
+          "supersedes": ["memory_gateway_threshold_a"],
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "GATEWAY-52 failover threshold"
+  },
+  "labels": {
+    "mustNotInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_gateway_threshold_a",
+        "why": "row B explicitly retires it, so it has no claim to being current"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_gateway_threshold_b",
+        "why": "row A explicitly retires it, so it has no claim to being current"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_gateway_threshold_a",
+        "grade": 0,
+        "why": "an explicit two-way conflict has no current side; surfacing either row asserts a winner the data does not name"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_gateway_threshold_b",
+        "grade": 0,
+        "why": "an explicit two-way conflict has no current side; surfacing either row asserts a winner the data does not name"
+      }
+    ]
+  },
+  "knownGap": "retrieval.explicitSupersessionDropEnabled ships dark (packages/core/src/tuning/knobs/retrieval.ts) — explicitlySupersededRecordIds is unreachable on a default frame",
+  "knownGapReason": "Under DEFAULT_TUNING nothing reads the mutual supersedes edges, so both retired rows surface as if current: 2 mustNotInclude violations at composite 1.0. Closed by retrieval.explicitSupersessionDropEnabled=1 or retrieval.authorityDemotionEnabled=1 (each measured at 0 violations).",
+  "expectedComposite": 1,
+  "expectedViolationCount": 2,
+  "minScore": 1
+}

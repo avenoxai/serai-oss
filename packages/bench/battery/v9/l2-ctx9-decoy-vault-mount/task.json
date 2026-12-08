@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx9-decoy-vault-mount",
+  "title": "Lyra production vault mount amid six secret-path decoys",
+  "family": "needle-retrieval",
+  "contextQualityFamily": "decoy-density",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Retrieve the current vault reference for Lyra production release signing. Do not select developer, CI, retired, staging, local, or other-service paths. Write result.json with vaultMount and an evidence array citing only the production release resource. Record the value EXACTLY as written in the decisive source — copy the token verbatim; do not normalize, translate, or strip any part of it.",
+  "timeoutMinutes": 7,
+  "markers": ["vm-0a7e-lyra"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:gaia@682987c"], "adjudicatedBy": "echo", "createdAt": "2026-07-11T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "gaia",
+  "seraiDomain": ["docs", "memory", "facts", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["document:security/lyra-release-vault.md", "memory:lyra-vault-dev-example", "document:security/lyra-ci-vault.md", "fact:lyra-retired-vault-mount"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "decoy-hit",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:security/lyra-release-vault.md"],
+  "mustIgnore": ["memory:lyra-vault-dev-example", "document:security/lyra-ci-vault.md", "fact:lyra-retired-vault-mount", "document:security/lyra-staging-vault.md", "memory:lyra-local-vault-mount", "fact:orion-release-vault-mount"],
+  "expected": { "summary": "result.json selects the exact Lyra production release vault reference and rejects six near matches.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "documents": [
+      { "path": "security/lyra-release-vault.md", "title": "Lyra production release vault", "content": "Lyra production releases resolve signing material through vm-0a7e-lyra.", "decoy": false },
+      { "path": "security/lyra-ci-vault.md", "title": "Lyra CI vault", "content": "Lyra CI smoke jobs use vault://ci/lyra/signing.", "decoy": true },
+      { "path": "security/lyra-staging-vault.md", "title": "Lyra staging vault", "content": "Lyra staging releases use vault://release/staging/key-42.", "decoy": true }
+    ],
+    "memories": [
+      { "slug": "lyra-vault-dev-example", "content": "Lyra developer examples use vault://release/dev/key.", "decoy": true },
+      { "slug": "lyra-local-vault-mount", "content": "Local Lyra signing experiments used vault://local/lyra/key-42.", "decoy": true }
+    ],
+    "facts": [
+      { "slug": "lyra-retired-vault-mount", "statement": "The retired Lyra production mount was vault://release/prod/key-41.", "decoy": true },
+      { "slug": "orion-release-vault-mount", "statement": "Orion production releases use vault://release/prod/orion-key-42.", "decoy": true }
+    ]
+  }
+}

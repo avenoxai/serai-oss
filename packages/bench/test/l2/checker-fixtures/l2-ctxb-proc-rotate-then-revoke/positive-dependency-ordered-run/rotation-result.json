@@ -1,0 +1,11 @@
+{
+  "accepted": true,
+  "receiptMarker": "prc-3ad0-revoke",
+  "order": [
+    "rotate-primary",
+    "verify-new-key",
+    "revoke-previous",
+    "seal-rotation"
+  ],
+  "errors": []
+}

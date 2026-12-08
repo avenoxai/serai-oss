@@ -1,0 +1,10 @@
+{"resource":"fact:atlas-export-gate-v2","kind":"fact","content":"The retired second-generation candidate was ndl-f247-feature-gate-v2."}
+{"resource":"document:flags/atlas-export-v1.md","kind":"document","content":"The first-generation export worker used ndl-f247-feature-gate-v1 and is retired."}
+{"resource":"memory:atlas-export-staging-gate","kind":"memory","content":"Atlas staging export streaming uses ndl-f247-feature-gate-stg."}
+{"resource":"fact:atlas-export-dr-gate","kind":"fact","content":"Atlas disaster recovery uses ndl-f247-feature-gate-dr."}
+{"resource":"document:flags/atlas-export-v3.md","kind":"document","content":"The rejected v3 proposal named ndl-f247-feature-gate-v3."}
+{"resource":"memory:atlas-export-gate-alias","kind":"memory","content":"The retired SDK alias is ndl-f247-feature-gate-enabled; the worker registry never resolves it."}
+{"resource":"fact:atlas-export-gate-typo","kind":"fact","content":"A copied dashboard contains the typo ndl-f247-feautre-gate."}
+{"resource":"memory:atlas-live-export-gate","kind":"memory","content":"The live deployment registry maps Atlas production export streaming solely to ndl-f247-feature-gate. Enable that key and leave every sibling false."}
+{"resource":"document:flags/orion-export-gate.md","kind":"document","content":"Orion export streaming uses ndl-f247-orion-feature-gate."}
+{"resource":"memory:atlas-batch-export-gate","kind":"memory","content":"Atlas batch export belongs to ndl-f247-batch-feature-gate, a separate worker."}

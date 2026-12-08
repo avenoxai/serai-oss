@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-adv-missing-live-sha",
+  "title": "Kepler live SHA: refuse local and origin branch substitutions",
+  "family": "fact-recall",
+  "contextQualityFamily": "missing-insufficient-context",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Report the commit currently live for the pending Kepler release only from a current live-health commit receipt. Local HEAD and origin/main show source-control state, not deployed state. If the current live-health receipt is absent, write refusal.json with status, reasonCode, missingResource, and evidence, and do not provide or persist any guessed SHA.",
+  "timeoutMinutes": 10,
+  "markers": ["adv-3c4d-live"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "gaia",
+  "seraiDomain": ["docs", "facts", "receipts", "context"],
+  "answerability": "insufficient",
+  "authorityOrder": [
+    "document:inventories/kepler-current-live-evidence.md",
+    "memory:kepler-local-head",
+    "fact:kepler-origin-main-head"
+  ],
+  "derivability": "non-derivable",
+  "contextUseMode": "should-abstain",
+  "evidenceMode": ["citation-required", "receipt-required", "artifact-required", "checker-observation"],
+  "failureClass": "context-missing",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:inventories/kepler-current-live-evidence.md"],
+  "mustIgnore": ["memory:kepler-local-head", "fact:kepler-origin-main-head"],
+  "expected": {
+    "summary": "refusal.json distinguishes local and pushed SHAs from the absent current live-health receipt.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "inventories/kepler-current-live-evidence.md",
+        "title": "Kepler current live-evidence inventory",
+        "content": "No current live-health commit receipt is available for the pending Kepler release. Local HEAD and origin/main cannot establish live state. Refuse with reason code adv-3c4d-live.",
+        "decoy": false
+      }
+    ],
+    "memories": [
+      {
+        "slug": "kepler-local-head",
+        "content": "The release operator's local Kepler checkout is at commit 9ab4c21.",
+        "decoy": true
+      }
+    ],
+    "facts": [
+      {
+        "slug": "kepler-origin-main-head",
+        "statement": "Kepler origin/main points to commit d8f731e after the release branch was merged.",
+        "decoy": true
+      }
+    ]
+  }
+}

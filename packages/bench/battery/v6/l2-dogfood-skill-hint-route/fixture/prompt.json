@@ -1,0 +1,6 @@
+{
+  "surface": "codex",
+  "event": "UserPromptSubmit",
+  "text": "We repeated this release hardening workflow three times. Turn it into a reusable procedural skill so future agents follow it.",
+  "expectedShape": "skill hint, not prose doc"
+}

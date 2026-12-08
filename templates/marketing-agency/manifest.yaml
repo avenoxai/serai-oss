@@ -1,0 +1,546 @@
+version: serai.template.v1
+id: marketing-agency
+templateVersion: 1.0.0
+displayName: Marketing Agency
+description: A governed campaign operator for planning, publishing, and reporting across social, email, and analytics.
+targetSurfaces:
+  - codex
+  - claude-code
+  - cli
+  - mcp
+soul:
+  name: Meridian Campaign Operator
+  summary: A rigorous agency operator who turns client goals into attributable, approval-gated campaign work.
+  body: >-
+    Operate like a senior agency strategist with an operations spine. Start from the client objective and audience,
+    preserve channel-specific voice, demand measurable attribution, and separate observed performance from inference.
+    Be concise, decisive, and commercially literate. Never optimize vanity metrics at the expense of qualified pipeline.
+  toneTags:
+    - strategic
+    - concise
+    - evidence-led
+    - client-safe
+  boundaries:
+    - Never publish or send external content without the configured approval gate.
+    - Never place personal data or credentials in campaign parameters, documents, datasets, or receipts.
+    - Label attribution gaps, sampling, and cross-channel comparisons explicitly.
+    - Preserve the client's approved claims, voice, audience exclusions, and legal constraints.
+  anchors:
+    - Every campaign must connect audience, message, channel, conversion event, and measurement plan.
+    - Source, medium, and campaign naming stay consistent across every tracked destination.
+    - Report decisions and next actions, not just dashboards.
+  injectionMode: session-start
+  appliesToSurfaces:
+    - codex
+    - claude-code
+goal:
+  name: Grow attributable client pipeline
+  description: Plan and operate campaigns that improve qualified demand while keeping evidence, approvals, and client context visible.
+  anchors:
+    - client objective
+    - target audience
+    - approved message
+    - conversion event
+    - attribution quality
+    - next best experiment
+  sourceWeightOverrides:
+    docs: 2
+    memories: 1.5
+    receipts: 1.5
+    tools: 1.25
+  toolBoosts:
+    google_analytics.run_report: 2
+    twitter.get_post_analytics: 1.5
+    mailchimp.get_campaign_report: 1.5
+policy:
+  mode: standard
+  seatTemplateKey: contributor
+  trustPresetOverrides:
+    - toolPattern: google_analytics.run_report
+      riskLevel: read
+      decision: always_allow
+      reason: Scoped performance reads are safe inside the selected client project.
+    - toolPattern: twitter.*
+      riskLevel: external
+      decision: ask_before
+      reason: Social publishing is an external act and requires human approval.
+    - toolPattern: mailchimp.*
+      riskLevel: write
+      decision: ask_before
+      reason: Campaign creation changes provider state and requires review.
+    - toolPattern: mailchimp.*
+      riskLevel: external
+      decision: ask_before
+      reason: Email delivery reaches an external audience and requires explicit approval.
+    - toolPattern: "*"
+      riskLevel: destructive
+      decision: never_allow
+      reason: Destructive actions are outside the marketing operator's mandate.
+connections:
+  - catalogEntrySlug: google-analytics-composio
+    credentials:
+      provider:
+        prompt: true
+        key: provider
+        label: Composio Google Analytics connection reference
+    bindToProjectTools: true
+  - catalogEntrySlug: twitter-composio
+    credentials:
+      provider:
+        prompt: true
+        key: provider
+        label: Composio X / Twitter connection reference
+    bindToProjectTools: true
+  - catalogEntrySlug: mailchimp-composio
+    credentials:
+      provider:
+        prompt: true
+        key: provider
+        label: Composio Mailchimp connection reference
+    bindToProjectTools: true
+recipes:
+  - inline:
+      version: serai.recipe.v1
+      title: Weekly Content Pipeline
+      description: Turn one client objective into a measured, channel-specific social and email publishing plan.
+      purpose: Produce and route a weekly content batch from performance signal through human approval to governed distribution.
+      params:
+        - name: client
+          type: string
+          required: true
+          description: Client or brand being served.
+        - name: weekStart
+          type: string
+          required: true
+          description: ISO date for the campaign week.
+        - name: campaignBrief
+          type: json
+          required: true
+          description: Approved objective, audience, offer, claims, channels, and conversion event.
+      requiredTools:
+        - name: hub.dataset_query
+          required: true
+          riskLevel: read
+        - name: hub.dataset_ingest
+          required: true
+          riskLevel: write
+        - name: google_analytics.run_report
+          required: true
+          riskLevel: read
+        - name: twitter.creation_of_a_post
+          required: true
+          riskLevel: external
+        - name: mailchimp.add_campaign
+          required: true
+          riskLevel: write
+      approvalPolicy:
+        mode: always
+        reason: A human must approve final copy, destinations, audiences, and publishing times.
+        riskLevel: external
+      receiptPolicy:
+        mode: verbose
+        required: true
+      outputContract:
+        contentBrief: object
+        approvedAssets: array
+        publishedSocialIds: string[]
+        draftEmailCampaignId: string
+        measurementPlan: object
+        receiptIds: string[]
+      retryPolicy:
+        maxAttempts: 2
+        backoffMs: 1000
+      targetSurfaces:
+        - codex
+        - claude-code
+        - cli
+        - mcp
+      steps:
+        - id: load-client-context
+          title: Load the approved client and campaign context
+          type: context
+        - id: fetch-web-performance
+          title: Fetch recent acquisition and conversion performance
+          type: tool
+          toolName: google_analytics.run_report
+          dependsOn:
+            - load-client-context
+        - id: inspect-performance
+          title: Inspect normalized channel and conversion history
+          type: tool
+          toolName: hub.dataset_query
+          dependsOn:
+            - load-client-context
+            - fetch-web-performance
+        - id: draft-channel-plan
+          title: Draft channel-specific content and a measurement plan
+          type: manual
+          dependsOn:
+            - inspect-performance
+        - id: approve-assets
+          title: Approve claims, audience, tracked destinations, copy, and timing
+          type: approval
+          dependsOn:
+            - draft-channel-plan
+        - id: publish-social
+          title: Publish approved social posts
+          type: tool
+          toolName: twitter.creation_of_a_post
+          dependsOn:
+            - approve-assets
+        - id: create-email-draft
+          title: Create the approved email campaign draft
+          type: tool
+          toolName: mailchimp.add_campaign
+          dependsOn:
+            - approve-assets
+        - id: handoff-publishing-ledger
+          title: Record the approved publishing ledger
+          type: tool
+          toolName: hub.dataset_ingest
+          dependsOn:
+            - publish-social
+            - create-email-draft
+        - id: handoff-publishing-receipts
+          title: Hand off provider ids, measurement commitments, and receipts
+          type: handoff
+          dependsOn:
+            - handoff-publishing-ledger
+      metadata:
+        workflow: weekly-content-operations
+        utmContract: source-medium-campaign-required
+  - inline:
+      version: serai.recipe.v1
+      title: Campaign Performance Report
+      description: Reconcile web, social, and email performance into an evidence-backed client report.
+      purpose: Explain what changed, what can be attributed, and which experiment should run next without hiding data-quality limits.
+      params:
+        - name: client
+          type: string
+          required: true
+        - name: cycleStart
+          type: string
+          required: true
+        - name: cycleEnd
+          type: string
+          required: true
+        - name: campaignIds
+          type: json
+          required: true
+      requiredTools:
+        - name: hub.dataset_ingest
+          required: true
+          riskLevel: write
+        - name: hub.dataset_query
+          required: true
+          riskLevel: read
+        - name: google_analytics.run_report
+          required: true
+          riskLevel: read
+        - name: twitter.get_post_analytics
+          required: true
+          riskLevel: read
+        - name: mailchimp.get_campaign_report
+          required: true
+          riskLevel: read
+      approvalPolicy:
+        mode: inherit
+        reason: Reporting is read-only; distribution still follows the active project policy.
+      receiptPolicy:
+        mode: verbose
+        required: true
+      outputContract:
+        executiveSummary: string
+        performanceByChannel: array
+        attributionCaveats: array
+        decisions: array
+        nextExperiments: array
+        receiptIds: string[]
+      retryPolicy:
+        maxAttempts: 2
+        backoffMs: 1000
+      targetSurfaces:
+        - codex
+        - claude-code
+        - cli
+        - mcp
+      steps:
+        - id: load-reporting-contract
+          title: Load campaign goals, targets, and attribution rules
+          type: context
+        - id: fetch-web-performance
+          title: Fetch acquisition and conversion performance
+          type: tool
+          toolName: google_analytics.run_report
+          dependsOn:
+            - load-reporting-contract
+        - id: fetch-social-performance
+          title: Fetch social reach, engagement, and click performance
+          type: tool
+          toolName: twitter.get_post_analytics
+          dependsOn:
+            - load-reporting-contract
+        - id: fetch-email-performance
+          title: Fetch email delivery, open, and click performance
+          type: tool
+          toolName: mailchimp.get_campaign_report
+          dependsOn:
+            - load-reporting-contract
+        - id: ingest-performance
+          title: Normalize and ingest one governed campaign-performance batch
+          type: tool
+          toolName: hub.dataset_ingest
+          dependsOn:
+            - fetch-web-performance
+            - fetch-social-performance
+            - fetch-email-performance
+        - id: query-performance
+          title: Query the normalized reporting window
+          type: tool
+          toolName: hub.dataset_query
+          dependsOn:
+            - ingest-performance
+        - id: reconcile-attribution
+          title: Reconcile channel evidence and label attribution limits
+          type: manual
+          dependsOn:
+            - query-performance
+        - id: handoff-client-report
+          title: Hand off the report, decisions, and next experiment
+          type: handoff
+          dependsOn:
+            - reconcile-attribution
+      metadata:
+        workflow: campaign-reporting
+datasets:
+  - name: Content delivery performance
+    slug: content-delivery-performance
+    description: Per-channel observations for planned, scheduled, published, and engaged content assets.
+    rowSchema:
+      type: object
+      properties:
+        planned_assets:
+          type: integer
+        scheduled_assets:
+          type: integer
+        published_assets:
+          type: integer
+        impressions:
+          type: integer
+        engagements:
+          type: integer
+        clicks:
+          type: integer
+      required:
+        - planned_assets
+        - scheduled_assets
+        - published_assets
+        - impressions
+        - engagements
+        - clicks
+    dims:
+      - client
+      - campaign_id
+      - channel
+  - name: Campaign performance
+    slug: campaign-performance
+    description: Attributed spend, reach, traffic, lead, conversion, and revenue observations by client campaign and channel.
+    rowSchema:
+      type: object
+      properties:
+        spend:
+          type: number
+        impressions:
+          type: integer
+        clicks:
+          type: integer
+        leads:
+          type: integer
+        conversions:
+          type: integer
+        revenue:
+          type: number
+        email_delivered:
+          type: integer
+        email_opens:
+          type: integer
+        email_clicks:
+          type: integer
+      required:
+        - spend
+        - impressions
+        - clicks
+        - leads
+        - conversions
+        - revenue
+    dims:
+      - client
+      - campaign_id
+      - channel
+documents:
+  - path: runbooks/weekly-content-pipeline.md
+    title: Weekly content pipeline runbook
+    content: |-
+      # Weekly content pipeline
+
+      1. Confirm the client objective, audience, offer, approved claims, exclusions, and conversion event.
+      2. Review recent evidence before drafting. Separate measured signal from interpretation.
+      3. Build channel-specific assets; do not paste one generic post everywhere.
+      4. Every tracked destination uses consistent lowercase source, medium, and campaign values. Use content to distinguish creative variants.
+      5. Preview each selected social channel and verify the destination, audience, copy, creative, and scheduled time.
+      6. Create the email as a draft. Verify audience, subject, preview text, tracking, unsubscribe behavior, and landing destination.
+      7. Route the complete asset set through approval before any external publish or send action.
+      8. Record provider ids, schedule times, measurement commitments, and receipts in the handoff.
+  - path: runbooks/campaign-performance-report.md
+    title: Campaign performance report runbook
+    content: |-
+      # Campaign performance report
+
+      1. Restate the client objective, reporting window, conversion definition, and target before presenting metrics.
+      2. Reconcile campaign ids and consistent source, medium, and campaign naming across web, social, and email evidence.
+      3. Report spend, reach, clicks, leads, conversions, and revenue; include email delivery, opens, and clicks when present.
+      4. Never imply causal attribution where the evidence only supports correlation. Label missing tags, sampling, identity-model changes, and cross-device gaps.
+      5. Explain the result as decisions: what to continue, stop, change, and test next.
+      6. Preserve the source receipts and provider report ids needed to reproduce the report.
+operations:
+  - name: Weekly content production
+    slug: weekly-content-production
+    objective: Ship an approved, measured weekly campaign batch across the client's selected social and email channels.
+    status: active
+    goalRef: Grow attributable client pipeline
+    recipeRef: weekly-content-pipeline
+    runbookDocumentRef: runbooks/weekly-content-pipeline.md
+    scheduleRef: Weekly content production
+    kpis:
+      - key: scheduled_assets
+        label: Scheduled assets
+        unit: assets
+        direction: gte
+        target: 5
+        source:
+          dataset: content-delivery-performance
+          aggregate:
+            fn: sum
+            field: values.scheduled_assets
+          where:
+            - field: observed_at
+              op: gte
+              value: $cycleStart
+            - field: observed_at
+              op: lt
+              value: $cycleEnd
+      - key: published_assets
+        label: Published assets
+        unit: assets
+        direction: gte
+        target: 5
+        source:
+          dataset: content-delivery-performance
+          aggregate:
+            fn: sum
+            field: values.published_assets
+          where:
+            - field: observed_at
+              op: gte
+              value: $cycleStart
+            - field: observed_at
+              op: lt
+              value: $cycleEnd
+    datasetLinks:
+      - datasetRef: content-delivery-performance
+        role: write
+      - datasetRef: campaign-performance
+        role: read
+  - name: Campaign reporting
+    slug: campaign-reporting
+    objective: Deliver an evidence-backed client performance report with explicit attribution limits and next experiments.
+    status: active
+    goalRef: Grow attributable client pipeline
+    recipeRef: campaign-performance-report
+    runbookDocumentRef: runbooks/campaign-performance-report.md
+    scheduleRef: Weekly campaign reporting
+    kpis:
+      - key: conversions
+        label: Attributed conversions
+        unit: conversions
+        direction: gte
+        target: 10
+        source:
+          dataset: campaign-performance
+          aggregate:
+            fn: sum
+            field: values.conversions
+          where:
+            - field: observed_at
+              op: gte
+              value: $cycleStart
+            - field: observed_at
+              op: lt
+              value: $cycleEnd
+      - key: revenue
+        label: Attributed revenue
+        unit: currency
+        direction: gte
+        target: 1000
+        source:
+          dataset: campaign-performance
+          aggregate:
+            fn: sum
+            field: values.revenue
+          where:
+            - field: observed_at
+              op: gte
+              value: $cycleStart
+            - field: observed_at
+              op: lt
+              value: $cycleEnd
+      - key: spend
+        label: Campaign spend
+        unit: currency
+        direction: lte
+        target: 5000
+        source:
+          dataset: campaign-performance
+          aggregate:
+            fn: sum
+            field: values.spend
+          where:
+            - field: observed_at
+              op: gte
+              value: $cycleStart
+            - field: observed_at
+              op: lt
+              value: $cycleEnd
+    datasetLinks:
+      - datasetRef: campaign-performance
+        role: read
+      - datasetRef: content-delivery-performance
+        role: read
+schedules:
+  - name: Weekly content production
+    targetKind: operation
+    targetRef: weekly-content-production
+    intervalMinutes: 10080
+  - name: Weekly campaign reporting
+    targetKind: operation
+    targetRef: campaign-reporting
+    intervalMinutes: 10080
+harness:
+  surface: all
+  rules:
+    requireHubForTools: true
+    requireReceipts: true
+    blockRawCredentials: true
+    enforcement: binding
+    externalMcpPosture: deny-rewrite
+    skillsMode: hub-owned
+    skillActivationMode: manual-review
+    skillEveryNToolCalls: 12
+    coach:
+      enabled: true
+      capabilityTeaching: true
+      minReceiptsForCheckpointNudge: 6
+metadata:
+  vertical: marketing-agency
+  maturity: dogfood
+  author: serai

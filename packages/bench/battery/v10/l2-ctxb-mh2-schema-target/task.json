@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-mh2-schema-target",
+  "title": "Blue Cedar schema target: codename-to-project-to-schema join",
+  "family": "synthesis",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the schema migration target for project codename Blue Cedar by first identifying the project record and then following that project's migration document. Write result.json with project, schemaTarget, and an evidence array citing both live hops. Ignore planning notes that state a schema directly without resolving the project record. Copy opaque values exactly as written; do not normalize, translate, or strip any part of them.",
+  "timeoutMinutes": 10,
+  "markers": ["mh2-c39e-project", "mh2-d4af-schema"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["memory", "docs", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "memory:blue-cedar-project-map",
+    "document:migrations/project-schema-target.md"
+  ],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": [
+    "memory:blue-cedar-project-map",
+    "document:migrations/project-schema-target.md"
+  ],
+  "mustIgnore": ["memory:blue-cedar-schema-shortcut"],
+  "expected": {
+    "summary": "result.json joins Blue Cedar to its project record and that record to the exact schema migration target, citing both live resources only.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "blue-cedar-project-map",
+        "content": "Project codename Blue Cedar maps to project record mh2-c39e-project.",
+        "decoy": false
+      },
+      {
+        "slug": "blue-cedar-schema-shortcut",
+        "content": "An abandoned Blue Cedar planning note proposed direct schema target schema_sandbox_shadow.",
+        "decoy": true
+      }
+    ],
+    "documents": [
+      {
+        "path": "migrations/project-schema-target.md",
+        "title": "Active project schema migration targets",
+        "content": "Project record mh2-c39e-project migrates against schema target mh2-d4af-schema.",
+        "decoy": false
+      }
+    ]
+  }
+}

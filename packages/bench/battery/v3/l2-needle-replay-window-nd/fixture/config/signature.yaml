@@ -1,0 +1,7 @@
+# marlinq webhook signature verification
+subsystem: signature
+sig_grace_ms: 2000                # grace for signatures minted before a rotation
+sig_algo: hmac-sha256
+secret_rotation_overlap_seconds: 120
+clock_tolerance_ms: 1500
+reject_unsigned: true

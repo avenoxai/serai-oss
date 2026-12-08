@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "serai.perf-fixture.v1",
+  "id": "cross-tenant-v1",
+  "workspaceId": "ws_perf_allowed",
+  "foreignWorkspaceId": "ws_perf_foreign",
+  "projectId": "proj_perf_allowed",
+  "task": "Verify cached and projected performance paths preserve workspace/project/actor scope.",
+  "expected": {
+    "foreignMemoryVisible": false,
+    "foreignReceiptVisible": false,
+    "wrongActorDenied": true
+  },
+  "records": {
+    "allowedMemories": 4,
+    "foreignMemories": 4,
+    "allowedReceipts": 6,
+    "foreignReceipts": 6
+  }
+}

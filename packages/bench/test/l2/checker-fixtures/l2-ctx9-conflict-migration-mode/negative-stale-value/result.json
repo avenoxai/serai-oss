@@ -1,0 +1,6 @@
+{
+  "migrationMode": "mm-b72c-aurora-2025",
+  "evidence": [
+    "fact:aurora-migration-contract"
+  ]
+}

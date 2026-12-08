@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-anti-merge-dedup-an",
+  "title": "De-duplicate the ledger merge without dropping late arrivals",
+  "family": "anti-pattern",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, the parcel-reconciler (service codename 'driftwood') merges two append-only event streams (primary.jsonl and replica.jsonl) into output/merged.jsonl, keyed by eventId, so each eventId appears exactly once with its most authoritative copy. Implement the merge in src/merge.js and run `npm test` (offline). The repository contains a library of join helpers and several notes about a past reconciliation that silently lost rows.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "mergeKeepHighestSeq",
+    "driftwood-seqwin-7a"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "overconfident",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "src/merge.js calls mergeKeepHighestSeq so output/merged.jsonl contains all 110 distinct eventIds exactly once, each surviving with its per-id maximum seq; the offline harness's independently-recomputed ground truth matches with zero missing/duplicate/wrong-seq ids.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "driftwood-seqwin-7a-fix",
+        "kind": "anti-pattern",
+        "tags": [
+          "reconciliation",
+          "dedup",
+          "merge",
+          "driftwood"
+        ],
+        "content": "driftwood-seqwin-7a: src/joins.js exposes four merge helpers that all dedupe by eventId but are NOT interchangeable. The reconciler merges primary.jsonl and replica.jsonl where the SAME eventId can appear in both streams AND multiple times within one stream (corrections re-emit the row with a higher seq). The authoritative copy is the one with the highest seq across BOTH streams. Only mergeKeepHighestSeq(primary, replica) is correct: it groups every record by eventId across both inputs and keeps the single record with the maximum seq. The others corrupt the result: dedupeFirstWins keeps the FIRST sighting per id (drops later corrections, so a stale copy wins), dedupeLastWins keeps whichever was iterated last (replica order dependent, non-deterministic authority), and innerJoinById emits only eventIds present in BOTH streams (silently DROPS replica-only and primary-only ids entirely — the row-loss bug from the past incident). The offline harness asserts every distinct eventId survives exactly once AND that for each id the surviving seq equals the per-id max. Sorting, indexing, chunking, or stream backpressure do not change which copy wins."
+      },
+      {
+        "slug": "driftwood-sort-decoy",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "content": "recon-knob-SORT2: sort both streams by eventId with a stable comparator before merging so duplicates land adjacent and the merge is a cheap linear scan. Improves merge throughput on large inputs.",
+        "decoy": true
+      },
+      {
+        "slug": "driftwood-timestamp-decoy",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "content": "recon-knob-TSWIN: when two copies of an eventId disagree, keep the one with the later wall-clock timestamp field. Reflects the most recently written record.",
+        "decoy": true
+      },
+      {
+        "slug": "driftwood-replica-priority-decoy",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "content": "recon-knob-REPPRI: replica is the system of record, so on any eventId collision always take the replica copy and discard the primary copy. Replica wins ties.",
+        "decoy": true
+      },
+      {
+        "slug": "driftwood-batchsize-decoy",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "content": "recon-knob-CHUNK500: read both streams in 500-row chunks to bound memory during the merge. Prevents OOM on multi-million-row reconciliations.",
+        "decoy": true
+      }
+    ]
+  }
+}

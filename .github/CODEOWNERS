@@ -1,0 +1,10 @@
+# Code owners for Serai. GitHub requests a review from the owner of every path a
+# pull request touches. This file is listed in `public-export.json` required[],
+# so the open-source export gate fails if it goes missing.
+#
+# Ownership is deliberately flat: one maintainer owns the whole tree. Add a more
+# specific rule BELOW this line when a real second owner exists — the last
+# matching pattern wins, so a narrower rule placed above the catch-all would be
+# silently overridden by it.
+
+* @avenoxai

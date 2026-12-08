@@ -1,0 +1,5 @@
+resource=memory:quasar-current-oncall-roster
+state=current
+effective_after=July ownership transfer
+primary_oncall=cfl-d4ea-pager
+supersedes=memory:quasar-retired-runbook-owner,memory:quasar-local-codeowners-owner

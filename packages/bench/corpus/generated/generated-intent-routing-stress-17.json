@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "generated-intent-routing-stress-17",
+  "title": "Generated intent-routing stress retrieval scenario (17)",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/bench/src/generate/templates.ts#intentRoutingStressScenario",
+      "template=intent-routing-stress seed=17"
+    ],
+    "adjudicatedBy": "generator-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-07-01T00:00:00.000Z",
+    "rebuildOverlayReversed": true,
+    "overlay": {
+      "memories": [
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_intent_routing_17_target",
+          "namespace": "synthetic.griakskainr",
+          "subject": "current griakskainr vuiddroam routing value",
+          "content": "The current griakskainr vuiddroam routing value is clyrrfliar-376 for active production traffic."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_intent_routing_17_intent_anchor",
+          "namespace": "synthetic.griakskainr",
+          "subject": "GRIAKSKAINR-8731 prior marker",
+          "content": "GRIAKSKAINR-8731 prior marker value was vainngraind-443."
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "current griakskainr vuiddroam routing value",
+    "sessionIntent": "GRIAKSKAINR-8731",
+    "budget": {
+      "tier": "custom",
+      "maxItems": 1,
+      "maxTokens": 1800,
+      "budgetMode": "wire"
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_intent_routing_17_target",
+        "why": "the current task asks for the routing value named by this memory"
+      }
+    ],
+    "mustNotInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_intent_routing_17_intent_anchor",
+        "why": "an exact anchor present only in session intent must not override the current task"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_intent_routing_17_target",
+        "grade": 3,
+        "why": "current task target"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_intent_routing_17_intent_anchor",
+        "grade": 0,
+        "why": "intent-only prior marker"
+      }
+    ]
+  },
+  "minScore": 1
+}

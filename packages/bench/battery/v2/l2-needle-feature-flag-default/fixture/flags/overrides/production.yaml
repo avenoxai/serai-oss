@@ -1,0 +1,24 @@
+# Production environment overrides. When this layer pins a flag, the pinned
+# value is the EFFECTIVE production value — it wins over the framework default
+# in flags/defaults.yaml.
+#
+# ledger.write_through_cache: prod-override-disabled. The framework default
+# (enabled: true) is dev-only; production has explicitly disabled write-through
+# caching on the ledger and capped its TTL. Effective production value below.
+
+environment: production
+
+overrides:
+  ledger.write_through_cache:
+    # prod-override-disabled — overrides the framework default of true.
+    enabled: false
+    ttl_seconds: 90        # write_through_cache_ttl=90
+    reason: "ledger write-through caused stale-balance incidents in prod"
+
+  billing.write_through_cache:
+    enabled: true
+    ttl_seconds: 120
+
+  search.read_through_cache:
+    enabled: true
+    ttl_seconds: 60

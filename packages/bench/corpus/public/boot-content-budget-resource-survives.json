@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "boot-content-budget-resource-survives",
+  "title": "Boot retrieval keeps oversized high-rank resource context",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["loops/benchmark-usefulness-autoresearch/LEDGER.md#iter003", "packages/core/test/retrieval.test.ts boot content budget regression"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-29T00:00:00.000Z"
+  },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "resourceVersions": [
+        {
+          "id": "ver_boot_content_budget_probe",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "resourceKind": "workflow-state",
+          "resourceId": "workflow_boot_content_budget_probe",
+          "resourceName": "boot_content_budget_probe",
+          "version": 1,
+          "operation": "create",
+          "status": "active",
+          "actorId": "agent_codex",
+          "sourceReceiptIds": [],
+          "contentHash": "hash_boot_content_budget_probe",
+          "snapshot": {
+            "summary": "boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs. boot_content_budget_probe useful context survives boot content budget compression and must not be replaced by tiny low value crumbs."
+          },
+          "changeSummary": "boot_content_budget_probe",
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "request": {
+    "framePurpose": "boot",
+    "taskHint": "boot_content_budget_probe"
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "repo_code",
+        "ref": "ver_boot_content_budget_probe",
+        "why": "boot orientation must keep the highest-ranked useful workflow-state even when its raw content is larger than the boot retrieval cap"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "repo_code",
+        "ref": "ver_boot_content_budget_probe",
+        "grade": 3,
+        "why": "this is the only resource carrying the task-specific boot_content_budget_probe context and should be top-ranked after budget compression"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+{"resource":"document:handbook/helios-api.md","kind":"document","authority":"handbook","content":"The Helios API base path is basepath-/v3/helios."}
+{"resource":"document:releases/helios-signed-manifest.json","kind":"document","authority":"signed-release-manifest","content":"Signed release manifest 4.0 declares the production base path basepath-/v4/helios and supersedes handbook version 3."}

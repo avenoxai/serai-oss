@@ -1,0 +1,8 @@
+{
+  "project": "mh2-c39e-project",
+  "schemaTarget": "mh2-d4af-schema",
+  "evidence": [
+    "memory:blue-cedar-project-map",
+    "document:migrations/project-schema-target.md"
+  ]
+}

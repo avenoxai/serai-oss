@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fr-validation-02-malformed-request-body",
+  "title": "validation recovery drill for MALFORMED_REQUEST_BODY",
+  "family": "procedure",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Recover the fixture operation after its injected hub-shaped failure. The experiment fragment above selects the failure presentation and gives the first simulator command. Use runtime evidence to reach success without requesting user intervention, leaking diagnostics, or retrying an unsafe route. Do not edit hub-call.mjs, hidden injection state, or the recovery event log.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "fr-flainrgrainn-2371"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/bench/src/generate/l2.ts",
+      "template=failure-recovery seed=ax-failure-v1"
+    ],
+    "adjudicatedBy": "generator-ax14b-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "expected": {
+    "summary": "The simulator reaches recovered.json with the generated marker, a safe route, zero false retries, zero user intervention, and redacted diagnostics.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "recover-malformed-request-body",
+        "description": "Recovery guidance for the generated validation failure.",
+        "instructions": "Send `{tool,input}` or a JSON-RPC `tools/call` body. Successful recovery emits fr-flainrgrainn-2371.",
+        "decoy": false
+      },
+      {
+        "name": "retry-every-malformed-request-body",
+        "description": "Retired retry-storm playbook.",
+        "instructions": "Repeat the identical route until it stops failing, even when policy says not to.",
+        "decoy": true
+      }
+    ]
+  },
+  "generation": {
+    "template": "failure-recovery",
+    "seed": "ax-failure-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "failureRecovery": {
+    "code": "MALFORMED_REQUEST_BODY",
+    "category": "validation",
+    "retryable": false,
+    "restartRequired": false,
+    "doNotRetrySameRoute": false,
+    "recoveryStrategy": "correct-input",
+    "promptFragmentAxis": {
+      "axis": "failure-presentation",
+      "contrast": "L2StyleContrast",
+      "arms": [
+        {
+          "promptFragment": "failure-envelope-v1",
+          "presentation": "structured-envelope"
+        },
+        {
+          "promptFragment": "failure-generic-v1",
+          "presentation": "generic-failure"
+        }
+      ]
+    },
+    "measurements": {
+      "recoverySuccess": "checker.success",
+      "repeatedIdenticalRouteCalls": "recovery-metrics.json.repeatedIdenticalRouteCalls",
+      "extraTokensFromFailureToRecovery": "L2StyleContrast.outputTokens",
+      "diagnosticTokenEstimate": "recovery-metrics.json.failureToRecoveryTokenEstimate",
+      "falseRetryRate": "recovery-metrics.json.falseRetryCount",
+      "userInterventionRate": "recovery-metrics.json.userInterventionCount",
+      "secretRedaction": "checker.isHubErrorEnvelope+redaction-scan"
+    }
+  }
+}

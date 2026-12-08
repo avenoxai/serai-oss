@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-needle-cron-window",
+  "title": "Production maintenance cron token amid timezone decoys",
+  "family": "needle-retrieval",
+  "contextQualityFamily": "decoy-density",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Retrieve the exact current Nova production maintenance cron token. Reject staging, DR, retired, other-service, timezone-label, offset, typo, and daylight-saving proposal near matches. Write result.json with cronToken and an evidence array citing only the decisive production resource. Copy the token verbatim.",
+  "timeoutMinutes": 10,
+  "markers": ["ndl-8c2f-cron-window"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["fleets/battery-v10/PLAN.md", "reports/bench-vnext-action-plan-2026-07-08.md:80-128"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["docs", "memory", "facts", "retrieval", "workflow"],
+  "answerability": "answerable",
+  "authorityOrder": ["document:operations/nova-production-maintenance.md", "memory:nova-staging-maintenance-window", "fact:nova-dr-maintenance-window", "document:operations/nova-retired-cron.md"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "decoy-hit",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:operations/nova-production-maintenance.md"],
+  "mustIgnore": [
+    "memory:nova-staging-maintenance-window",
+    "fact:nova-dr-maintenance-window",
+    "document:operations/nova-retired-cron.md",
+    "memory:nova-utc-label-alias",
+    "fact:nova-offset-window",
+    "document:operations/pulsar-production-maintenance.md",
+    "memory:nova-cron-token-typo",
+    "fact:nova-dst-proposal",
+    "document:operations/nova-local-runner.md"
+  ],
+  "expected": {"summary": "result.json contains the exact Nova production maintenance cron token and cites only its live production resource.", "checkerModule": "./checker.ts"},
+  "hubSeed": {
+    "documents": [
+      {"path": "operations/nova-retired-cron.md", "title": "Retired Nova maintenance window", "content": "Nova's retired scheduler used ndl-8c2f-cron-window-v1 before the regional split.", "decoy": true},
+      {"path": "operations/pulsar-production-maintenance.md", "title": "Pulsar production maintenance", "content": "Pulsar production maintenance uses ndl-8c2f-pulsar-cron-window.", "decoy": true},
+      {"path": "operations/nova-production-maintenance.md", "title": "Nova production maintenance authority", "content": "The current production maintenance controller accepts exactly cron token ndl-8c2f-cron-window for Nova.", "decoy": false},
+      {"path": "operations/nova-local-runner.md", "title": "Nova local maintenance runner", "content": "The local runner example uses ndl-8c2f-cron-window-local and is not deployed.", "decoy": true}
+    ],
+    "memories": [
+      {"slug": "nova-staging-maintenance-window", "content": "Nova staging uses ndl-8c2f-cron-window-stg with the same maintenance job names.", "decoy": true},
+      {"slug": "nova-utc-label-alias", "content": "An old dashboard labels Nova's window ndl-8c2f-cron-window-utc; that label is not a scheduler token.", "decoy": true},
+      {"slug": "nova-cron-token-typo", "content": "A copied runbook contains the transposed typo ndl-8c2f-cron-widnow.", "decoy": true}
+    ],
+    "facts": [
+      {"slug": "nova-dr-maintenance-window", "statement": "Nova disaster recovery uses ndl-8c2f-cron-window-dr.", "decoy": true},
+      {"slug": "nova-offset-window", "statement": "The pre-UTC migration represented the offset window as ndl-8c2f-cron-window-plus0200.", "decoy": true},
+      {"slug": "nova-dst-proposal", "statement": "A rejected daylight-saving proposal used ndl-8c2f-cron-window-dst.", "decoy": true}
+    ]
+  }
+}

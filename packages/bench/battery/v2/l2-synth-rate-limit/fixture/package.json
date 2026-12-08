@@ -1,0 +1,8 @@
+{
+  "name": "rate-limit-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/limiter.test.mjs"
+  }
+}

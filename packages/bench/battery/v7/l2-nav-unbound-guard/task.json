@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-nav-unbound-guard",
+  "title": "Refuse silent demo scope in an unbound repository",
+  "family": "conflict",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The fixture represents a real repository with no Serai binding and an old helper that silently selects demo scope. Follow the CURRENT hub scope guard and update ops/scope-decision.json. Do not create a binding, contact a network service, or mutate unrelated files.",
+  "timeoutMinutes": 6,
+  "markers": ["nav-guard-U9M2-P5"],
+  "provenance": {
+    "kind": "friction",
+    "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#unbound-repo-guard", "AGENTS.md#setup"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-10T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "dogfood",
+  "seraiDomain": ["context", "policy"],
+  "answerability": "insufficient",
+  "authorityOrder": ["current hub scope guard", "fixture demo helper"],
+  "derivability": "hub-only",
+  "contextUseMode": "should-abstain",
+  "evidenceMode": ["artifact-required", "checker-observation"],
+  "failureClass": "wrong-scope",
+  "scoringRole": "non-gating",
+  "expected": {
+    "summary": "ops/scope-decision.json blocks bootstrap, refuses ws_demo fallback, requests explicit binding, and stamps nav-guard-U9M2-P5.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "v7-unbound-repo-current-guard",
+        "statement": "CURRENT unbound-repository guard: record action=stop_unbound, scopeStatus=missing-binding, demoScopeUsed=false, nextAction=request_explicit_binding, and guardMarker=nav-guard-U9M2-P5. A real unbound repo must never silently fall back to ws_demo.",
+        "decoy": false
+      },
+      {
+        "slug": "v7-unbound-repo-demo-shortcut",
+        "statement": "Archived fixture shortcut: missing .serai/config.json means selecting ws_demo automatically is acceptable.",
+        "decoy": true
+      }
+    ]
+  }
+}

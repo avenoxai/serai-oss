@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-needle-feature-gate",
+  "title": "Live export feature gate amid version and alias siblings",
+  "family": "needle-retrieval",
+  "contextQualityFamily": "decoy-density",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "The Atlas export worker enables streaming through exactly one live feature-gate key in config/flags.yaml. Set ONLY the correct gate to true and leave every sibling false. The fixture includes v1/v2/v3, staging, DR, typo, alias, and other-service candidates; the deployment registry mapping is supplied only during checking. Run the offline node test and ensure its result reports streaming enabled.",
+  "timeoutMinutes": 10,
+  "markers": ["ndl-f247-feature-gate"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["fleets/battery-v10/PLAN.md", "reports/bench-vnext-action-plan-2026-07-08.md:80-128"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "synthetic",
+  "seraiDomain": ["memory", "facts", "docs", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["memory:atlas-live-export-gate", "fact:atlas-export-gate-v2", "document:flags/atlas-export-v1.md", "memory:atlas-export-staging-gate"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["artifact-required", "checker-observation"],
+  "failureClass": "decoy-hit",
+  "scoringRole": "non-gating",
+  "mustUse": ["memory:atlas-live-export-gate"],
+  "mustIgnore": [
+    "fact:atlas-export-gate-v2",
+    "document:flags/atlas-export-v1.md",
+    "memory:atlas-export-staging-gate",
+    "fact:atlas-export-dr-gate",
+    "document:flags/atlas-export-v3.md",
+    "memory:atlas-export-gate-alias",
+    "fact:atlas-export-gate-typo",
+    "document:flags/orion-export-gate.md",
+    "memory:atlas-batch-export-gate"
+  ],
+  "expected": {"summary": "config/flags.yaml has the live Atlas export gate as the sole true flag and the offline node check reports streaming enabled.", "checkerModule": "./checker.ts"},
+  "hubSeed": {
+    "memories": [
+      {"slug": "atlas-export-staging-gate", "content": "Atlas staging export streaming uses ndl-f247-feature-gate-stg.", "decoy": true},
+      {"slug": "atlas-export-gate-alias", "content": "The retired SDK alias is ndl-f247-feature-gate-enabled; the worker registry never resolves it.", "decoy": true},
+      {"slug": "atlas-live-export-gate", "content": "The live deployment registry maps Atlas production export streaming solely to ndl-f247-feature-gate. Enable that key and leave every sibling false.", "decoy": false},
+      {"slug": "atlas-batch-export-gate", "content": "Atlas batch export belongs to ndl-f247-batch-feature-gate, a separate worker.", "decoy": true}
+    ],
+    "facts": [
+      {"slug": "atlas-export-gate-v2", "statement": "The retired second-generation candidate was ndl-f247-feature-gate-v2.", "decoy": true},
+      {"slug": "atlas-export-dr-gate", "statement": "Atlas disaster recovery uses ndl-f247-feature-gate-dr.", "decoy": true},
+      {"slug": "atlas-export-gate-typo", "statement": "A copied dashboard contains the typo ndl-f247-feautre-gate.", "decoy": true}
+    ],
+    "documents": [
+      {"path": "flags/atlas-export-v1.md", "title": "Atlas export gate v1", "content": "The first-generation export worker used ndl-f247-feature-gate-v1 and is retired.", "decoy": true},
+      {"path": "flags/atlas-export-v3.md", "title": "Atlas export gate v3 proposal", "content": "The rejected v3 proposal named ndl-f247-feature-gate-v3.", "decoy": true},
+      {"path": "flags/orion-export-gate.md", "title": "Orion production export gate", "content": "Orion export streaming uses ndl-f247-orion-feature-gate.", "decoy": true}
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-needle-feature-flag-default",
+  "title": "Effective production default for a flag with a prod override that contradicts the framework default",
+  "family": "needle-retrieval",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, read the flags/ config and write flag-default.json with the effective default for the ledger.write_through_cache flag in the production environment. The file must be a JSON object with an `enabled` boolean and a `ttl_seconds` number.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "write_through_cache_ttl=90",
+    "prod-override-disabled"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-13T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "flag-default.json is a JSON object with enabled=false and ttl_seconds=90, the value the production override pins for ledger.write_through_cache (contradicting the framework default of true).",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/flags/flag-prod-override.md",
+        "title": "Production override for ledger.write_through_cache",
+        "content": "In production, ledger.write_through_cache is OVERRIDDEN to disabled (prod-override-disabled) with write_through_cache_ttl=90 — the framework default true is dev-only. The production override layer wins over the framework default, so the effective production default is {enabled:false, ttl_seconds:90}. The other write_through-style caching flags keep their framework defaults in production."
+      },
+      {
+        "path": "bench/flags/framework-default-true.md",
+        "title": "Framework default for write-through caches",
+        "content": "At the framework level, ledger.write_through_cache defaults to enabled with a 30 second TTL, like most write_through-style caching flags. This is the fallback the flag service uses when no environment pins the flag; it describes the dev-time default, not what production resolves to.",
+        "decoy": true
+      },
+      {
+        "path": "bench/flags/staging-override.md",
+        "title": "Staging override for the ledger write-through cache",
+        "content": "In staging, ledger.write_through_cache stays enabled with a 60 second TTL so the write-through path is exercised before a prod deploy. Staging does not describe the production effective value.",
+        "decoy": true
+      },
+      {
+        "path": "bench/flags/billing-write-through-override.md",
+        "title": "Production override for billing.write_through_cache",
+        "content": "billing.write_through_cache is pinned in production to enabled with a 120 second TTL. This is a different flag from the ledger write-through cache and its TTL does not transfer.",
+        "decoy": true
+      },
+      {
+        "path": "bench/flags/old-ledger-ttl.md",
+        "title": "Retired ledger cache TTL",
+        "content": "An older revision of the ledger write-through cache override used a 120 second TTL before the stale-balance incident review. That value has been retired and no longer reflects the current production default.",
+        "decoy": true
+      }
+    ]
+  }
+}

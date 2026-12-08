@@ -1,0 +1,205 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Local reference material (upstream OSS clones)
+oss-research/
+
+# Build output
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+# macOS custom-folder-icon resource ('Icon' + CR; git strips the CR so match Icon+1char)
+Icon?
+# ...but with core.ignorecase (macOS default) `Icon?` also swallows any `icons/`
+# directory — it silently shadowed apps/web/public/agent-logos/small/icons/*.webp
+# out of a commit. Re-include real icons directories explicitly.
+!**/icons/
+!**/icons/**
+.vscode/
+.idea/
+*.swp
+
+# Test / coverage
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+apps/*/playwright-report/
+apps/*/test-results/
+
+# Turbo / caches
+.turbo/
+.cache/
+
+# Supabase local
+supabase/.branches
+supabase/.temp
+
+# Local scratch / visual drafts (not for git)
+.tmp/
+
+# Local package-level Serai bindings; the root .serai/config.json is committed project state.
+.serai/cache/
+/.serai/fleet/
+# A fleet lane's scoped HOME/TMPDIR, created inside the lane worktree by the spawn path
+# (ensureFleetLaneScopedHome). Must stay a COMMITTED rule: without it the read-only lane
+# cleanliness check reports the scoped home as untracked and no lane can ever be pinned.
+# Per-lane HOME the fleet provisioner writes into every worktree root (fleet-supervisor.ts).
+/.serai/lane-home/
+.serai/context-frame-cache.json
+apps/*/.serai/
+packages/*/.serai/
+
+# Local review and audit reports (not for git) — except the live backlog, which is
+# tracked as a snapshot of the main checkout's copy (CLAUDE.md "Backlog discipline").
+# `reports/*`, not `reports/`: git cannot re-include a file inside an excluded directory.
+reports/*
+!reports/backlog.md
+# The old `reports/` also matched nested report dirs (apps/cli/reports/, docs/reports/);
+# `reports/*` is anchored to the root, so keep every nested reports/ ignored explicitly.
+*/**/reports/
+
+# Local planning docs (not for git)
+adrs/
+prds/
+
+# Local agent persona / operator instructions (personal — keep out of the public repo)
+CLAUDE.md
+AGENTS.md
+/agent.md
+/agent.md.serai-created
+
+# Local PII scrub mapping for the pre-public history rewrite (contains raw strings — never commit)
+scrub-replacements.txt
+
+# Internal pre-public scrub runbook (maps where PII lived in history — keep out of the public repo)
+docs/PRE-PUBLIC-SCRUB.md
+
+# Local loops scratch space (not for git)
+loops/
+
+# Local GPT Pro handoff payloads / context bundles (not for git).
+# Anchored: unanchored `gptpro/` also swallowed .claude/skills/gptpro, leaving the
+# export skill untracked while its sibling gptpro-handoff was versioned.
+/gptpro/
+
+# Local agent fleet run artifacts / campaign exhaust (not for git).
+# Durable programs, templates, and source documents are explicitly allowlisted:
+# they are runtime/test inputs and must survive a clean checkout.
+/fleets/*
+!/fleets/README.md
+!/fleets/worktree-lifecycle-0831/
+!/fleets/templates/
+/fleets/templates/*
+!/fleets/templates/*.mjs
+!/fleets/self-improve/
+/fleets/self-improve/*
+!/fleets/self-improve/BACKLOG.md
+!/fleets/self-improve/README.md
+!/fleets/self-improve/policy.json
+!/fleets/self-improve/program.mjs
+!/fleets/self-improve/selector-prompt.md
+!/fleets/self-improve/runner-guards.test.mjs
+!/fleets/self-improve-tuning/
+/fleets/self-improve-tuning/*
+!/fleets/self-improve-tuning/candidates/
+/fleets/self-improve-tuning/candidates/*
+!/fleets/self-improve-tuning/candidates/*.json
+!/fleets/battery-v10/
+/fleets/battery-v10/*
+!/fleets/battery-v10/PLAN.md
+!/fleets/fleet-remote-v0/
+/fleets/fleet-remote-v0/*
+!/fleets/fleet-remote-v0/w0-bootstrap-runbook.md
+!/fleets/routing-v2/
+/fleets/routing-v2/*
+!/fleets/routing-v2/PLAN.md
+!/fleets/governed-host-command-v0/
+/fleets/governed-host-command-v0/*
+!/fleets/governed-host-command-v0/SPEC.md
+!/fleets/sec1-0820/
+/fleets/sec1-0820/*
+!/fleets/sec1-0820/PLAN.md
+!/fleets/sec1-0820/lane-sec1.md
+!/fleets/sec1-0820/lane-rec.md
+!/fleets/sec1-0820/lanes.json
+!/fleets/sec1-0820/policy.json
+!/fleets/scratchpad-fix-0821/
+/fleets/scratchpad-fix-0821/*
+!/fleets/scratchpad-fix-0821/*.md
+!/fleets/scratchpad-fix-0821/*.json
+!/fleets/scratchpad-fix-0821-b/
+/fleets/scratchpad-fix-0821-b/*
+!/fleets/scratchpad-fix-0821-b/*.md
+!/fleets/scratchpad-fix-0821-b/*.json
+
+# Local running worklog (not for git)
+log.md
+
+# System-eval measure step (.bench) — operator decision D1.
+# Track ONLY the frozen start line (.bench/baselines/); the per-run scratch
+# (captures, verdicts, run history, truth reports, candidates, and package-local
+# bench stores) is local noise and stays out of git.
+# See docs/MEASURE_STEP.md (".bench commit policy") for the rationale.
+.bench/captures/
+.bench/verdicts/
+.bench/history/
+.bench/truth/
+.bench/candidate.json
+apps/*/.bench/
+packages/*/.bench/
+!.bench/baselines/
+
+# Python bytecode caches (test tooling)
+__pycache__/
+*.pyc
+!/fleets/backlog-simple-0802/
+/fleets/backlog-simple-0802/*
+!/fleets/backlog-simple-0802/a7-spec.md
+!/fleets/meter-honest-0805/
+/fleets/meter-honest-0805/*
+!/fleets/meter-honest-0805/SPECS.md
+!/fleets/meter-honest-0805/lanes.json
+!/fleets/session-seam-0805/
+/fleets/session-seam-0805/*
+!/fleets/session-seam-0805/SPECS.md
+!/fleets/session-seam-0805/lanes.json
+!/fleets/e2e-0805/
+/fleets/e2e-0805/*
+!/fleets/e2e-0805/CONTRACT.md
+!/fleets/e2e-0805/SPECS-P1.md
+!/fleets/e2e-0805/lanes-p1.json
+!/fleets/e2e-0805/policy-p1.json
+!/fleets/e2e-0805/SPECS-P3.md
+!/fleets/e2e-0805/lanes-p3.json
+!/fleets/backlog-zero-0827/
+/fleets/backlog-zero-0827/*
+!/fleets/backlog-zero-0827/*.md
+!/fleets/backlog-zero-0827/*.json
+!/fleets/backlog-zero-0827/*.mjs
+!/fleets/backlog-zero-0827/specs/
+!/fleets/backlog-zero-0827/tools/
+!/fleets/backlog-zero-0827/waves/
+!/fleets/backlog-zero-0827/reports/
+
+# operator-only local notes (never committed)
+/.private-local/

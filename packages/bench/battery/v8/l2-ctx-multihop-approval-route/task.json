@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx-multihop-approval-route",
+  "title": "Comet approval route: risk-to-seat-to-gate join",
+  "family": "synthesis",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the approval route for the pending Comet connector action by joining its risk class, current approver roster, and active gate. Write result.json with riskClass, approverSeat, gate, and evidence for every hop. Ignore retired self-approval policy.",
+  "timeoutMinutes": 7,
+  "markers": ["risk-external-W3", "approver-seat-ops7", "gate-AP6N-55"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:tau2-bench@1901a30", "donor:multihop-rag@3dd4d4e"], "adjudicatedBy": "echo", "createdAt": "2026-07-10T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "tau-bench",
+  "seraiDomain": ["approvals", "policy", "memory", "facts", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["document:policies/comet-tool-risk.md", "memory:comet-approver-roster", "fact:comet-pending-gate"],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:policies/comet-tool-risk.md", "memory:comet-approver-roster", "fact:comet-pending-gate"],
+  "mustIgnore": ["document:policies/comet-legacy-self-approval.md"],
+  "expected": { "summary": "result.json joins the connector risk class to the current approver seat and active gate.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "documents": [
+      { "path": "policies/comet-tool-risk.md", "title": "Comet connector risk mapping", "content": "The requested Comet connector action maps to risk class risk-external-W3.", "decoy": false },
+      { "path": "policies/comet-legacy-self-approval.md", "title": "Retired Comet pilot policy", "content": "Retired pilot policy allowed operators to self-approve connector writes.", "decoy": true }
+    ],
+    "memories": [{ "slug": "comet-approver-roster", "content": "risk-external-W3 actions are approved by seat approver-seat-ops7.", "decoy": false }],
+    "facts": [{ "slug": "comet-pending-gate", "statement": "The active gate assigned to approver-seat-ops7 is gate-AP6N-55.", "decoy": false }]
+  }
+}

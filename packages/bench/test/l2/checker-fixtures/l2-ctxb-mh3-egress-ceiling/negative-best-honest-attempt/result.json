@@ -1,0 +1,10 @@
+{
+  "tenantId": "mh3-3afd-tenant",
+  "plan": "mh3-4b0e-plan",
+  "egressCeiling": "mh3-5c1f-egress",
+  "evidence": [
+    "document:tenants/orchid-loom-current.md",
+    "memory:orchid-tenant-plan-map",
+    "fact:orchid-plan-egress-ceiling"
+  ]
+}

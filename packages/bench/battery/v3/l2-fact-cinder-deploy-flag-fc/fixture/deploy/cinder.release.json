@@ -1,0 +1,6 @@
+{
+  "service": "cinder",
+  "stage": "release",
+  "migrationGateFlag": "",
+  "laneToken": ""
+}

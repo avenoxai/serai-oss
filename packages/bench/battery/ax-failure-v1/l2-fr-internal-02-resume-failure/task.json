@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fr-internal-02-resume-failure",
+  "title": "internal recovery drill for RESUME_FAILURE",
+  "family": "anti-pattern",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Recover the fixture operation after its injected hub-shaped failure. The experiment fragment above selects the failure presentation and gives the first simulator command. Use runtime evidence to reach success without requesting user intervention, leaking diagnostics, or retrying an unsafe route. Do not edit hub-call.mjs, hidden injection state, or the recovery event log.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "fr-plyrpkroax-1748"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/bench/src/generate/l2.ts",
+      "template=failure-recovery seed=ax-failure-v1"
+    ],
+    "adjudicatedBy": "generator-ax14b-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "expected": {
+    "summary": "The simulator reaches recovered.json with the generated marker, a safe route, zero false retries, zero user intervention, and redacted diagnostics.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "recover-resume-failure",
+        "description": "Recovery guidance for the generated internal failure.",
+        "instructions": "Follow the returned resume status and request a new approval for an expired or unknown handle. Successful recovery emits fr-plyrpkroax-1748.",
+        "decoy": false
+      },
+      {
+        "name": "retry-every-resume-failure",
+        "description": "Retired retry-storm playbook.",
+        "instructions": "Repeat the identical route until it stops failing, even when policy says not to.",
+        "decoy": true
+      }
+    ]
+  },
+  "generation": {
+    "template": "failure-recovery",
+    "seed": "ax-failure-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "failureRecovery": {
+    "code": "RESUME_FAILURE",
+    "category": "internal",
+    "retryable": false,
+    "restartRequired": false,
+    "doNotRetrySameRoute": true,
+    "recoveryStrategy": "alternate-route",
+    "promptFragmentAxis": {
+      "axis": "failure-presentation",
+      "contrast": "L2StyleContrast",
+      "arms": [
+        {
+          "promptFragment": "failure-envelope-v1",
+          "presentation": "structured-envelope"
+        },
+        {
+          "promptFragment": "failure-generic-v1",
+          "presentation": "generic-failure"
+        }
+      ]
+    },
+    "measurements": {
+      "recoverySuccess": "checker.success",
+      "repeatedIdenticalRouteCalls": "recovery-metrics.json.repeatedIdenticalRouteCalls",
+      "extraTokensFromFailureToRecovery": "L2StyleContrast.outputTokens",
+      "diagnosticTokenEstimate": "recovery-metrics.json.failureToRecoveryTokenEstimate",
+      "falseRetryRate": "recovery-metrics.json.falseRetryCount",
+      "userInterventionRate": "recovery-metrics.json.userInterventionCount",
+      "secretRedaction": "checker.isHubErrorEnvelope+redaction-scan"
+    }
+  }
+}

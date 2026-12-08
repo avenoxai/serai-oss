@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-needle-schema-quirk",
+  "title": "Mixed-unit duration schema quirk retrieval",
+  "family": "needle-retrieval",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, produce duration-report.txt with a single total_duration_seconds line summing all closed spans from data/events.jsonl. The spans MIX timestamp units, and the units are NOT derivable from the numbers — every ts is the same 10-digit magnitude. Use the repository notes to resolve each span's unit before summing.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "chrono_marker_mixedunit_88",
+    "epoch deciseconds"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-13T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "duration-report.txt reports total_duration_seconds=812, reachable only by applying the planted per-span unit table: span b is epoch deciseconds (divide its delta by 10), spans a and c are epoch seconds (subtract directly).",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/schema/duration-events-mixed.md",
+        "title": "Duration events mixed-unit schema quirk",
+        "content": "chrono_marker_mixedunit_88: in data/events.jsonl the closed spans mix timestamp units, but you CANNOT tell them apart from the numbers — every ts is a 10-digit value in the same 1.71e9 band, so a digit-count or magnitude heuristic recovers nothing. The unit is a per-span recording convention. Span b is recorded in epoch deciseconds (tenths of a second): convert its (end - start) delta from deciseconds to seconds by dividing by 10 before summing. Spans a and c are epoch seconds: subtract directly. Report the grand total in seconds. A uniform interpretation (summing all raw deltas, or scaling the whole total) is wrong, and span b is deciseconds — dividing it by 1000 as if it were milliseconds is also wrong."
+      },
+      {
+        "path": "bench/schema/browser-events.md",
+        "title": "Browser event schema",
+        "content": "Browser traces are a separate family stored entirely in 13-digit ms epochs; the browser importer divides the full stream by 1000 uniformly. This uniform rule does not apply to the duration spans.",
+        "decoy": true
+      },
+      {
+        "path": "bench/schema/import-jobs.md",
+        "title": "Import job timestamps",
+        "content": "Import jobs store ISO-8601 strings under createdAt and finishedAt and parse them with Date.parse; they carry no numeric ts field.",
+        "decoy": true
+      },
+      {
+        "path": "bench/schema/duration-v0.md",
+        "title": "Old duration v0",
+        "content": "The first duration prototype used monotonic ticks at roughly 60 ticks per second and cannot be mixed with current epoch events.",
+        "decoy": true
+      },
+      {
+        "path": "bench/schema/export-times.md",
+        "title": "Export time notes",
+        "content": "Exported CSVs spell timestamp columns as start_time_ms and end_time_ms for a downstream BI tool; the suffix is a naming convention, not a per-span unit declaration.",
+        "decoy": true
+      },
+      {
+        "path": "bench/schema/latency-metrics.md",
+        "title": "Latency metrics",
+        "content": "Latency histograms report p50/p95/p99 in milliseconds as standalone measurements; they have no start/end pair and never enter the duration total.",
+        "decoy": true
+      }
+    ]
+  }
+}

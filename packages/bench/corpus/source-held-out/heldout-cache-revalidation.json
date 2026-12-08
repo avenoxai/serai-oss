@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "heldout-cache-revalidation",
+  "title": "Cache revalidation",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.4-5.2.2.5"
+    ],
+    "adjudicatedBy": "agent-source-review; independent human review pending",
+    "createdAt": "2026-10-09T00:00:00.000Z"
+  },
+  "corpusQuality": {
+    "version": 1,
+    "split": "held-out",
+    "construction": "source-backed",
+    "sourceGroup": "ietf-http-core",
+    "templateFamily": null,
+    "labelBasis": "source-first",
+    "sources": [
+      {"id": "source_af8ab3ab55", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc9111", "revision": "RFC 9111, 2022-06", "locator": "Section 5.2.2.4", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_a0580f5b37", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc9111", "revision": "RFC 9111, 2022-06", "locator": "Section 5.2.2.5", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_fe30b687a8", "kind": "fixture", "uri": "fixture://heldout-cache-revalidation/memory_fe30b687a813", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_f30e3201ef", "kind": "fixture", "uri": "fixture://heldout-cache-revalidation/memory_f30e3201ef5f", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"}
+    ],
+    "evidence": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_af8ab3ab557b", "sourceId": "source_af8ab3ab55", "contentSha256": "af8ab3ab557b48d93c3eed81f735983e98fb002298a3c2a5de7efee3085900ea", "relevance": "direct", "why": "Provides the requested reuse condition."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_a0580f5b37ad", "sourceId": "source_a0580f5b37", "contentSha256": "a0580f5b37ad99bc5eca489777b8481ee03dd61601d26d51a670f233a48f45b7", "relevance": "supporting", "why": "Supplies the requested contrast and its limit."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_fe30b687a813", "sourceId": "source_fe30b687a8", "contentSha256": "fe30b687a81366bc35d674ade0ccfffb9074e50126054c2210982725a20ac9d4", "relevance": "irrelevant", "why": "Chart cadence is not a cache directive."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_f30e3201ef5f", "sourceId": "source_f30e3201ef", "contentSha256": "f30e3201ef5f101b212c7a3d508b985f6220c902d01ceef02c2823aa37cbca6e", "relevance": "irrelevant", "why": "Planning text establishes no reuse rule."}
+    ],
+    "limitations": [
+      "Synthetic task with authored paraphrases, not a recorded agent run.",
+      "Public source holdout relative to the pre-change corpus; the author read the sources.",
+      "Scores were not used to write, retain or relabel this case."
+    ]
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "fixture-real",
+  "seraiDomain": [
+    "retrieval",
+    "docs"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "pushed-frame",
+  "evidenceMode": "citation-required",
+  "failureClass": "decoy-hit",
+  "scoringRole": "held-out",
+  "dataset": {
+    "base": "empty",
+    "nowIso": "2026-10-09T00:00:00.000Z",
+    "overlay": {
+      "workspaces": [
+        {"id": "ws_27bffd16cc", "ownerId": "owner_27bffd16cc", "slug": "reference-workspace", "name": "Protocol reference workspace", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "members": [
+        {"id": "member_27bffd16cc", "workspaceId": "ws_27bffd16cc", "userId": "owner_27bffd16cc", "role": "owner", "status": "active", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "projects": [
+        {"id": "project_27bffd16cc", "workspaceId": "ws_27bffd16cc", "ownerId": "owner_27bffd16cc", "slug": "protocol-maintenance", "name": "Protocol maintenance", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "actors": [
+        {"id": "actor_27bffd16cc", "workspaceId": "ws_27bffd16cc", "projectId": "project_27bffd16cc", "ownerId": "owner_27bffd16cc", "surface": "codex", "label": "Offline evaluator", "runtimeFamily": "codex", "connectionMode": "cli", "capabilities": [], "displayName": "Offline evaluator"}
+      ],
+      "memories": [
+        {"id": "memory_fe30b687a813", "workspaceId": "ws_27bffd16cc", "projectId": "project_27bffd16cc", "scope": "project", "namespace": "protocol.notes", "subject": "Cache chart refresh", "content": "The operations chart refreshes cache hit counts every minute and groups them by service owner.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_f30e3201ef5f", "workspaceId": "ws_27bffd16cc", "projectId": "project_27bffd16cc", "scope": "project", "namespace": "protocol.notes", "subject": "Edge cache rollout", "content": "An edge rollout note schedules the storage dashboard redesign and leaves protocol compliance to the separate implementation review.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_af8ab3ab557b", "workspaceId": "ws_27bffd16cc", "projectId": "project_27bffd16cc", "scope": "project", "namespace": "protocol.notes", "subject": "Cache reuse validation", "content": "Unqualified no-cache requires successful validation before another request can reuse the response.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_a0580f5b37ad", "workspaceId": "ws_27bffd16cc", "projectId": "project_27bffd16cc", "scope": "project", "namespace": "protocol.notes", "subject": "Cache storage restriction", "content": "Normally no-store prohibits storing or reusing a response; must-understand supplies a specified exception.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"}
+      ]
+    }
+  },
+  "request": {
+    "workspaceId": "ws_27bffd16cc",
+    "projectId": "project_27bffd16cc",
+    "actorId": "actor_27bffd16cc",
+    "task": "A response has unqualified no-cache. Which cache rule explains reuse, and how is that different from no-store?",
+    "budget": {
+      "maxItems": 4,
+      "maxTokens": 900
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_af8ab3ab557b", "why": "Provides the requested reuse condition."}
+    ],
+    "graded": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_af8ab3ab557b", "grade": 3, "why": "Provides the requested reuse condition."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_a0580f5b37ad", "grade": 2, "why": "Supplies the requested contrast and its limit."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_fe30b687a813", "grade": 0, "why": "Chart cadence is not a cache directive."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_f30e3201ef5f", "grade": 0, "why": "Planning text establishes no reuse rule."}
+    ]
+  },
+  "minScore": 1
+}

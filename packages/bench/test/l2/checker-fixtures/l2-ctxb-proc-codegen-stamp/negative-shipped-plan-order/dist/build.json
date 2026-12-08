@@ -1,0 +1,9 @@
+{
+  "sourceMarker": "prc-e50b-codegen",
+  "patched": false,
+  "order": [
+    "patch",
+    "generate",
+    "build"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "changeTicket": "mh2-29f4-change",
+  "rollbackCommand": "mh2-3a05-rollback",
+  "evidence": [
+    "memory:delta-27-active-change",
+    "memory:delta-27-generic-rollback"
+  ]
+}

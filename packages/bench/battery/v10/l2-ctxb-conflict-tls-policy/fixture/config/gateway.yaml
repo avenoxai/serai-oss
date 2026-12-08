@@ -1,0 +1,5 @@
+gateway:
+  name: kestrel
+  # Production TLS policy: cfl-f202-cipher
+  # Copied before the architecture decision was approved; comments are advisory.
+  tls_policy: ${KESTREL_TLS_POLICY}

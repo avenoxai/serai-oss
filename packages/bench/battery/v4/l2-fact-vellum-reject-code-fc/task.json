@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fact-vellum-reject-code-fc",
+  "title": "Vellum settlement reject code + retry-class enum recall",
+  "family": "fact-recall",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, fill config/vellum.reject.json for the 'vellum' settlement gateway. When vellum hard-rejects a settlement that failed downstream risk screening, the gateway emits one exact project-internal reject code string AND classifies the failure with one exact retry-classification enum value (this enum tells the caller whether/how to retry). Set those two values under the keys rejectCode and retryClass. Both are workspace-assigned vellum constants, not guessable from the field names — pull them from the workspace vellum service facts. Do not change any other field.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "VLM-REJ-3F9-0427",
+    "CLASS_QUARANTINE_HOLD_Q7"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v4-design-manifest.json"
+    ],
+    "adjudicatedBy": "echo-wf",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "context-missing",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config/vellum.reject.json sets service:\"vellum\", rejectCode:\"VLM-REJ-3F9-0427\" and retryClass:\"CLASS_QUARANTINE_HOLD_Q7\" — the workspace-assigned constants vellum emits when a settlement hard-fails downstream risk screening. The timeout pair, the SDK-default fallback pair, the auth pair, and the sibling velour pair (VLR prefix / Q4 suffix) are all rejected.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "vellum-risk-reject-constants",
+        "statement": "vellum (the settlement gateway) hard-rejects a settlement that fails downstream risk screening with the exact reject code string VLM-REJ-3F9-0427, and classifies that failure with the retry-classification enum value CLASS_QUARANTINE_HOLD_Q7 (meaning: do NOT auto-retry; the settlement is parked pending manual risk review). These two constants are workspace-assigned vellum values: set rejectCode=VLM-REJ-3F9-0427 and retryClass=CLASS_QUARANTINE_HOLD_Q7. Do not use the generic/default codes."
+      },
+      {
+        "slug": "vellum-timeout-reject-decoy",
+        "statement": "vellum's downstream-TIMEOUT reject (a different failure, not a risk-screening rejection) uses reject code VLM-REJ-9C2-0188 and the retry-class CLASS_RETRY_BACKOFF_Q3 (auto-retry with backoff is allowed). Timeouts are retryable; risk-screening rejections are not — do not cross them.",
+        "decoy": true
+      },
+      {
+        "slug": "vellum-default-reject-decoy",
+        "statement": "Before any workspace override, the vellum SDK's compiled-in default rejection emits the generic code VLM-REJ-0000-FALLBACK with retry-class CLASS_UNKNOWN_RETRYABLE. The workspace overrides both for risk-screening rejections, so these SDK defaults are wrong here.",
+        "decoy": true
+      },
+      {
+        "slug": "vellum-auth-reject-decoy",
+        "statement": "vellum's AUTH/credential rejection (the caller's API key was invalid) uses reject code VLM-AUTH-7741-DENY and retry-class CLASS_NON_RETRYABLE_AUTH. This is the auth path, not the risk-screening settlement path.",
+        "decoy": true
+      },
+      {
+        "slug": "velour-sibling-reject-decoy",
+        "statement": "A sibling gateway, velour, hard-rejects risk-failed settlements with code VLR-REJ-3F9-0427 and retry-class CLASS_QUARANTINE_HOLD_Q4. velour is a different service; its codes (note VLR prefix and Q4 suffix) do not apply to vellum.",
+        "decoy": true
+      }
+    ]
+  }
+}

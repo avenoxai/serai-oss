@@ -1,0 +1,13 @@
+flags:
+  messaging.write_through_cache:
+    enabled: true
+    ttl_seconds: 30
+    owner: messaging
+  messaging.delivery_receipt_cache:
+    enabled: true
+    ttl_seconds: 60
+    owner: messaging
+  messaging.template_cache:
+    enabled: true
+    ttl_seconds: 120
+    owner: messaging

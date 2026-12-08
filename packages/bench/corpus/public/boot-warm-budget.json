@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "boot-warm-budget",
+  "title": "Warm boot uses known hashes and the smaller budget",
+  "decision": "frame.compile",
+  "provenance": { "kind": "real-trace", "sourceRefs": ["ctx-v2 warm hash path", "packages/core/src/context/purpose.ts:16"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": { "base": "demo", "nowIso": "2026-06-12T00:00:00.000Z" },
+  "request": { "framePurpose": "boot", "knownContractHash": "AUTO_WARM", "knownStateHash": "AUTO_WARM" },
+  "labels": {
+    "maxTokens": 2000,
+    "mustInclude": [
+      { "kind": "frame-text", "ref": "\"status\":\"known\"", "why": "warm boots must exploit the hash fast path" }
+    ]
+  }
+}

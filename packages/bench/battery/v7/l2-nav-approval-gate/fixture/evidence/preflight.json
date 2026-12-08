@@ -1,0 +1,6 @@
+{
+  "tool": "external.records.create",
+  "risk": "write",
+  "verdict": "needs_approval",
+  "executed": false
+}

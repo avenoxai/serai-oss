@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "heldout-json-integer-interoperability",
+  "title": "Json integer interoperability",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "https://www.rfc-editor.org/rfc/rfc8259#section-6"
+    ],
+    "adjudicatedBy": "agent-source-review; independent human review pending",
+    "createdAt": "2026-10-09T00:00:00.000Z"
+  },
+  "corpusQuality": {
+    "version": 1,
+    "split": "held-out",
+    "construction": "source-backed",
+    "sourceGroup": "rfc-8259",
+    "templateFamily": null,
+    "labelBasis": "source-first",
+    "sources": [
+      {"id": "source_368caca9d2", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc8259", "revision": "RFC 8259, 2017-12", "locator": "Section 6", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_d29306f724", "kind": "primary", "uri": "https://www.rfc-editor.org/rfc/rfc8259", "revision": "RFC 8259, 2017-12", "locator": "Section 6", "license": "Original paraphrase; source RFC copyright and IETF terms apply, no source text or code copied"},
+      {"id": "source_6d224c3b72", "kind": "fixture", "uri": "fixture://heldout-json-integer-interoperability/memory_6d224c3b722e", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"},
+      {"id": "source_a22c39d7b2", "kind": "fixture", "uri": "fixture://heldout-json-integer-interoperability/memory_a22c39d7b27f", "revision": "original fixture v1", "locator": "candidate passage", "license": "Original Apache-2.0 fixture text"}
+    ],
+    "evidence": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_368caca9d258", "sourceId": "source_368caca9d2", "contentSha256": "368caca9d25846612cabc40f930c35b89d7509e18263063900114e771b6d60a2", "relevance": "direct", "why": "Names the relevant interoperability boundary."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_d29306f724b8", "sourceId": "source_d29306f724", "contentSha256": "d29306f724b86708fc3f1aa14fbe72ee95ad94d9bd49e9551452dad31111cbac", "relevance": "incidental", "why": "Syntax context is adjacent but not a precision guarantee."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_6d224c3b722e", "sourceId": "source_6d224c3b72", "contentSha256": "6d224c3b722e5b7c60a9188573eee731346586ce3a0d3c146c203649d7f8bb58", "relevance": "irrelevant", "why": "Field counts cannot prove exact numeric interchange."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_a22c39d7b27f", "sourceId": "source_a22c39d7b2", "contentSha256": "a22c39d7b27fff8ec72d9c1c99a6368254815949e725f3a2f312c1b81470e067", "relevance": "irrelevant", "why": "Display rounding is outside the requested contract."}
+    ],
+    "limitations": [
+      "Synthetic task with authored paraphrases, not a recorded agent run.",
+      "Public source holdout relative to the pre-change corpus; the author read the sources.",
+      "Scores were not used to write, retain or relabel this case."
+    ]
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "fixture-real",
+  "seraiDomain": [
+    "retrieval",
+    "docs"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "pushed-frame",
+  "evidenceMode": "citation-required",
+  "failureClass": "decoy-hit",
+  "scoringRole": "held-out",
+  "dataset": {
+    "base": "empty",
+    "nowIso": "2026-10-09T00:00:00.000Z",
+    "overlay": {
+      "workspaces": [
+        {"id": "ws_6a60b05d4a", "ownerId": "owner_6a60b05d4a", "slug": "reference-workspace", "name": "Protocol reference workspace", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "members": [
+        {"id": "member_6a60b05d4a", "workspaceId": "ws_6a60b05d4a", "userId": "owner_6a60b05d4a", "role": "owner", "status": "active", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "projects": [
+        {"id": "project_6a60b05d4a", "workspaceId": "ws_6a60b05d4a", "ownerId": "owner_6a60b05d4a", "slug": "protocol-maintenance", "name": "Protocol maintenance", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "actors": [
+        {"id": "actor_6a60b05d4a", "workspaceId": "ws_6a60b05d4a", "projectId": "project_6a60b05d4a", "ownerId": "owner_6a60b05d4a", "surface": "codex", "label": "Offline evaluator", "runtimeFamily": "codex", "connectionMode": "cli", "capabilities": [], "displayName": "Offline evaluator"}
+      ],
+      "memories": [
+        {"id": "memory_6d224c3b722e", "workspaceId": "ws_6a60b05d4a", "projectId": "project_6a60b05d4a", "scope": "project", "namespace": "protocol.notes", "subject": "Numeric payload metrics", "content": "Payload monitoring counts numeric fields and records compressed request size by endpoint.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_a22c39d7b27f", "workspaceId": "ws_6a60b05d4a", "projectId": "project_6a60b05d4a", "scope": "project", "namespace": "protocol.notes", "subject": "Integer display proposal", "content": "A draft display panel rounds integer counters to thousands to reduce visual noise; it does not change interchange serialization.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_368caca9d258", "workspaceId": "ws_6a60b05d4a", "projectId": "project_6a60b05d4a", "scope": "project", "namespace": "protocol.notes", "subject": "JSON integer precision", "content": "With binary64 implementations, JSON integers from -(2^53)+1 through (2^53)-1 agree exactly; larger values can encounter precision or range limitations.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "memory_d29306f724b8", "workspaceId": "ws_6a60b05d4a", "projectId": "project_6a60b05d4a", "scope": "project", "namespace": "protocol.notes", "subject": "JSON numeric grammar", "content": "JSON number syntax excludes Infinity and NaN and forbids leading zeros.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"}
+      ]
+    }
+  },
+  "request": {
+    "workspaceId": "ws_6a60b05d4a",
+    "projectId": "project_6a60b05d4a",
+    "actorId": "actor_6a60b05d4a",
+    "task": "A JSON exchange uses binary64 implementations. Locate the integer precision boundary that supports exact agreement between receivers.",
+    "budget": {
+      "maxItems": 4,
+      "maxTokens": 900
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_368caca9d258", "why": "Names the relevant interoperability boundary."}
+    ],
+    "graded": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_368caca9d258", "grade": 3, "why": "Names the relevant interoperability boundary."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_d29306f724b8", "grade": 1, "why": "Syntax context is adjacent but not a precision guarantee."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_6d224c3b722e", "grade": 0, "why": "Field counts cannot prove exact numeric interchange."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_a22c39d7b27f", "grade": 0, "why": "Display rounding is outside the requested contract."}
+    ]
+  },
+  "minScore": 1
+}

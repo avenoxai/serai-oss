@@ -1,0 +1,3 @@
+{
+  "steps": ["revoke-previous", "rotate-primary", "verify-new-key", "seal-rotation"]
+}

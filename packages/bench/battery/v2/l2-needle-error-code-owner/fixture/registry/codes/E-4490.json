@@ -1,0 +1,7 @@
+{
+  "code": "E-4490",
+  "owner": "webhook-dispatcher",
+  "status": "current",
+  "description": "Subscriber endpoint exceeded the delivery timeout budget.",
+  "note": "Single owner; no historical reassignment recorded for this code."
+}

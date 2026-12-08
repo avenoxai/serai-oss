@@ -1,0 +1,10 @@
+{
+  "summary": "Pipeline steady",
+  "metrics": {
+    "queue_delta": "queue_delta=17",
+    "queue_delta_prev": "queue_delta_prev=14",
+    "backlog_delta": "backlog_delta=22"
+  },
+  "risk": "No blocker",
+  "next": "Run smoke lane"
+}

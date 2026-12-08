@@ -1,0 +1,123 @@
+{
+  "measurement": {
+    "token_micro_mean": 2670.4,
+    "token_micro_median": 2822.5,
+    "token_micro_survived": true
+  },
+  "interpretation": {
+    "schemaVersion": "serai.system-eval-interpretation.v1",
+    "measurementVersion": "system-eval-measurements.v1",
+    "rewardVersion": "system-eval.v1",
+    "rewardDigest": "095403b0126a9561fcdd875cfa73f0eab28e0328cfa877b34bc2dff4af20ef43",
+    "observationDigest": "374058c0bd57737e288d61d6550ca26f7e5a33567438852be819d6b7556b4f1e",
+    "coverage": {
+      "axes": [
+        "token_micro_mean",
+        "token_micro_median"
+      ],
+      "floors": [
+        {
+          "key": "l0_composite",
+          "outcome": "missing"
+        },
+        {
+          "key": "l1_bad_hint_rate",
+          "outcome": "missing"
+        },
+        {
+          "key": "l1_hint_hit_rate",
+          "outcome": "missing"
+        },
+        {
+          "key": "l1_never_used_rate",
+          "outcome": "missing"
+        },
+        {
+          "key": "l2_delta_success_pp",
+          "outcome": "missing"
+        },
+        {
+          "key": "token_micro_survived",
+          "outcome": "measured"
+        }
+      ],
+      "observationKeys": [
+        "token_micro_mean",
+        "token_micro_median",
+        "token_micro_survived"
+      ]
+    },
+    "context": {
+      "workloadDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "environmentDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "codeIdentityDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "sourceContracts": {
+        "token": "fixture.v1"
+      }
+    }
+  },
+  "ledger": {
+    "schemaVersion": "serai.delay-attribution.v1",
+    "capturedAt": "2026-10-09T10:00:00.000Z",
+    "totalMs": 15,
+    "paths": [
+      {
+        "path": "a",
+        "totalMs": 10,
+        "stages": [
+          {
+            "stage": "work",
+            "cause": "work",
+            "ms": 10,
+            "pctOfPath": 1,
+            "source": "measured",
+            "knownAntipattern": false
+          }
+        ]
+      },
+      {
+        "path": "B",
+        "totalMs": 5,
+        "stages": [
+          {
+            "stage": "work",
+            "cause": "work",
+            "ms": 5,
+            "pctOfPath": 1,
+            "source": "measured",
+            "knownAntipattern": false
+          }
+        ]
+      }
+    ],
+    "rankedCauses": [
+      {
+        "cause": "work",
+        "ms": 15,
+        "pctOfHub": 1,
+        "paths": [
+          "a",
+          "B"
+        ],
+        "antipatternPaths": [],
+        "knownAntipattern": false
+      }
+    ],
+    "antipatterns": [],
+    "interpretation": {
+      "measurementVersion": "delay-attribution.v2",
+      "estimatorVersion": "delay-attribution-estimators.v2",
+      "inputMode": "live",
+      "layoutDigest": "8cd41740a533d6b36744128782abca47cf109abcae61677fbd77077e891ff090",
+      "observationDigest": "5f88cd0192dabe0127d47d6efe9ee73c492355f5fe0baef1e6f0029d4486cb0c",
+      "context": {
+        "workloadDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "environmentDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "codeIdentityDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "sourceContracts": {
+          "token": "fixture.v1"
+        }
+      }
+    }
+  }
+}

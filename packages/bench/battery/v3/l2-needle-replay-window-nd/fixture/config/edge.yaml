@@ -1,0 +1,5 @@
+# marlinq edge terminators
+subsystem: edge
+tls_session_ttl_seconds: 600
+proxy_read_timeout_ms: 9000
+clock_skew_seconds: 5

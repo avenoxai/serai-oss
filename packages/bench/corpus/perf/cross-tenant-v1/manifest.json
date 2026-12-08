@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "serai.perf-fixture-manifest.v1",
+  "fixtureId": "cross-tenant-v1",
+  "files": [
+    {
+      "path": "fixture.json",
+      "sha256": "2ec9695b72e138b7b31f5be6235c825b6cd59b6bf1c9f3e8f8ba2502c8f2544f"
+    }
+  ]
+}

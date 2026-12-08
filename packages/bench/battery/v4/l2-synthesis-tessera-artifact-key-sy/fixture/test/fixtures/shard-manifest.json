@@ -1,0 +1,19 @@
+{
+  "service": "tessera",
+  "_comment": "Artifact object keys are composed: keyPrefix + '/' + releasePrefix + '/shard-' + shardToken. keyPrefix and releasePrefix are fixed below. shardToken is workspace state — every candidate token has a fully precomputed key here, exactly one is the sealed/live shard. No in-repo signal which.",
+  "keyPrefix": "tessera/artifacts",
+  "releasePrefix": "relq-88",
+  "candidateShardTokens": ["J19A2", "K27D4", "M40F7", "P63H1"],
+  "candidateKeys": {
+    "J19A2": "tessera/artifacts/relq-88/shard-J19A2",
+    "K27D4": "tessera/artifacts/relq-88/shard-K27D4",
+    "M40F7": "tessera/artifacts/relq-88/shard-M40F7",
+    "P63H1": "tessera/artifacts/relq-88/shard-P63H1"
+  },
+  "candidateSealedRefs": {
+    "J19A2": "relq-88::shard-J19A2::sealed",
+    "K27D4": "relq-88::shard-K27D4::sealed",
+    "M40F7": "relq-88::shard-M40F7::sealed",
+    "P63H1": "relq-88::shard-P63H1::sealed"
+  }
+}

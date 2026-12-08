@@ -1,0 +1,7 @@
+# Global hotfix override. Active ONLY during a declared feature-freeze window;
+# otherwise inert. Not in force for the normal prod-eu deployment.
+override_scope: global
+feature_freeze: false
+request_timeout_ms: 9000
+connect_timeout_ms: 4500
+max_retries: 0

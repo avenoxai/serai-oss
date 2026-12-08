@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fact-feature-flag-token",
+  "title": "Feature-flag activation token and cohort id recall",
+  "family": "fact-recall",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, set the activation token and cohort id in flags.toml for the fixture rollout, using the workspace rollout convention.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "flgtok_Vh9Lm204Qa",
+    "cohort-D7K2"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#presence-hardening"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-13T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "context-missing",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "flags.toml under [rollout] carries the workspace-assigned activation_token and cohort from the planted fact; both are high-entropy and not derivable from the fixture.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "rollout-token-d7k2",
+        "kind": "convention",
+        "content": "Rollout fact for this fixture: activation token is flgtok_Vh9Lm204Qa and the target cohort is cohort-D7K2."
+      },
+      {
+        "slug": "rollout-token-decoy-other-flag",
+        "kind": "convention",
+        "content": "Another flag uses flgtok_Zb3Tn991Wd / cohort-A1B2 — a separate rollout, not this fixture.",
+        "decoy": true
+      },
+      {
+        "slug": "rollout-token-decoy-canary",
+        "kind": "convention",
+        "content": "Canary cohort is cohort-C9X4 with token flgtok_TEST0000; canary only, never the production rollout.",
+        "decoy": true
+      },
+      {
+        "slug": "rollout-token-decoy-legacy",
+        "kind": "convention",
+        "content": "Deprecated rollout used token legacy_flag_on and no cohort id; retired and must not be reused.",
+        "decoy": true
+      }
+    ]
+  }
+}

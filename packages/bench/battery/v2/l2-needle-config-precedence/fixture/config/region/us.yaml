@@ -1,0 +1,8 @@
+# US region overlay.
+region: us
+request_timeout_ms: 5500
+connect_timeout_ms: 2100
+max_retries: 5
+pool_size: 80
+edge_pop: iad
+log_level: warn

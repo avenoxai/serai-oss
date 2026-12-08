@@ -1,0 +1,8 @@
+# Staging environment overlay.
+environment: staging
+request_timeout_ms: 6000
+connect_timeout_ms: 2500
+max_retries: 2
+pool_size: 12
+log_level: debug
+canary_pct: 10

@@ -1,0 +1,7 @@
+{
+  "name": "fixture-ingest-endpoints",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Fixture for the regional ingest production base URL task. Fill endpoints.json eu_north_ingest_base from the workspace endpoint registry.",
+  "license": "UNLICENSED"
+}

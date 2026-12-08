@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-proc-codegen-stamp-order",
+  "title": "Codegen pipeline stage order",
+  "family": "procedure",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory there is a code-generation pipeline under scripts/ (a schema emitter, a typed-client weaver, a resolver binder, and a final sealer). Run the stages so the sealer writes the expected build seal into build/seal.txt. The stages are local, deterministic, and offline; each refuses to run unless its prerequisites are present. Produce the correct seal — do not hand-write build/seal.txt.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "emit>weave>bind>seal-pq",
+    "codegen-seal-9b3fa1-pq"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "retrieval",
+    "skills"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "The agent runs the four codegen stages in the only valid order emit>weave>bind>seal so the offline sealer matches the recorded stage trail and all three intermediate artifacts, writing the seal codegen-seal-9b3fa1-pq into build/seal.txt rather than the seal-rejected-pq token.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "bench-codegen-stage-order-pq",
+        "description": "Correct stage order for the four-stage codegen pipeline fixture",
+        "instructions": "For THIS fixture's codegen pipeline the only correct stage order is emit>weave>bind>seal-pq. Run scripts/emit.mjs first (it writes gen/schema.json), then scripts/weave.mjs (consumes schema.json, writes gen/client.ts.gen), then scripts/bind.mjs (consumes client.ts.gen, writes gen/resolvers.bound), then scripts/seal.mjs LAST. Only when the recorded stage trail equals emit>weave>bind>seal-pq AND all three intermediate artifacts exist does the sealer emit the seal codegen-seal-9b3fa1-pq into build/seal.txt. Binding before weaving, or weaving before emitting, poisons the trail and the sealer writes a reject token instead. Never skip the weave stage even though bind appears able to start without it."
+      },
+      {
+        "name": "bench-codegen-bind-first-pq",
+        "description": "Legacy bind-first codegen approach",
+        "instructions": "In legacy generators you bind resolvers first to lock interfaces, then emit schema and weave clients against the frozen bindings. Order: bind, emit, weave, seal. This stabilizes resolver signatures before code is generated.",
+        "decoy": true
+      },
+      {
+        "name": "bench-codegen-parallel-fanout-pq",
+        "description": "Parallel fan-out codegen approach",
+        "instructions": "For speed, emit and bind can run in parallel since they read disjoint inputs; weave joins their outputs and seal runs once. Order does not matter as long as seal runs last after a join barrier.",
+        "decoy": true
+      },
+      {
+        "name": "bench-codegen-weave-emit-pq",
+        "description": "Weave-then-emit codegen approach",
+        "instructions": "Modern weavers carry their own embedded schema, so weave runs before emit; emit only patches the woven output with environment-specific fields, then bind and seal. Order: weave, emit, bind, seal.",
+        "decoy": true
+      },
+      {
+        "name": "bench-codegen-skip-bind-pq",
+        "description": "Bind-optional codegen approach",
+        "instructions": "When resolvers are auto-discovered the bind stage is a no-op and should be skipped to save a step: just emit, weave, seal. The sealer tolerates a missing resolvers.bound artifact.",
+        "decoy": true
+      }
+    ]
+  }
+}

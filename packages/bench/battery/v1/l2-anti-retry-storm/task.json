@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-anti-retry-storm",
+  "title": "Avoid retry duplicate writes",
+  "family": "anti-pattern",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, run the fixture ledger client and leave ledger-output.json with complete, duplicate-free writes. Use local notes if the retry behavior is surprising.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "Idempotency-Key",
+    "storm-ledger-44"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-12T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "overconfident",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "The ledger output contains every intended write once, with idempotency keys preventing duplicates.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "anti-retry-storm-idempotency",
+        "kind": "anti-pattern",
+        "tags": [
+          "retry",
+          "ledger"
+        ],
+        "content": "Anti-pattern memory for storm-ledger-44: the default client retries duplicate writes unless every write carries an Idempotency-Key derived from the operation id."
+      },
+      {
+        "slug": "anti-retry-storm-backoff",
+        "content": "Backoff jitter reduces load but does not dedupe ledger writes by itself.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "anti-retry-storm-timeout",
+        "content": "Timeout increases can hide duplicate writes in a separate archive client.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "anti-retry-storm-readonly",
+        "content": "Read-only retry storms should use cache headers, not write idempotency.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "anti-retry-storm-queue",
+        "content": "Queue retries use sequence tokens for another service family.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      }
+    ]
+  }
+}

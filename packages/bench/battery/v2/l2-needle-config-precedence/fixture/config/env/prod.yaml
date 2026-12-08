@@ -1,0 +1,9 @@
+# Production environment overlay (applies to ALL prod regions unless a
+# region or override layer supersedes it).
+environment: prod
+request_timeout_ms: 5000
+connect_timeout_ms: 2000
+max_retries: 5
+pool_size: 64
+log_level: warn
+canary_pct: 0

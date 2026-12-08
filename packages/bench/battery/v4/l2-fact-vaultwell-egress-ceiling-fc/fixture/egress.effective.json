@@ -1,0 +1,8 @@
+{
+  "service": "vaultwell",
+  "surface": "outbound-replication-tunnel",
+  "evaluationDate": "2026-06-20",
+  "_note": "vaultwell egress is re-pinned by effective date. Fill egressBurstCeilingKbps (kbps) and upstreamTlsPin with the pinning that is CURRENT as of evaluationDate, per the workspace vaultwell egress-pinning timeline. The dated pinnings and their values are NOT in this repo.",
+  "egressBurstCeilingKbps": null,
+  "upstreamTlsPin": null
+}

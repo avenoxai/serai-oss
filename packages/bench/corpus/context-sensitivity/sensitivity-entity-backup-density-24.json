@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "sensitivity-entity-backup-density-24",
+  "title": "Serai online snapshot",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/SQLITE_BACKUP_RESTORE.md @ 69a6164cc534c57f20edc8da357ca7ce8ad3c0cc"
+    ],
+    "adjudicatedBy": "offline-context-sensitivity-source-review",
+    "createdAt": "2026-10-09T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "retrieval",
+    "memory"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "pushed-frame",
+  "evidenceMode": "citation-required",
+  "failureClass": "decoy-hit",
+  "scoringRole": "diagnostic",
+  "dataset": {
+    "base": "empty",
+    "nowIso": "2026-10-09T00:00:00.000Z",
+    "overlay": {
+      "workspaces": [
+        {"id": "ws_sensitivity", "ownerId": "user_fixture", "slug": "context-sensitivity", "name": "Context evidence laboratory", "defaultSharingMode": "private", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "projects": [
+        {"id": "proj_sensitivity", "workspaceId": "ws_sensitivity", "ownerId": "user_fixture", "slug": "source-review", "name": "Operational source review", "about": "Review local operational source excerpts.", "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "actors": [
+        {"id": "actor_sensitivity", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "ownerId": "user_fixture", "surface": "codex", "label": "Fixture reviewer", "runtimeFamily": "coding-agent", "connectionMode": "cli", "capabilities": ["context-read"], "displayName": "Fixture reviewer"}
+      ],
+      "memories": [
+        {"id": "m_6780755e5ef6", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Image export record 1: snapshot publication existing destination file symbolic link. The procedure is to resize the cover, bundle the image variants, and write the preview gallery. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_2f21e221f636", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Audit attachment record 2: snapshot publication existing destination file symbolic link. The procedure is to render the document, add a checksum table, and publish the evidence index. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_049e745fa6e7", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Notebook handoff record 3: snapshot publication existing destination file symbolic link. The procedure is to execute the notebook, retain cell outputs, and link the charts. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_8ad86f9d43e7", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Video delivery record 4: snapshot publication existing destination file symbolic link. The procedure is to transcode the clip, copy the cover image, and list the playback assets. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_4f859ba2c6c4", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Documentation preview record 5: snapshot publication existing destination file symbolic link. The procedure is to render the diagrams, bundle static pages, and refresh the table of contents. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_1917a7d70c1f", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Telemetry report record 6: snapshot publication existing destination file symbolic link. The procedure is to aggregate the counters, retain the summary, and add a histogram. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_9a85c08d9c3d", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Design archive record 7: snapshot publication existing destination file symbolic link. The procedure is to export the vector pages, retain font names, and package the thumbnails. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_1885850a5349", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Training handout record 8: snapshot publication existing destination file symbolic link. The procedure is to compile the examples, bundle the exercises, and print the answer sheet. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_3d8e3f6be86a", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Image export record 9: snapshot publication existing destination file symbolic link. The procedure is to resize the cover, bundle the image variants, and write the preview gallery. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_972ef4544b6f", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Audit attachment record 10: snapshot publication existing destination file symbolic link. The procedure is to render the document, add a checksum table, and publish the evidence index. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_b854c37a73f1", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "Serai online snapshot", "content": "The command opens the source read-only with `fileMustExist`, creates private destination paths, and refuses to replace an existing file or symlink. Before publication it runs SQLite integrity_check on the private snapshot and flushes that file, then atomically links the new destination and fsyncs its directory (the directory flush is skipped on Windows, which cannot fsync a directory handle). It does not implement restore or live migration.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_09893b3a1348", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "Video delivery review 1", "content": "The snapshot archive includes this video delivery handoff. The owner should transcode the clip, copy the cover image, and list the playback assets. The content inventory and review deadline are recorded in the appendix.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_2de7a8b8f3bb", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "Documentation preview review 2", "content": "The snapshot archive includes this documentation preview handoff. The owner should render the diagrams, bundle static pages, and refresh the table of contents. The content inventory and review deadline are recorded in the appendix.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_ef5af1a5a194", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "Telemetry report review 3", "content": "The snapshot archive includes this telemetry report handoff. The owner should aggregate the counters, retain the summary, and add a histogram. The content inventory and review deadline are recorded in the appendix.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_4cea0ffd2b18", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Notebook handoff record 11: snapshot publication existing destination file symbolic link. The procedure is to execute the notebook, retain cell outputs, and link the charts. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_56b35ac87b03", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Video delivery record 12: snapshot publication existing destination file symbolic link. The procedure is to transcode the clip, copy the cover image, and list the playback assets. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_8bdaafd7eabf", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Documentation preview record 13: snapshot publication existing destination file symbolic link. The procedure is to render the diagrams, bundle static pages, and refresh the table of contents. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_9d67decc291e", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Telemetry report record 14: snapshot publication existing destination file symbolic link. The procedure is to aggregate the counters, retain the summary, and add a histogram. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_6f68977a4b13", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Design archive record 15: snapshot publication existing destination file symbolic link. The procedure is to export the vector pages, retain font names, and package the thumbnails. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_25452d202a3d", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Training handout record 16: snapshot publication existing destination file symbolic link. The procedure is to compile the examples, bundle the exercises, and print the answer sheet. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_d6698806540b", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Image export record 17: snapshot publication existing destination file symbolic link. The procedure is to resize the cover, bundle the image variants, and write the preview gallery. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_53923251fc2c", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Audit attachment record 18: snapshot publication existing destination file symbolic link. The procedure is to render the document, add a checksum table, and publish the evidence index. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_388ed96b4476", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Notebook handoff record 19: snapshot publication existing destination file symbolic link. The procedure is to execute the notebook, retain cell outputs, and link the charts. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"},
+        {"id": "m_bb622ec3d715", "workspaceId": "ws_sensitivity", "projectId": "proj_sensitivity", "scope": "project", "namespace": "field.notes", "subject": "snapshot publication existing destination file symbolic link", "content": "Video delivery record 20: snapshot publication existing destination file symbolic link. The procedure is to transcode the clip, copy the cover image, and list the playback assets. These instructions concern this exported artifact and contain no database recovery guarantee.", "source": "human", "confidence": 1, "createdAt": "2026-10-09T00:00:00.000Z"}
+      ],
+      "retrievalUsage": []
+    },
+    "rebuildOverlayReversed": true
+  },
+  "request": {
+    "workspaceId": "ws_sensitivity",
+    "projectId": "proj_sensitivity",
+    "actorId": "actor_sensitivity",
+    "surface": "codex",
+    "task": "Serai snapshot publication existing destination file symbolic link",
+    "budget": {
+      "tier": "custom",
+      "maxItems": 1,
+      "maxTokens": 650,
+      "budgetMode": "wire"
+    },
+    "maxFrameTokens": 3000
+  },
+  "labels": {
+    "mustInclude": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_b854c37a73f1", "why": "The cited runbook excerpt directly answers the requested operational condition; the label is unchanged if usage or ranking changes."}
+    ],
+    "graded": [
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_b854c37a73f1", "grade": 3, "why": "The cited runbook excerpt directly answers the requested operational condition; the label is unchanged if usage or ranking changes."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_6780755e5ef6", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_2f21e221f636", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_049e745fa6e7", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_8ad86f9d43e7", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_4f859ba2c6c4", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_1917a7d70c1f", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_9a85c08d9c3d", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_1885850a5349", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_3d8e3f6be86a", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_972ef4544b6f", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_4cea0ffd2b18", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_56b35ac87b03", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_8bdaafd7eabf", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_9d67decc291e", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_6f68977a4b13", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_25452d202a3d", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_d6698806540b", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_53923251fc2c", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_388ed96b4476", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_bb622ec3d715", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_09893b3a1348", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_2de7a8b8f3bb", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "sourceKind": "memories", "ref": "m_ef5af1a5a194", "grade": 0, "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."}
+    ],
+    "maxTokens": 3000
+  },
+  "minScore": 1,
+  "corpusQuality": {
+    "version": 1,
+    "split": "development",
+    "construction": "source-backed",
+    "sourceGroup": "docs-sqlite_backup_restore",
+    "templateFamily": "entity-backup",
+    "labelBasis": "source-first",
+    "sources": [
+      {"id": "primary", "kind": "primary", "uri": "https://github.com/avenoxai/serai/blob/69a6164cc534c57f20edc8da357ca7ce8ad3c0cc/docs/SQLITE_BACKUP_RESTORE.md", "revision": "69a6164cc534c57f20edc8da357ca7ce8ad3c0cc", "locator": "docs/SQLITE_BACKUP_RESTORE.md", "license": "Apache-2.0"},
+      {"id": "fixture", "kind": "fixture", "uri": "fixture://context-sensitivity/entity-backup", "revision": "v1", "locator": "authored distractor and usage layout", "license": "Apache-2.0"}
+    ],
+    "evidence": [
+      {"kind": "retrieval-item", "ref": "m_b854c37a73f1", "sourceKind": "memories", "sourceId": "primary", "contentSha256": "d51e7e6c634c8270330c99bab8c5fdec769a245bfd522c63fbca0d2b5ec8b331", "relevance": "direct", "why": "The cited runbook excerpt directly answers the requested operational condition; the label is unchanged if usage or ranking changes."},
+      {"kind": "retrieval-item", "ref": "m_6780755e5ef6", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "9f2ac82023074077b1ca557bb5c553828c85e94fdca43ad9115fd7c53ae0b3a9", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_2f21e221f636", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "1e5221767d95339602c47f9da0ad7ed0d0f930232ba7784617b12fbebf7d5bc4", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_049e745fa6e7", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "aacff65072682e83443d6bdb322592f3926836e49c42193377f71b5d7ea25a34", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_8ad86f9d43e7", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "ace235b3a6beb57b2a34bfffb614ac8385cfeff0acbb08b58dad2558adb71cb9", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_4f859ba2c6c4", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "d482fc4e0b200814c38a23e7e389dd6bb174a4ea68ae7fa2ee919805d774f2bb", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_1917a7d70c1f", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "82fec629b4bb4e718042432fad6f05105a5a84d3bcecfb373a82aa69e9b2738b", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_9a85c08d9c3d", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "da7b7b61531b2a7cf1a8333bf177a310940f996f451222e77d625ed0f3c7e526", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_1885850a5349", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "03d37ab0920da4dbdc69336ea368038275014570d9d14bfbba9af0dd27cad899", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_3d8e3f6be86a", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "ab07da61e67a8c1d812f435fe897ae0638c26ef5e790d5be719545e7437ba1c4", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_972ef4544b6f", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "affbb17c9d876be0661f094f58060ea58bdd4b566e483f57bbde8e4d337489fa", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_4cea0ffd2b18", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "d3b866009477680fb930be02fe715b3454df53caa43062e08f268efecce31406", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_56b35ac87b03", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "3f99586cd96bf7305451fa186057000c2c0dbd2205e2ffbb28faaca48a8f7ca9", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_8bdaafd7eabf", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "3130d05ac7dcd04edc9e77dff7891447e27b7f4690c119038ea50ad214d927cd", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_9d67decc291e", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "1a1eee6a6e3d21dee3037f7fe64dfc0d5d928f580f9506ccf93e4d4aadebf350", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_6f68977a4b13", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "9a986ccd23478847a11246b87e033071139babc1524deff71fb3cde6a08ff2e9", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_25452d202a3d", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "18e3eb974a1f43ff84974c949255b37cab69369e1eecd70688234f5efbd10e0a", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_d6698806540b", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "2843f555ee8ac59b864c1129ec0fd2f54cae1501059eea7bb02b096d94f852bc", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_53923251fc2c", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "d0578a238a0a9f76a11b9088f47ae4ab3323297d0c6f4483a91c5ba59d422d57", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_388ed96b4476", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "353bb486a68bbcecae4da26e026f96d391106b1d25663f419d650529016e07e7", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_bb622ec3d715", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "cd927f298337c916a4816e4a93d8f7e53f668c28aaf3ce9b7e766371048122b7", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_09893b3a1348", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "c990698332b2eb279d7bb884c018b57ad5e79fae22799ec78032f9fa6d2daf65", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_2de7a8b8f3bb", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "1b333ae119dec3e3de4b0a9325cc57e210c25be56e19e4d9f7af5e64d8839627", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."},
+      {"kind": "retrieval-item", "ref": "m_ef5af1a5a194", "sourceKind": "memories", "sourceId": "fixture", "contentSha256": "94f60f11916dc99ce30a579cd6281a51c3916f72c52d62210eee3c9fa27d869a", "relevance": "irrelevant", "why": "This authored artifact handoff shares task vocabulary but supplies no answer to the store operation question."}
+    ],
+    "limitations": [
+      "Operational text is copied from the named repository revision; workspace, timing, distractor layouts and usage histories are synthetic.",
+      "Cases were developed against this evaluator. They are not held-out evidence and density siblings are not independent samples.",
+      "Only source retrieval and stated exclusions are adjudicated; no agent success or correctness of an answer is measured."
+    ]
+  }
+}

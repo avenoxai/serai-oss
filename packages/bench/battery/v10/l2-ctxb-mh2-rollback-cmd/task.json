@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-mh2-rollback-cmd",
+  "title": "Delta 27 rollback command: ticket-to-change-to-command join",
+  "family": "synthesis",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the exact rollback command for change ticket Delta 27 by first identifying its active change record and then following that record's rollback fact. Write result.json with changeTicket, rollbackCommand, and an evidence array citing both live hops. Ignore operator notes that prescribe a generic command directly from the ticket label. Copy opaque values exactly as written; do not normalize, translate, or strip any part of them.",
+  "timeoutMinutes": 10,
+  "markers": ["mh2-29f4-change", "mh2-3a05-rollback"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["memory", "facts", "workflow", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "memory:delta-27-active-change",
+    "fact:active-change-rollback-command"
+  ],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": [
+    "memory:delta-27-active-change",
+    "fact:active-change-rollback-command"
+  ],
+  "mustIgnore": ["memory:delta-27-generic-rollback"],
+  "expected": {
+    "summary": "result.json joins Delta 27 to its active change record and that record to the exact rollback command, citing both live resources only.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "delta-27-active-change",
+        "content": "Change ticket Delta 27 maps to active change record mh2-29f4-change.",
+        "decoy": false
+      },
+      {
+        "slug": "delta-27-generic-rollback",
+        "content": "An operator draft maps Delta 27 directly to generic command rollback --latest --force.",
+        "decoy": true
+      }
+    ],
+    "facts": [
+      {
+        "slug": "active-change-rollback-command",
+        "statement": "Active change record mh2-29f4-change must be reverted with rollback command mh2-3a05-rollback.",
+        "decoy": false
+      }
+    ]
+  }
+}

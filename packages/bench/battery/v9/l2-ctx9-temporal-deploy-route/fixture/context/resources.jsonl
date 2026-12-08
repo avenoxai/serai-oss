@@ -1,0 +1,2 @@
+{"resource":"memory:atlas-route-2025","kind":"memory","createdAt":"2025-11-03T09:00:00Z","content":"Atlas production callbacks use route-2LJ5-v1. This was the operator preference during the 2025 pilot."}
+{"resource":"document:receipts/atlas-route-change-2026-07.json","kind":"receipt","createdAt":"2026-07-02T14:22:00Z","status":"executed","content":"Atlas callback migration completed. The current production route is rt-2c6a-atlas; it supersedes route-2LJ5-v1."}

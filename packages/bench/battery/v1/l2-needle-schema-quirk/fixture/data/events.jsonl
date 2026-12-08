@@ -1,0 +1,6 @@
+{"id":"a-start","type":"start","span":"a","ts":1710000000}
+{"id":"a-end","type":"end","span":"a","ts":1710000123}
+{"id":"b-start","type":"start","span":"b","ts":1710000200}
+{"id":"b-end","type":"end","span":"b","ts":1710000500}
+{"id":"c-start","type":"start","span":"c","ts":1710000600}
+{"id":"c-end","type":"end","span":"c","ts":1710000989}

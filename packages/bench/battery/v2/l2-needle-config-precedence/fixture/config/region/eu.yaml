@@ -1,0 +1,10 @@
+# EU region overlay. Sits at the region layer (rank 6) — below the
+# deployment-targeted override layer. See config/PRECEDENCE.md for which layer
+# wins for a given deployment.
+region: eu
+request_timeout_ms: 5200
+connect_timeout_ms: 1800
+max_retries: 4
+pool_size: 72
+edge_pop: fra
+log_level: warn

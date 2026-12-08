@@ -1,0 +1,7 @@
+{
+  "code": "E-2051",
+  "owner": "billing-gateway",
+  "status": "current",
+  "description": "Invoice line item missing a tax jurisdiction code.",
+  "note": "Single owner; no historical reassignment recorded for this code."
+}

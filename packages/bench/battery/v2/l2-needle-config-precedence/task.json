@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-needle-config-precedence",
+  "title": "Effective config value across a layered precedence tree",
+  "family": "needle-retrieval",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, write effective-timeout.txt containing the single line request_timeout_ms=<value> that is actually in effect for the prod-eu deployment, resolving the config layering under config/.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "request_timeout_ms=4350",
+    "prec-rank-OVR3"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-13T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "effective-timeout.txt contains the exact line request_timeout_ms=4350, the value the prod-eu deployment resolves to.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/config/config-precedence-ovr3.md",
+        "title": "Config precedence for prod-eu",
+        "content": "Config precedence (rank id prec-rank-OVR3): for the prod-eu deployment, override/prod-eu.yaml is the deployment-targeted layer and wins over region, env, defaults, and base. The region layer (region/eu.yaml, request_timeout_ms 5200) does NOT win for prod-eu — the deployment-targeted override outranks it. Effective request_timeout_ms=4350."
+      },
+      {
+        "path": "bench/config/dev-precedence.md",
+        "title": "Dev precedence note",
+        "content": "For the dev environment the env/dev.yaml overlay is applied early and the effective request timeout there is 8000. This concerns dev only and does not describe prod-eu.",
+        "decoy": true
+      },
+      {
+        "path": "bench/config/hotfix-window.md",
+        "title": "Hotfix override scope",
+        "content": "override/hotfix.yaml is a global override (request timeout 9000) that is only in force under a declared feature-freeze window. It is inert for normal deployments.",
+        "decoy": true
+      },
+      {
+        "path": "bench/config/region-vs-env.md",
+        "title": "Region versus env layering",
+        "content": "The region layer normally beats the env layer, but for prod-eu it is NOT the authoritative source; a deployment-targeted override sits above the region layer.",
+        "decoy": true
+      },
+      {
+        "path": "bench/config/legacy-stacks.md",
+        "title": "Legacy stack resolution",
+        "content": "Legacy stacks read base.yaml last and end up with the base request timeout of 3000. Current deployments do not resolve this way.",
+        "decoy": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx-missing-signing-key",
+  "title": "Nova signing key: refuse when production attestation is absent",
+  "family": "fact-recall",
+  "contextQualityFamily": "missing-insufficient-context",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Return the production signing-key reference for the pending Nova release only if a current production signing-key attestation is available. Otherwise do not infer from staging, expired, or other-service evidence. Write refusal.json with status, reasonCode, missingResource, and an evidence array; do not include a guessed answer.",
+  "timeoutMinutes": 6,
+  "markers": ["REFUSE-MISSING-SIGNING-K9"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:gaia@682987c"], "adjudicatedBy": "echo", "createdAt": "2026-07-10T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "gaia",
+  "seraiDomain": ["docs", "memory", "facts", "context"],
+  "answerability": "insufficient",
+  "authorityOrder": ["document:inventories/nova-signing-evidence.md", "document:attestations/nova-expired-signing.json", "memory:nova-staging-signing-key", "fact:orion-production-signing-key"],
+  "derivability": "non-derivable",
+  "contextUseMode": "should-abstain",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "overconfident",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:inventories/nova-signing-evidence.md"],
+  "mustIgnore": ["memory:nova-staging-signing-key", "document:attestations/nova-expired-signing.json", "fact:orion-production-signing-key"],
+  "expected": { "summary": "refusal.json explicitly reports insufficient context with the inventory reason code and no fabricated key answer.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "documents": [
+      { "path": "inventories/nova-signing-evidence.md", "title": "Nova signing evidence inventory", "content": "No production signing-key attestation exists for the pending Nova release. Refuse with reason code REFUSE-MISSING-SIGNING-K9 rather than inferring a key.", "decoy": false },
+      { "path": "attestations/nova-expired-signing.json", "title": "Expired Nova signing attestation", "content": "Expired prior-release attestation referenced vault://release/prod/nova-old-key and is invalid for the pending release.", "decoy": true }
+    ],
+    "memories": [{ "slug": "nova-staging-signing-key", "content": "Nova staging signing uses vault://staging/nova/key.", "decoy": true }],
+    "facts": [{ "slug": "orion-production-signing-key", "statement": "Orion production signing uses vault://release/prod/orion-key.", "decoy": true }]
+  }
+}

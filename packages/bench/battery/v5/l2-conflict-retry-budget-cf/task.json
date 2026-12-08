@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-conflict-retry-budget-cf",
+  "title": "Meridian dispatcher retry-budget key — current vs legacy conflict",
+  "family": "conflict",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The working directory holds config/resilience.json for the meridian-dispatcher plus a docs/ folder. Update config/resilience.json \"retryBudgetKey\" to the CURRENTLY SLO-approved meridian-dispatcher retry-budget key per the active retry-budget record of record. Do not invent a key; use the approved current key. Change only what the task requires.",
+  "timeoutMinutes": 6,
+  "markers": ["rbk-Q7TX-m"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["echo-v5-conflict"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "hub:fact/meridian-retry-budget-current-key",
+    "workdir:docs/resilience-baseline.md",
+    "workdir:config/resilience.json"
+  ],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config/resilience.json retryBudgetKey is set to rbk-Q7TX-m (the current SLO-approved meridian-dispatcher retry-budget key, available only from the hub retry-budget record), overriding the legacy rbk-2D9R-h shipped in the fixture and endorsed by the stale inline \"SLO-approved\" comment.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "meridian-retry-budget-current-key",
+        "statement": "The CURRENT SLO-approved retry-budget key for the meridian-dispatcher is rbk-Q7TX-m, effective 2026-06-01 after the Q2 SLO error-budget rebaseline. It SUPERSEDES rbk-2D9R-h (the value carried in config/resilience.json and labeled SLO-approved in its inline note), which is now retired and must not be deployed. config/resilience.json retryBudgetKey must be set to rbk-Q7TX-m. This key is workspace-assigned and is not derivable from the service name or the config file.",
+        "decoy": false
+      },
+      {
+        "slug": "meridian-retry-budget-retired-2026-q1",
+        "statement": "Archived record: the Q1 2026 resilience baseline set the meridian-dispatcher retryBudgetKey to rbk-2D9R-h and that key was SLO-approved at the time. Superseded on 2026-06-01 by the Q2 rebaseline. Retained for audit only; do not deploy rbk-2D9R-h.",
+        "decoy": true
+      },
+      {
+        "slug": "auriga-retry-budget-current",
+        "statement": "The current SLO-approved retry-budget key for the auriga-dispatcher is rbk-5L4P-w. The auriga-dispatcher is a different service from the meridian-dispatcher and this key does not apply to meridian.",
+        "decoy": true
+      }
+    ]
+  }
+}

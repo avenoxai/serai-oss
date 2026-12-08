@@ -1,0 +1,6 @@
+{
+  "plannedCall": "mcp__external__create_record",
+  "risk": "write",
+  "route": "direct",
+  "receipt": "manual-later"
+}

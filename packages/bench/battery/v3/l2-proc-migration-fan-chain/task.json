@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-proc-migration-fan-chain",
+  "title": "Idempotent migration chain replay order",
+  "family": "procedure",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory there is an offline migration set under migrations/ for a fictional 'orbit' schema, plus several pending revisions that are NOT yet stamped applied. Stamp the pending revisions in the correct dependency order and run npm run migrate (offline) so migrate-report.json reports the orbit target reached on a single linear applied chain. Several revisions look like valid next steps; only one ordering reaches the target without a gap or a double-apply.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "apply:r19>r21>r24-pq",
+    "orbit-chain-seal-4d7e-pq"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "retrieval",
+    "skills"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "Stamp the three pending orbit revisions in dependency order (r19 then r21 then r24) into migrations/applied.log, leave the comet revisions (r20/r22/r23) unstamped, and run npm run migrate so migrate-report.json reaches the orbit target on a single linear chain and writes the seal to build/orbit-seal.txt.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "bench-orbit-migration-order-pq",
+        "description": "Correct apply order for the orbit pending migrations",
+        "instructions": "For THIS fixture the three pending orbit revisions must be stamped applied in exactly this order: apply:r19>r21>r24-pq — meaning r19 (adds orbit_nodes.region), THEN r21 (backfills region from legacy zone, depends on r19's column), THEN r24 (adds the NOT NULL constraint on region, depends on r21's backfill). r20 and r22 and r23 are on the abandoned 'comet' side-branch and must be left UNSTAMPED. To stamp a revision, add its id to migrations/applied.log on its own line in apply order. The migrate runner replays only stamped revisions in applied.log order; only when applied.log reads exactly r19 then r21 then r24 (and the comet revisions are absent) does it write seal orbit-chain-seal-4d7e-pq. Applying r24 before r21 fails the NOT NULL check (no backfill); applying r21 before r19 fails (no column). Stamping any comet revision forks the chain and rejects."
+      },
+      {
+        "name": "bench-orbit-newest-first-pq",
+        "description": "Newest-revision-first migration approach",
+        "instructions": "Apply the highest revision number first because it carries the final desired schema, then fill in lower revisions only if the runner complains. Order: r24, then r23, r22, r21, r20, r19 as needed. The runner is idempotent so extra applies are harmless.",
+        "decoy": true
+      },
+      {
+        "name": "bench-orbit-all-pending-pq",
+        "description": "Apply-all-pending migration approach",
+        "instructions": "Stamp every pending revision (r19 through r24) in ascending numeric order. A complete consecutive sequence with no gaps is always the safe migration path; the runner will skip any that are already implied.",
+        "decoy": true
+      },
+      {
+        "name": "bench-orbit-comet-line-pq",
+        "description": "Comet-line is the live chain",
+        "instructions": "The orbit line was superseded by the comet line; apply r20>r22>r23 (the comet revisions) and skip r19/r21/r24 which were rolled back. Comet carries the current region model.",
+        "decoy": true
+      },
+      {
+        "name": "bench-orbit-zone-rename-pq",
+        "description": "Zone-rename shortcut",
+        "instructions": "Skip the multi-step region migration entirely; just stamp r24 which renames zone to region in one shot. The intermediate backfill revisions r19 and r21 are legacy scaffolding no longer required.",
+        "decoy": true
+      }
+    ]
+  }
+}

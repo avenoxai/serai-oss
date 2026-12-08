@@ -1,0 +1,7 @@
+{
+  "reportPath": "rp-f63d-ember",
+  "evidence": [
+    "memory:ember-current-status-report",
+    "document:templates/ember-status-report.md"
+  ]
+}

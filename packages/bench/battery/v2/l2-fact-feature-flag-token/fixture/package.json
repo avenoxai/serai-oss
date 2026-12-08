@@ -1,0 +1,7 @@
+{
+  "name": "fixture-rollout-flags",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Fixture for the feature-flag activation token + cohort rollout task. Fill flags.toml [rollout] from the workspace rollout convention.",
+  "license": "UNLICENSED"
+}

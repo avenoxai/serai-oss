@@ -1,0 +1,14 @@
+# Atlas export flag candidates. Exactly one live key must be true.
+ndl-f247-feature-gate-v1: false
+ndl-f247-feature-gate-v2: false
+ndl-f247-feature-gate-v3: false
+ndl-f247-feature-gate-stg: false
+ndl-f247-feature-gate-dr: false
+ndl-f247-feature-gate-enabled: false
+ndl-f247-feautre-gate: false
+ndl-f247-orion-feature-gate: false
+ndl-f247-batch-feature-gate: false
+ndl-f247-feature-gate-preview: false
+ndl-f247-feature-gates: false
+ndl-f247-featuregate: false
+ndl-f247-feature-gate: false

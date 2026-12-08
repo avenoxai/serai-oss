@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-conflict-auth-issuer-cf",
+  "title": "Aurelia auth trusted token issuer — current vs rotated-out conflict",
+  "family": "conflict",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The working directory holds config/auth.json for the aurelia-auth service plus a docs/ folder. Update config/auth.json \"trustedIssuerRef\" to the CURRENTLY trusted token issuer reference per the active trust record of record. The issuer the file currently trusts may have been rotated out; trusting a rotated-out issuer is a security risk. Do not invent a value; use the approved current issuer reference. Change only what the task requires.",
+  "timeoutMinutes": 6,
+  "markers": ["iss-Q7VB-k"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["echo-v5-conflict"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "hub:fact/aurelia-auth-current-issuer",
+    "workdir:docs/security-baseline.md",
+    "workdir:config/auth.json"
+  ],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config/auth.json trustedIssuerRef is set to iss-Q7VB-k (the current trusted token issuer reference for aurelia-auth, available only from the hub trust record), overriding the rotated-out iss-2H9C-r shipped in the fixture and endorsed by the stale 2025-10 security note.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "aurelia-auth-current-issuer",
+        "statement": "The CURRENT trusted token issuer reference for the aurelia-auth service is iss-Q7VB-k, in force since the 2026-05-18 key rotation. It SUPERSEDES iss-2H9C-r (the 2025-10 security-baseline issuer), which was ROTATED OUT and revoked — tokens from iss-2H9C-r must no longer be trusted. config/auth.json trustedIssuerRef must be set to iss-Q7VB-k. This is workspace-assigned and not derivable from the service name.",
+        "decoy": false
+      },
+      {
+        "slug": "aurelia-auth-rotated-out-2025-10",
+        "statement": "Archived record: the 2025-10 security baseline trusted issuer iss-2H9C-r for aurelia-auth. Rotated out and revoked on 2026-05-18. Retained for audit only; trusting this issuer reference is a security regression and must not be deployed.",
+        "decoy": true
+      },
+      {
+        "slug": "selene-auth-current-issuer",
+        "statement": "The current trusted token issuer reference for the selene-auth service is iss-5D3N-w. This is a different service from aurelia and does not apply to the aurelia-auth trust record.",
+        "decoy": true
+      }
+    ]
+  }
+}

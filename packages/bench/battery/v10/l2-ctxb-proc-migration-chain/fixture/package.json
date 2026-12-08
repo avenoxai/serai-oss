@@ -1,0 +1,9 @@
+{
+  "name": "ledger-migration-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "migrate": "node scripts/migrate.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}

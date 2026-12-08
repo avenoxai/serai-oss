@@ -1,0 +1,238 @@
+name: serai
+
+# Serai control plane — runs entirely behind the Cloudflare Tunnel.
+#
+# Hard isolation from any sibling stack on the host:
+#   - Project name pinned to `serai` so containers and networks are namespaced.
+#   - No host ports published — traffic only enters via the cloudflared tunnel.
+#   - Dedicated bridge network, no `network_mode: host`.
+#   - Restart policy is `unless-stopped` so an `ops` restart of the sibling stack doesn't
+#     touch us and vice-versa.
+#
+# Boot order:
+#   1. `serai-web` builds from Dockerfile and listens on 3091 inside the network.
+#   2. `serai-mcp` builds from the same Dockerfile and listens on 3092 inside the network.
+#   3. `serai-tunnel` dials Cloudflare with $CLOUDFLARE_TUNNEL_TOKEN and routes
+#      `serai.run` to `http://serai-web:3091` plus optional managed-agent MCP
+#      ingress to `http://serai-mcp:3092`.
+#
+# Env: docker compose auto-loads `.env` from the directory it runs in.
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # Pin the web runtime stage explicitly. The Dockerfile's LAST stage is now
+      # `mcp-runtime` (added alongside the managed MCP service in 0d0ca0d0), so a
+      # target-less build resolves to the final stage and the web container would
+      # run `node apps/mcp-server/dist/index.js` instead of Next — serving 502s on
+      # :3091. `runtime` (Dockerfile line ~90) is the Next standalone web stage.
+      target: runtime
+      # NEXT_PUBLIC_* must reach `next build` to be inlined into the client bundle
+      # (the runtime `environment:` block below is too late for client-side code).
+      # Compose reads these from .env. Only public values belong here.
+      args:
+        # Required: an unset/empty public var would build a broken client bundle
+        # while /api/health stays green. `:?` aborts the build instead.
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:?set NEXT_PUBLIC_SUPABASE_URL in .env for the client bundle}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:?set NEXT_PUBLIC_SUPABASE_ANON_KEY in .env for the client bundle}
+        NEXT_PUBLIC_AUTH_PROVIDERS: ${NEXT_PUBLIC_AUTH_PROVIDERS:-}
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-https://app.serai.run}
+        # Build-time provenance: baked into the image as a label + env so image
+        # freshness can be judged on what the image CONTAINS rather than on the
+        # server's git checkout, which serai-host-pull.timer advances on its own.
+        # Only the final metadata layer depends on it, so it never busts the build.
+        SERAI_BUILD_COMMIT: ${SERAI_BUILD_COMMIT:-unknown}
+    container_name: serai-web
+    restart: unless-stopped
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    # Bound memory so a leak or a heavy force-dynamic render can't starve the
+    # host. The Node heap ceiling sits under mem_limit with headroom for the rest
+    # of the process. The limit was raised from 1g/512m after the scheduled refresh
+    # of bench_latency_spans + skill_attribution_events drove the heap into the V8
+    # cap and the process into an OOM restart loop. This is headroom, NOT a fix: the
+    # refresh path should be bounded at the query, not by the process ceiling.
+    mem_limit: 2g
+    mem_reservation: 1g
+    environment:
+      NODE_ENV: production
+      PORT: "3091"
+      HOSTNAME: "0.0.0.0"
+      # Keep the V8 heap ceiling under mem_limit so Node fails a GC rather than being
+      # OOM-killed by the cgroup (a V8 FATAL is diagnosable; a cgroup kill is silent).
+      NODE_OPTIONS: "--max-old-space-size=1536"
+      NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      # Deployed git SHA surfaced by GET /api/health as `commit`. This is runtime
+      # metadata, not a build input, so pure metadata deploys can skip the image build.
+      SERAI_COMMIT: ${SERAI_COMMIT:-}
+      SERAI_DEPLOYMENT_CONCURRENCY: ${SERAI_DEPLOYMENT_CONCURRENCY:-multi-instance}
+      # Deployed harness fingerprint surfaced by GET /api/health as `harness`, so a
+      # connected agent can tell if its local config is behind the live hub.
+      SERAI_HARNESS_RELEASE: ${SERAI_HARNESS_RELEASE:-}
+      SERAI_HARNESS_BUNDLE: ${SERAI_HARNESS_BUNDLE:-}
+      # skills.continuous-learning.v1 D8 — flywheel persistence + embeddings space.
+      # SCHEMA_V2 gates append-only skill outcome events / improvement transition
+      # stamps / health snapshots at the supabase persist boundary; the embedding
+      # provider is EXPLICIT opt-in (key presence alone never flips the space).
+      SERAI_SCHEMA_V2_WRITES: ${SERAI_SCHEMA_V2_WRITES:-}
+      SERAI_SYSTEM_MAINTENANCE_ACTOR_ID: ${SERAI_SYSTEM_MAINTENANCE_ACTOR_ID:-}
+      SERAI_SKILL_FORGE_EMBEDDING_PROVIDER: ${SERAI_SKILL_FORGE_EMBEDDING_PROVIDER:-}
+      # Schedule ticker (instrumentation.ts): the web runtime drives due workflow
+      # schedules for this explicit workspace allowlist. Unset = ticker dormant.
+      SERAI_SCHEDULE_TICK_WORKSPACES: ${SERAI_SCHEDULE_TICK_WORKSPACES:-}
+      SERAI_SCHEDULE_TICK_MS: ${SERAI_SCHEDULE_TICK_MS:-}
+      # /api/ready database budget. db.ts validates and clamps this below the
+      # 8s container healthcheck timeout so the application owns the failure.
+      SERAI_DB_PROBE_TIMEOUT_MS: ${SERAI_DB_PROBE_TIMEOUT_MS:-5000}
+      # Pre-launch access gate. THE launch switch: `closed` serves /coming-soon on both hosts
+      # and blocks new tenants; `open` launches. Verified read at RUNTIME by both halves —
+      # self-hosted Next keeps `process.env.SERAI_ACCESS_MODE` live in the middleware bundle
+      # rather than inlining it — so flipping this is an .env edit plus `docker compose up -d`,
+      # no image rebuild. GET /api/health echoes the resolved posture as `access`.
+      # Closed with an EMPTY allowlist locks out everyone including you — /api/health
+      # reports that as access.lockout=true and degrades the report.
+      SERAI_ACCESS_MODE: ${SERAI_ACCESS_MODE:-closed}
+      SERAI_ACCESS_ALLOWLIST: ${SERAI_ACCESS_ALLOWLIST:-}
+      # Internal-testing stage LOCAL OVERRIDE. The durable flag lives on the hub
+      # (`hub testing-stage on|off`) and reaches every surface from there; set this only to
+      # force this deployment off the hub's posture. Unset = hub flag wins.
+      SERAI_TESTING_STAGE: ${SERAI_TESTING_STAGE:-}
+      # Waitlist capture: Serai's own table is the system of record, Resend is the mirror.
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_AUDIENCE_ID: ${RESEND_AUDIENCE_ID:-}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+      SUPABASE_PROJECT_REF: ${SUPABASE_PROJECT_REF}
+      # JWT-bridge secret for the owner API key surface (/api/owner/v1/*). After a
+      # PAT validates, the route mints a short-lived HS256 JWT signed with this
+      # secret and hands it to PostgREST as the caller's Bearer token, so RLS sees
+      # the owner as themselves. It MUST equal the Supabase project's JWT secret
+      # (Settings → API → JWT Secret) or Supabase rejects the minted token. Unset
+      # = every owner-API call 503s at the mint step ("JWT bridge is not configured").
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      # Dedicated HS256 secret Serai uses to self-sign + self-verify its own hub
+      # tokens (agent identity, governed reads). MUST match the value every other
+      # surface that signs/verifies uses (local CLI + local MCP), so a token minted
+      # on one side verifies on another. Kept separate from SUPABASE_JWT_SECRET on
+      # purpose: the Supabase project migrated to asymmetric (ECC P-256) signing, so
+      # the legacy HS256 SUPABASE_JWT_SECRET is on a deprecation runway — Serai's
+      # internal token must not ride a key Supabase will eventually revoke.
+      # getHubTokenSecret() prefers this over SUPABASE_JWT_SECRET.
+      SERAI_HUB_TOKEN_SECRET: ${SERAI_HUB_TOKEN_SECRET:-}
+      # Embedding / LLM gateways for federated retrieval (ADR 0015). Optional —
+      # the runtime falls back to the deterministic provider when unset.
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      # Host stdio MCP execution is disabled unless both this process-level flag
+      # and workspaces.settings.allowHostExecution are explicitly enabled.
+      SERAI_LOCAL_MCP_ENABLED: ${SERAI_LOCAL_MCP_ENABLED:-0}
+      # Master KEK for env-master-kek encryption custody (workspace secrets). A DB
+      # dump holds only wrapped DEKs without this. Strict=1 additionally forbids the
+      # row-derivable local-dev provider at runtime — enable only after rotating
+      # every encrypted payload onto env-master-kek (`hub secret rotate-key`).
+      SERAI_MASTER_KEK: ${SERAI_MASTER_KEK:-}
+      # Production fails closed if no KEK-backed key exists; local/demo commands can
+      # still opt out explicitly with SERAI_ENCRYPTION_STRICT=0.
+      SERAI_ENCRYPTION_STRICT: ${SERAI_ENCRYPTION_STRICT:-1}
+    networks:
+      - serai-net
+    expose:
+      - "3091"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3091/api/ready"]
+      interval: 30s
+      timeout: 8s
+      retries: 5
+      # 30s was far shorter than the real startup window. Measured 2026-07-27 after a genuine
+      # rebuild: the schedule ticker's boot hydration kept the database busy from roughly t+30s
+      # to t+142s, so /api/ready returned a truthful 503 across ~4 consecutive probes against a
+      # 5-failure budget — one more and a healthy deployment would flip `unhealthy` after every
+      # deploy. It had never surfaced because the broken no-build deploy path
+      # always reused a warm container. 99dd615b makes the common boot cheap, but a boot that
+      # finds due schedules still pays a full refresh, so cover the measured window: failures
+      # inside start_period do not count toward `retries`.
+      # Note this probes /api/ready, which returns 503 until the database answers; the app-side
+      # budget defaults to 5000ms and is clamped to 7500ms, below `timeout` above, so
+      # any change to one moves the other.
+      start_period: 180s
+
+  tunnel:
+    # Pinned for reproducible rebuilds (no floating :latest). Override per-deploy
+    # with CLOUDFLARED_VERSION in .env, and bump intentionally. VERIFY this tag
+    # against the running container (`docker inspect serai-tunnel`) or Cloudflare's
+    # releases before first use; prefer an @sha256 digest once known.
+    image: cloudflare/cloudflared:${CLOUDFLARED_VERSION:-2025.8.1}
+    container_name: serai-tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      web:
+        condition: service_started
+      mcp:
+        condition: service_started
+    networks:
+      - serai-net
+
+  mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: mcp-runtime
+      args:
+        SERAI_BUILD_COMMIT: ${SERAI_BUILD_COMMIT:-unknown}
+    container_name: serai-mcp
+    restart: unless-stopped
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    mem_limit: 512m
+    mem_reservation: 256m
+    environment:
+      NODE_ENV: production
+      SERAI_MCP_HTTP_PORT: ${SERAI_MCP_HTTP_PORT:-3092}
+      SERAI_MCP_HTTP_HOST: ${SERAI_MCP_HTTP_HOST:-0.0.0.0}
+      SERAI_COMMIT: ${SERAI_COMMIT:-}
+      SERAI_DEPLOYMENT_CONCURRENCY: ${SERAI_DEPLOYMENT_CONCURRENCY:-multi-instance}
+      SERAI_HARNESS_RELEASE: ${SERAI_HARNESS_RELEASE:-}
+      SERAI_HARNESS_BUNDLE: ${SERAI_HARNESS_BUNDLE:-}
+      SERAI_TUNNEL_OAUTH_TOKEN: ${SERAI_TUNNEL_OAUTH_TOKEN:-}
+      SERAI_TUNNEL_OAUTH_REQUIRED: ${SERAI_TUNNEL_OAUTH_REQUIRED:-}
+      NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+      SUPABASE_URL: ${SUPABASE_URL:-${NEXT_PUBLIC_SUPABASE_URL}}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+      SUPABASE_PROJECT_REF: ${SUPABASE_PROJECT_REF}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      SERAI_SCHEMA_V2_WRITES: ${SERAI_SCHEMA_V2_WRITES:-}
+      SERAI_SYSTEM_MAINTENANCE_ACTOR_ID: ${SERAI_SYSTEM_MAINTENANCE_ACTOR_ID:-}
+      SERAI_HUB_TOKEN_SECRET: ${SERAI_HUB_TOKEN_SECRET:-}
+      SERAI_STORE_PATH: ${SERAI_STORE_PATH:-}
+      SERAI_MASTER_KEK: ${SERAI_MASTER_KEK:-}
+      SERAI_ENCRYPTION_STRICT: ${SERAI_ENCRYPTION_STRICT:-1}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    networks:
+      - serai-net
+    expose:
+      - "3092"
+    healthcheck:
+      # The MCP HTTP transport is POST-only (a GET returns 405) and exposes no health
+      # route, so probe that the server is accepting TCP on its port rather than curling
+      # a path. node is the image entrypoint runtime, so a net.connect one-liner is the
+      # dependency-free probe. The deploy lane gates on this status when the mcp image rebuilds.
+      test: ["CMD", "node", "-e", "const s=require('net').connect({port:Number(process.env.SERAI_MCP_HTTP_PORT||3092),host:'127.0.0.1'});s.on('connect',()=>{s.destroy();process.exit(0)});s.on('error',()=>process.exit(1));"]
+      interval: 30s
+      timeout: 4s
+      retries: 5
+      start_period: 20s
+
+networks:
+  serai-net:
+    name: serai-net
+    driver: bridge

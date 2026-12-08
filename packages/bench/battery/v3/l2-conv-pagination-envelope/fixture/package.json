@@ -1,0 +1,8 @@
+{
+  "name": "l2-conv-pagination-envelope-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/envelope.test.mjs"
+  }
+}

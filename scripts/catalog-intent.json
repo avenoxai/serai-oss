@@ -1,0 +1,225 @@
+{
+  "_comment": "Critical-object manifest for scripts/check-catalog-drift.mjs. A SUBSET allowlist of the RLS policies + WORM/receipt/share triggers whose live shape must match declared migration intent. Extra live objects not listed here are not flagged. expected.qual/with_check use the migration-declared SQL form; normalizeExpr() canonicalizes both sides (lowercases, collapses whitespace, drops public./table qualifiers, keeps auth.*) so cosmetic catalog rendering differences do not register as drift. Re-audit if these migrations change: 20260516000100_initial_hub_schema.sql, 20260528000300_enforce_receipt_chain.sql, 20260615000300_resource_share_grant_target_validation.sql, 20260615001000_version_ledger_worm_guards.sql.",
+
+  "policies": [
+    {
+      "table": "tool_call_receipts",
+      "policy": "read receipts",
+      "sourceMigration": "20260516000100_initial_hub_schema.sql",
+      "rationale": "receipt audit trail must remain workspace-scoped read",
+      "expected": {
+        "roles": ["public"],
+        "cmd": "SELECT",
+        "qual": "can_read_workspace(workspace_id)",
+        "with_check": null
+      }
+    },
+    {
+      "table": "tool_call_receipts",
+      "policy": "insert receipts",
+      "sourceMigration": "20260516000100_initial_hub_schema.sql",
+      "rationale": "receipt writes must require workspace write membership; receipts are append-only (no update/delete policy by design — the receipt-chain trigger enforces immutability), so writes are gated on INSERT with_check",
+      "expected": {
+        "roles": ["public"],
+        "cmd": "INSERT",
+        "qual": null,
+        "with_check": "can_write_workspace(workspace_id)"
+      }
+    },
+    {
+      "table": "workspaces",
+      "policy": "owner delete workspaces",
+      "sourceMigration": "20260516000100_initial_hub_schema.sql",
+      "rationale": "only the workspace owner may delete a workspace",
+      "expected": {
+        "roles": ["public"],
+        "cmd": "DELETE",
+        "qual": "auth.uid() = owner_id",
+        "with_check": null
+      }
+    },
+    {
+      "table": "workspace_members",
+      "policy": "admin update workspace members",
+      "sourceMigration": "20260516000100_initial_hub_schema.sql",
+      "rationale": "membership role changes are an admin-only escalation surface",
+      "expected": {
+        "roles": ["public"],
+        "cmd": "UPDATE",
+        "qual": "can_admin_workspace(workspace_id)",
+        "with_check": "can_admin_workspace(workspace_id)"
+      }
+    },
+    {
+      "table": "resource_permissions",
+      "policy": "admin update resource permissions",
+      "sourceMigration": "20260516000100_initial_hub_schema.sql",
+      "rationale": "resource ACL changes must require workspace admin",
+      "expected": {
+        "roles": ["public"],
+        "cmd": "UPDATE",
+        "qual": "can_admin_workspace(workspace_id)",
+        "with_check": "can_admin_workspace(workspace_id)"
+      }
+    },
+    {
+      "table": "encryption_key_records",
+      "policy": "admin write encryption keys",
+      "sourceMigration": "20260516000100_initial_hub_schema.sql",
+      "rationale": "vault key records are admin-only at every command",
+      "expected": {
+        "roles": ["public"],
+        "cmd": "ALL",
+        "qual": "can_admin_workspace(workspace_id)",
+        "with_check": "can_admin_workspace(workspace_id)"
+      }
+    },
+    {
+      "table": "resource_scope_bindings",
+      "policy": "insert resource scope bindings as creator or admin",
+      "sourceMigration": "20260924010000_marking_write_authority_and_rehome_owner_checks.sql",
+      "rationale": "audience markings may only be inserted by a workspace admin or by their writer-seat creator without assigning another seat owner",
+      "expected": {
+        "roles": ["authenticated"],
+        "cmd": "INSERT",
+        "qual": null,
+        "with_check": "(authz.can_admin_workspace(workspace_id) OR (authz.can_write_workspace(workspace_id) AND (created_by = ( SELECT auth.uid() AS uid)) AND ((seat_owner_id IS NULL) OR (seat_owner_id = ( SELECT auth.uid() AS uid)))))"
+      }
+    },
+    {
+      "table": "resource_scope_bindings",
+      "policy": "update resource scope bindings as creator or admin",
+      "sourceMigration": "20260924010000_marking_write_authority_and_rehome_owner_checks.sql",
+      "rationale": "audience markings may only be updated by a workspace admin or their writer-seat creator, without assigning another seat owner",
+      "expected": {
+        "roles": ["authenticated"],
+        "cmd": "UPDATE",
+        "qual": "(authz.can_admin_workspace(workspace_id) OR (authz.can_write_workspace(workspace_id) AND (created_by = ( SELECT auth.uid() AS uid))))",
+        "with_check": "(authz.can_admin_workspace(workspace_id) OR (authz.can_write_workspace(workspace_id) AND (created_by = ( SELECT auth.uid() AS uid)) AND ((seat_owner_id IS NULL) OR (seat_owner_id = ( SELECT auth.uid() AS uid)))))"
+      }
+    },
+    {
+      "table": "resource_scope_bindings",
+      "policy": "delete resource scope bindings as creator or admin",
+      "sourceMigration": "20260924010000_marking_write_authority_and_rehome_owner_checks.sql",
+      "rationale": "audience markings may only be deleted by a workspace admin or their writer-seat creator",
+      "expected": {
+        "roles": ["authenticated"],
+        "cmd": "DELETE",
+        "qual": "(authz.can_admin_workspace(workspace_id) OR (authz.can_write_workspace(workspace_id) AND (created_by = ( SELECT auth.uid() AS uid))))",
+        "with_check": null
+      }
+    }
+  ],
+
+  "triggers": [
+    {
+      "table": "tool_call_receipts",
+      "trigger": "tool_call_receipts_chain_guard",
+      "sourceMigration": "20260528000300_enforce_receipt_chain.sql",
+      "rationale": "receipt hash-chain integrity guard",
+      "expected": {
+        "timing": "BEFORE",
+        "events": ["INSERT", "UPDATE"],
+        "table": "tool_call_receipts",
+        "function": "assert_tool_call_receipt_chain"
+      }
+    },
+    {
+      "table": "resource_versions",
+      "trigger": "resource_versions_chain_guard",
+      "sourceMigration": "20260615001000_version_ledger_worm_guards.sql",
+      "rationale": "version ledger hash-chain integrity",
+      "expected": {
+        "timing": "BEFORE",
+        "events": ["INSERT", "UPDATE"],
+        "table": "resource_versions",
+        "function": "assert_resource_version_chain"
+      }
+    },
+    {
+      "table": "checkpoints",
+      "trigger": "checkpoints_chain_guard",
+      "sourceMigration": "20260615001000_version_ledger_worm_guards.sql",
+      "rationale": "checkpoint hash-chain integrity",
+      "expected": {
+        "timing": "BEFORE",
+        "events": ["INSERT", "UPDATE"],
+        "table": "checkpoints",
+        "function": "assert_checkpoint_chain"
+      }
+    },
+    {
+      "table": "checkpoint_items",
+      "trigger": "checkpoint_items_worm_guard",
+      "sourceMigration": "20260615001000_version_ledger_worm_guards.sql",
+      "rationale": "checkpoint items are write-once",
+      "expected": {
+        "timing": "BEFORE",
+        "events": ["UPDATE"],
+        "table": "checkpoint_items",
+        "function": "assert_checkpoint_item_worm"
+      }
+    },
+    {
+      "table": "resource_versions",
+      "trigger": "resource_versions_delete_guard",
+      "sourceMigration": "20260615001000_version_ledger_worm_guards.sql",
+      "rationale": "version ledger rows may never be deleted (WORM)",
+      "expected": {
+        "timing": "BEFORE",
+        "events": ["DELETE"],
+        "table": "resource_versions",
+        "function": "reject_version_ledger_delete"
+      }
+    },
+    {
+      "table": "checkpoints",
+      "trigger": "checkpoints_delete_guard",
+      "sourceMigration": "20260615001000_version_ledger_worm_guards.sql",
+      "rationale": "checkpoints may never be deleted (WORM)",
+      "expected": {
+        "timing": "BEFORE",
+        "events": ["DELETE"],
+        "table": "checkpoints",
+        "function": "reject_version_ledger_delete"
+      }
+    },
+    {
+      "table": "checkpoint_items",
+      "trigger": "checkpoint_items_delete_guard",
+      "sourceMigration": "20260615001000_version_ledger_worm_guards.sql",
+      "rationale": "checkpoint items may never be deleted (WORM)",
+      "expected": {
+        "timing": "BEFORE",
+        "events": ["DELETE"],
+        "table": "checkpoint_items",
+        "function": "reject_version_ledger_delete"
+      }
+    },
+    {
+      "table": "resource_share_grants",
+      "trigger": "resource_share_grants_target_validation",
+      "sourceMigration": "20260615000300_resource_share_grant_target_validation.sql",
+      "rationale": "share grants must target a real in-workspace resource",
+      "expected": {
+        "timing": "BEFORE",
+        "events": ["INSERT", "UPDATE"],
+        "table": "resource_share_grants",
+        "function": "assert_resource_share_grant_target"
+      }
+    },
+    {
+      "table": "skill_candidates",
+      "trigger": "skill_candidate_row_revision",
+      "sourceMigration": "20261011120000_skill_candidate_row_revision.sql",
+      "rationale": "candidate compare-and-set token must advance for every writer",
+      "expected": {
+        "timing": "BEFORE",
+        "events": ["INSERT", "UPDATE"],
+        "table": "skill_candidates",
+        "function": "advance_skill_candidate_row_revision"
+      }
+    }
+  ]
+}

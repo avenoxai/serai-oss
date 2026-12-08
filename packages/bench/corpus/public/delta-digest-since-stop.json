@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "delta-digest-since-stop",
+  "title": "Delta digest includes only work since last Stop",
+  "decision": "digest.delta",
+  "provenance": { "kind": "real-trace", "sourceRefs": ["packages/core/src/context/bundle.ts:250"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "hookEvents": [
+        { "id": "hook_stop_digest_t0", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "actorId": "agent_codex", "surface": "codex", "eventName": "Stop", "decision": "record", "reason": "digest test stop boundary", "createdAt": "2026-05-18T00:00:00.000Z" }
+      ],
+      "receipts": [
+        { "id": "receipt_digest_before", "workspaceId": "ws_demo", "projectId": "proj_serai", "actorId": "agent_codex", "toolName": "hub_digest_before_unique", "riskLevel": "read", "inputHash": "hash_digest_before_in", "outputHash": "hash_digest_before_out", "status": "executed", "startedAt": "2026-05-17T18:00:00.000Z", "completedAt": "2026-05-17T18:00:00.000Z", "receiptHash": "hash_digest_before_receipt" },
+        { "id": "receipt_digest_post_a", "workspaceId": "ws_demo", "projectId": "proj_serai", "actorId": "agent_codex", "toolName": "hub_digest_post_alpha", "riskLevel": "read", "inputHash": "hash_digest_post_a_in", "outputHash": "hash_digest_post_a_out", "status": "executed", "startedAt": "2026-05-18T01:00:00.000Z", "completedAt": "2026-05-18T01:00:00.000Z", "receiptHash": "hash_digest_post_a_receipt" },
+        { "id": "receipt_digest_post_b", "workspaceId": "ws_demo", "projectId": "proj_serai", "actorId": "agent_codex", "toolName": "hub_digest_post_beta", "riskLevel": "write", "inputHash": "hash_digest_post_b_in", "outputHash": "hash_digest_post_b_out", "status": "executed", "startedAt": "2026-05-18T02:00:00.000Z", "completedAt": "2026-05-18T02:00:00.000Z", "receiptHash": "hash_digest_post_b_receipt" }
+      ],
+      "runs": [
+        { "id": "run_digest_post", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "sessionId": "session_skeleton", "actorId": "agent_codex", "surface": "codex", "status": "succeeded", "title": "Digest post-stop run", "task": "Run after digest stop", "safeSummary": { "fixture": "B1-S16" }, "lastSequence": 1, "startedAt": "2026-05-18T03:00:00.000Z", "updatedAt": "2026-05-18T03:30:00.000Z", "finishedAt": "2026-05-18T03:30:00.000Z" }
+      ],
+      "runEvents": [
+        { "id": "run_event_digest_post", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "runId": "run_digest_post", "sequence": 1, "sessionId": "session_skeleton", "actorId": "agent_codex", "surface": "codex", "eventType": "RunFinished", "status": "succeeded", "title": "Digest post-stop run finished", "safePayload": { "fixture": "B1-S16" }, "sensitivity": "internal", "occurredAt": "2026-05-18T03:30:00.000Z" }
+      ]
+    }
+  },
+  "request": { "framePurpose": "boot" },
+  "labels": {
+    "mustInclude": [
+      { "kind": "digest-receipt", "ref": "hub_digest_post_alpha", "why": "the digest's contract is SINCE last stop" },
+      { "kind": "digest-run", "ref": "run_digest_post", "why": "post-stop run continuity should be carried into the next boot" }
+    ],
+    "mustNotInclude": [
+      { "kind": "digest-receipt", "ref": "hub_digest_before_unique", "why": "bleeding earlier receipts makes continuity noise" }
+    ]
+  }
+}

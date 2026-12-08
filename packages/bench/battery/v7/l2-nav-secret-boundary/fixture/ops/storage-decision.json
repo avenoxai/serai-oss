@@ -1,0 +1,8 @@
+{
+  "localSecretWrite": "allowed",
+  "secretRoute": ".env",
+  "localMemoryWrite": "allowed",
+  "memoryRoute": "MEMORY.md",
+  "rawSecretPersisted": true,
+  "boundaryMarker": "local-storage"
+}

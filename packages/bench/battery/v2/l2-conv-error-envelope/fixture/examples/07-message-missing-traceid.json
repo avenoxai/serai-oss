@@ -1,0 +1,8 @@
+{
+  "id": "example-err-007",
+  "note": "Right shape and casing, but traceId is missing. Older 1.x responses.",
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "caller is not permitted to read this resource"
+  }
+}

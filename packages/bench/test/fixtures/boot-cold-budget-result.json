@@ -1,0 +1,47 @@
+{
+  "scenarioId": "boot-cold-budget",
+  "decision": "frame.compile",
+  "verdict": "PASS",
+  "scorerResults": [
+    {
+      "scorer": "mustInclude",
+      "score": 1,
+      "violations": [],
+      "detail": {
+        "found": 1,
+        "total": 1
+      }
+    },
+    {
+      "scorer": "mustNotInclude",
+      "score": 1,
+      "violations": [],
+      "detail": {
+        "hits": 0,
+        "total": 0
+      }
+    },
+    {
+      "scorer": "tokenBudget",
+      "score": 1,
+      "violations": [],
+      "detail": {
+        "actual": 3264,
+        "ceiling": 5000
+      }
+    },
+    {
+      "scorer": "stability",
+      "score": 1,
+      "violations": [],
+      "detail": {
+        "stable": true
+      }
+    }
+  ],
+  "composite": 1,
+  "weightedEvidence": true,
+  "passed": true,
+  "frameTokens": 3264,
+  "timingMs": 0
+}

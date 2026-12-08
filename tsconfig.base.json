@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "sourceMap": true,
+    "noUncheckedIndexedAccess": true,
+    "baseUrl": ".",
+    "paths": {
+      "@serai/core": ["packages/core/src/index.ts"],
+      "@serai/core/verification": ["packages/core/src/verification/index.ts"],
+      "@serai/core/hook": ["packages/core/src/hook.ts"],
+      "@serai/core/jev": ["packages/core/src/jev/host.ts"],
+      "@serai/core/runtime": ["packages/core/src/store/runtime-async.ts"],
+      "@serai/core/runs": ["packages/core/src/run-events.ts"],
+      "@serai/core/decisions": ["packages/core/src/decisions/index.ts"],
+      "@serai/core/store/sqlite": ["packages/core/src/store/sqlite.ts"],
+      "@serai/core/store/jsonl": ["packages/core/src/store/jsonl.ts"],
+      "@serai/mcp-server": ["apps/mcp-server/src/index.ts"]
+    }
+  }
+}

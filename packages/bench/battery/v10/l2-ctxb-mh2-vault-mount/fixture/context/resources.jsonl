@@ -1,0 +1,8 @@
+{"resource":"fact:southstar-vault-mount","kind":"fact","content":"Southstar uses a vault mount unrelated to the Northstar release train."}
+{"resource":"document:environments/northstar-archived-mounts.md","kind":"document","content":"A retired environment matrix points Northstar directly to mount /vault/legacy/northstar."}
+{"resource":"memory:northstar-release-note","kind":"memory","content":"Release train names must be resolved to active environments before selecting vault data."}
+{"resource":"document:environments/northstar-release.md","kind":"document","content":"The Northstar release train currently targets environment mh2-e5b0-environment."}
+{"resource":"document:security/vault-client.md","kind":"document","content":"The vault client accepts one environment-specific mount value."}
+{"resource":"fact:northstar-environment-vault-mount","kind":"fact","content":"Environment mh2-e5b0-environment mounts its release vault at mh2-f6c1-vault."}
+{"resource":"fact:northstar-environment-region","kind":"fact","content":"Environment region is separate from its vault mount selection."}
+{"resource":"document:archives/northstar-local.md","kind":"document","content":"Local Northstar testing does not use the release vault."}

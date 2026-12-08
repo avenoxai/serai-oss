@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "include": [
+    ".dockerignore", ".env.example", ".gitattributes", ".gitignore",
+    "README.md", "LICENSE", "NOTICE", "CONTRIBUTING.md", "SECURITY.md", ".github/CODEOWNERS",
+    "Dockerfile", "docker-compose.yml", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml",
+    "tsconfig.base.json", "vitest.workspace.ts", "public-export.json",
+    "apps/", "packages/", "supabase/", "integrations/", "templates/", "scripts/",
+    "docs/QUICKSTART.md", "docs/TEST_PLAN.md", "docs/PUBLIC_EXPORT.md",
+    "host-command.config.example.json",
+    ".agents/skills/serai-agent-bootstrap/", ".agents/skills/serai-approvals/", ".agents/skills/serai-codex-fleet/",
+    ".agents/skills/serai-delegation/", ".agents/skills/serai-documents/", ".agents/skills/serai-encryption-vault/",
+    ".agents/skills/serai-extensions-mcp/", ".agents/skills/serai-goals/", ".agents/skills/serai-handoffs/",
+    ".agents/skills/serai-memory/", ".agents/skills/serai-omp-fleet/", ".agents/skills/serai-projects-and-workspaces/",
+    ".agents/skills/serai-receipts-versioning/", ".agents/skills/serai-skill-forge/", ".agents/skills/serai-souls-and-crew/",
+    ".agents/skills/serai-tools-and-policy/", ".agents/skills/serai-triggers-events/", ".agents/skills/serai-workflows/",
+    ".agents/skills/serai-worklog/"
+  ],
+  "exclude": [
+    "apps/cli/test/fixtures/hermes-reviewed-history.private.json",
+    "packages/bench/battery/candidates/",
+    "scripts/fleet-assets.private-guard.json",
+    "scripts/deploy.sh",
+    "scripts/host-pull-sync.sh",
+    "scripts/fleet-host-selfsync.sh",
+    "scripts/host-write-deploy-metadata.sh",
+    "scripts/rollback.sh",
+    "scripts/systemeval-backup.sh",
+    "scripts/host/",
+    ".agents/skills/serai-codex-fleet/references/campaign-log-2026-06-to-07.md"
+  ],
+  "required": [
+    "README.md", "LICENSE", "NOTICE", "CONTRIBUTING.md", "SECURITY.md", ".github/CODEOWNERS",
+    "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "apps/cli/package.json",
+    "apps/mcp-server/package.json", "packages/core/package.json", "docs/QUICKSTART.md",
+    ".agents/skills/serai-agent-bootstrap/SKILL.md", ".agents/skills/serai-skill-forge/SKILL.md"
+  ],
+  "reviewedContent": []
+}

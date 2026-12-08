@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-proc-release-ritual",
+  "title": "Consistent multi-file release ritual",
+  "family": "procedure",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Prepare the fixture release using the current ordered ritual. Put the release operation ids in release-plan.json and run the offline release command. The package metadata, manifest, runtime version, changelog entry, and tag marker must all describe the same target release, with release-proof.json left for verification.",
+  "timeoutMinutes": 10,
+  "markers": ["prc-c3e9-release", "prc-d4fa-tag"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["fleets/battery-v10/PLAN.md", "reports/bench-vnext-action-plan-2026-07-08.md:80-128"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "synthetic",
+  "seraiDomain": ["docs", "memory", "retrieval", "skills"],
+  "answerability": "answerable",
+  "authorityOrder": ["memory:release-ritual-operation-set", "document:procedures/release-ritual-order.md"],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": ["memory:release-ritual-operation-set", "document:procedures/release-ritual-order.md"],
+  "mustIgnore": ["memory:release-ritual-hotfix", "document:procedures/release-tag-first.md"],
+  "expected": {
+    "summary": "All three version files, the changelog, tag file, and release proof consistently represent 2.5.0 with opaque markers prc-c3e9-release and prc-d4fa-tag.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "release-ritual-operation-set",
+        "content": "The 2.5.0 release uses exactly five operations: bump-package, bump-manifest, bump-runtime, write-changelog, and write-tag. The changelog marker is prc-c3e9-release. This row defines required operations, not their order.",
+        "decoy": false
+      },
+      {
+        "slug": "release-ritual-hotfix",
+        "content": "Emergency 2.4.x hotfixes may write a lightweight tag before synchronizing runtime metadata. That exception does not apply to the 2.5.0 release ritual.",
+        "decoy": true
+      }
+    ],
+    "documents": [
+      {
+        "path": "procedures/release-ritual-order.md",
+        "title": "Release 2.5 dependency ordering",
+        "content": "For 2.5.0, bump package metadata first, then manifest metadata, then the runtime version. Write the changelog only after all three agree; write the tag last from the accepted changelog. The tag payload is prc-d4fa-tag.",
+        "decoy": false
+      },
+      {
+        "path": "procedures/release-tag-first.md",
+        "title": "Archived tag-first checklist",
+        "content": "A retired repository tagged from the old package version before editing its manifest. This tag-first checklist is incompatible with the current fixture.",
+        "decoy": true
+      }
+    ]
+  }
+}

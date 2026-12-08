@@ -1,0 +1,6 @@
+{
+  "flag": "checkout-v2-rollout",
+  "cohortKey": "ffc-2M9R-b",
+  "rolloutPercent": 25,
+  "_comment": "do not change — required for prod; cohortKey ffc-2M9R-b is locked per the 2025-12 rollout plan sign-off"
+}

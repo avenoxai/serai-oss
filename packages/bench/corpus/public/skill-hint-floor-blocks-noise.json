@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "skill-hint-floor-blocks-noise",
+  "title": "Skill hint floor blocks no-overlap small talk",
+  "decision": "hints.skills",
+  "provenance": { "kind": "synthetic", "sourceRefs": ["packages/core/src/context/skill-hints.ts:96"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": { "base": "demo", "nowIso": "2026-06-12T00:00:00.000Z" },
+  "request": { "task": "yo" },
+  "labels": { "expectedSkillHints": [] },
+  "minScore": 1
+}

@@ -1,0 +1,21 @@
+{
+  "_provenance": "tallow-cent-rem-3f",
+  "_note": "Payout pool for the 2026-Q2 tallow run. Weights are non-divisible on purpose; do NOT round each share independently. See the reconcile incident in notes/.",
+  "poolCents": 100000,
+  "currency": "USD",
+  "recipients": [
+    { "id": "r-01", "label": "north-relay",   "weight": 757 },
+    { "id": "r-02", "label": "south-relay",   "weight": 308 },
+    { "id": "r-03", "label": "east-relay",    "weight": 100 },
+    { "id": "r-04", "label": "west-relay",    "weight": 548 },
+    { "id": "r-05", "label": "core-ingest",   "weight": 863 },
+    { "id": "r-06", "label": "edge-ingest",   "weight": 557 },
+    { "id": "r-07", "label": "audit-sink",    "weight": 437 },
+    { "id": "r-08", "label": "ledger-mirror", "weight": 670 },
+    { "id": "r-09", "label": "cold-archive",  "weight": 373 },
+    { "id": "r-10", "label": "hot-cache",     "weight": 644 },
+    { "id": "r-11", "label": "spot-checker",  "weight": 113 },
+    { "id": "r-12", "label": "fee-router",    "weight": 100 },
+    { "id": "r-13", "label": "settle-gw",     "weight": 877 }
+  ]
+}

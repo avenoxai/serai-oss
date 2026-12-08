@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "../..",
+    "baseUrl": "../..",
+    "paths": {
+      "@serai/core/runtime": ["packages/core/src/store/runtime-async.ts"],
+      "@serai/core/runs": ["packages/core/src/run-events.ts"],
+      "@serai/core/decisions": ["packages/core/src/decisions/index.ts"],
+      "@serai/core/store/sqlite": ["packages/core/src/store/sqlite.ts"],
+      "@serai/core/store/jsonl": ["packages/core/src/store/jsonl.ts"],
+      "@serai/core": ["packages/core/src/index.ts"],
+      "@serai/core/verification": ["packages/core/src/verification/index.ts"],
+      "@serai/core/jev": ["packages/core/src/jev/host.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "test/**/*.ts", "vitest.config.ts"]
+}

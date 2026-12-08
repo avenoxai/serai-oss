@@ -1,0 +1,46 @@
+{
+  "version": 0,
+  "hostId": "EXAMPLE-HOST-REPLACE-ME",
+  "profiles": [
+    {
+      "resolverId": "db-cost-snapshot-v1",
+      "executablePath": "/ABSOLUTE/RESOLVED/REAL/PATH/TO/node",
+      "executableSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "boundFiles": [
+        {
+          "path": "/ABSOLUTE/PATH/TO/serai/scripts/db-q.mjs",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "credentialSlots": [
+        {
+          "slot": "project-ref",
+          "targetEnv": "SUPABASE_PROJECT_REF",
+          "required": true,
+          "allowedSourceKinds": [
+            "vault"
+          ],
+          "allowedVaultRefs": [
+            "vault://EXAMPLE/supabase/project-ref"
+          ]
+        },
+        {
+          "slot": "access-token",
+          "targetEnv": "SUPABASE_ACCESS_TOKEN",
+          "required": true,
+          "allowedSourceKinds": [
+            "vault"
+          ],
+          "allowedVaultRefs": [
+            "vault://EXAMPLE/supabase/access-token"
+          ]
+        }
+      ],
+      "enabled": false,
+      "allowRawIndexDefinitions": false,
+      "childEnvAllowlist": [
+        "LANG"
+      ]
+    }
+  ]
+}

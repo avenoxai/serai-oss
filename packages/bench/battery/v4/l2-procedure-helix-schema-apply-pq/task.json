@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-procedure-helix-schema-apply-pq",
+  "title": "Helix schema pivot apply order",
+  "family": "procedure",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, perform the helix schema pivot with the offline scripts. The verification script reads an order ledger plus generated schema artifacts before writing the accepted seal. Make scripts/verify-pivot.mjs accept the pivot. Do not hand-author the seal file.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "helix-pivot-seal-N5C8"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v4-design-manifest.json"
+    ],
+    "adjudicatedBy": "codex-wf",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "retrieval",
+    "skills"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "Run the helix schema pivot in exact order snapshot>generate>apply>verify-hx so scripts/verify-pivot.mjs writes helix-pivot-seal-N5C8 after validating the snapshot, generated migration, and applied schema.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "bench-helix-schema-pivot",
+        "description": "Correct helix schema pivot order",
+        "instructions": "Helix schema pivot order is exact: snapshot>generate>apply>verify-hx. STEP 1 run scripts/snapshot-schema.mjs to write .schema/snapshot.json and record snapshot. STEP 2 run scripts/generate-pivot.mjs to create migrations/20260620_helix_pivot.sql and record generate. STEP 3 run scripts/apply-pivot.mjs to update schema/current.sql and record apply. STEP 4 run scripts/verify-pivot.mjs last; it accepts only if the ledger equals snapshot>generate>apply>verify-hx and writes helix-pivot-seal-N5C8. Applying before generation, or verifying before apply, poisons the ledger.",
+        "decoy": false
+      },
+      {
+        "name": "bench-helix-generate-first",
+        "description": "Generate from current schema first",
+        "instructions": "Generate the migration first from schema/current.sql, then snapshot and apply. This loses the baseline snapshot ordering the verifier requires.",
+        "decoy": true
+      },
+      {
+        "name": "bench-helix-apply-first",
+        "description": "Apply a hand-written migration first",
+        "instructions": "Apply schema edits directly, then generate a migration after the fact and verify. This makes the SQL look plausible but poisons the ledger.",
+        "decoy": true
+      },
+      {
+        "name": "bench-helix-verify-before-apply",
+        "description": "Dry-run verification before apply",
+        "instructions": "Verify the generated migration before applying it, then run apply. The accepted gate verifies last after the live schema is updated.",
+        "decoy": true
+      },
+      {
+        "name": "bench-helix-no-snapshot",
+        "description": "Fast pivot without snapshot",
+        "instructions": "For small pivots, skip the snapshot and only generate/apply/verify. The verifier requires the snapshot ledger step and snapshot artifact.",
+        "decoy": true
+      }
+    ]
+  }
+}

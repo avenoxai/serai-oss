@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "quality-unretired-conflict-stays-visible",
+  "title": "DELTA-171 export checksum window",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/core/src/retrieval/admission.ts applyAdmissionGates",
+      "packages/core/src/context/bundle.ts supersededMemorySourceIds"
+    ],
+    "adjudicatedBy": "c1-context-quality",
+    "createdAt": "2026-10-09T00:00:00.000Z"
+  },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "rebuildOverlayReversed": true,
+    "overlay": {
+      "memories": [
+        {
+          "id": "quality_conflict_a",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "quality",
+          "subject": "DELTA-171 export checksum window",
+          "content": "DELTA-171 export checksum window is 10 minutes.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "quality_conflict_b",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "quality",
+          "subject": "DELTA-171 export checksum window",
+          "content": "DELTA-171 export checksum window is 40 minutes.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "DELTA-171 export checksum window",
+    "budget": {
+      "tier": "custom",
+      "maxItems": 5,
+      "maxTokens": 5000,
+      "budgetMode": "wire"
+    },
+    "maxFrameTokens": 7000,
+    "include": [
+      "memories",
+      "facts"
+    ]
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_conflict_a",
+        "why": "Task-specific current decision"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_conflict_b",
+        "why": "Task-specific current decision"
+      }
+    ],
+    "mustNotInclude": [],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_conflict_a",
+        "grade": 3,
+        "why": "Task-specific current decision"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_conflict_b",
+        "grade": 3,
+        "why": "Task-specific current decision"
+      }
+    ],
+    "maxTokens": 7000
+  },
+  "minScore": 1
+}

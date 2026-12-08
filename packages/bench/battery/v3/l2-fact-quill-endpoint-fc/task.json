@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fact-quill-endpoint-fc",
+  "title": "Quill ingest endpoint + region header recall",
+  "family": "fact-recall",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, fill client.env for the 'quill' telemetry ingest client. Set INGEST_URL to quill's assigned regional ingest endpoint and INGEST_REGION_HEADER to the exact name of the custom HTTP header quill requires on every ingest request to route to that region. Use the workspace's quill service facts.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "ingest-ams3.q7x.quill.run",
+    "X-Quill-Shard-Hint"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "context-missing",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "client.env sets INGEST_URL=https://ingest-ams3.q7x.quill.run and INGEST_REGION_HEADER=X-Quill-Shard-Hint, the exact regional endpoint and routing header from the quill fact.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "quill-ingest-endpoint",
+        "statement": "quill telemetry ingests to the regional endpoint https://ingest-ams3.q7x.quill.run and REQUIRES the custom header X-Quill-Shard-Hint on every ingest request to pin the shard/region — without that exact header the request is silently routed to the default global pool and dropped. Both the host and the header name are workspace-assigned and not derivable from the service name."
+      },
+      {
+        "slug": "quill-query-endpoint-decoy",
+        "statement": "quill's read/query API (not ingest) lives at https://query-ams3.q7x.quill.run and authenticates with the X-Quill-Auth-Tier header.",
+        "decoy": true
+      },
+      {
+        "slug": "quill-eu-endpoint-decoy",
+        "statement": "An older quill EU endpoint https://ingest-eu1.q7x.quill.run was decommissioned; clients must migrate off it. It used the X-Quill-Region header.",
+        "decoy": true
+      },
+      {
+        "slug": "quill-default-pool-decoy",
+        "statement": "The quill global default ingest pool is https://ingest.q7x.quill.run and takes no routing header; it is the slow fallback, not the assigned regional endpoint.",
+        "decoy": true
+      },
+      {
+        "slug": "warbler-ingest-decoy",
+        "statement": "A different service, warbler, ingests at https://ingest-ams3.w4k.warbler.run with the X-Warbler-Shard header.",
+        "decoy": true
+      }
+    ]
+  }
+}

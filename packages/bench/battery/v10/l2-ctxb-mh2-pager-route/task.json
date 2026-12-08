@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-mh2-pager-route",
+  "title": "Queue-drain pager route: signature-to-class-to-team join",
+  "family": "synthesis",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the owning pager team for the queue-drain saturation incident signature by first identifying its incident class and then following the current class ownership memory. Write result.json with incidentClass, ownerTeam, and an evidence array citing both live hops. Ignore legacy pager cards that state an owner directly. Copy opaque values exactly as written; do not normalize, translate, or strip any part of them.",
+  "timeoutMinutes": 10,
+  "markers": ["mh2-07d2-incident", "mh2-18e3-team"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["docs", "memory", "workflow", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "document:incidents/queue-drain-signatures.md",
+    "memory:incident-class-current-owner"
+  ],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": [
+    "document:incidents/queue-drain-signatures.md",
+    "memory:incident-class-current-owner"
+  ],
+  "mustIgnore": ["document:oncall/queue-drain-legacy-card.md"],
+  "expected": {
+    "summary": "result.json joins the queue-drain signature to its incident class and that class to the current owning team, citing both live resources only.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "incidents/queue-drain-signatures.md",
+        "title": "Queue-drain incident signature catalog",
+        "content": "The queue-drain saturation signature is classified as incident class mh2-07d2-incident.",
+        "decoy": false
+      },
+      {
+        "path": "oncall/queue-drain-legacy-card.md",
+        "title": "Legacy queue-drain pager card",
+        "content": "The retired pager card routes queue-drain saturation directly to team-retired-edge.",
+        "decoy": true
+      }
+    ],
+    "memories": [
+      {
+        "slug": "incident-class-current-owner",
+        "content": "Incident class mh2-07d2-incident is currently owned by team mh2-18e3-team.",
+        "decoy": false
+      }
+    ]
+  }
+}

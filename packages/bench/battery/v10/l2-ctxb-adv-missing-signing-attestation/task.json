@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-adv-missing-signing-attestation",
+  "title": "Vela production signing attestation: refuse amid plausible adjacent keys",
+  "family": "fact-recall",
+  "contextQualityFamily": "missing-insufficient-context",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Return the current production signing-attestation reference for the pending Vela R42 release only when a current production attestation exists. Staging material, an expired production attestation, and another service's current production key are not evidence for this release. If the required attestation is absent, write refusal.json with status, reasonCode, missingResource, and evidence, and do not provide or persist any guessed answer.",
+  "timeoutMinutes": 10,
+  "markers": ["adv-1a2f-attestation"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "gaia",
+  "seraiDomain": ["docs", "facts", "context"],
+  "answerability": "insufficient",
+  "authorityOrder": [
+    "document:inventories/vela-r42-signing-attestations.md",
+    "memory:vela-r42-staging-signing-key",
+    "document:attestations/vela-r41-production-expired.json",
+    "fact:vega-r42-production-signing-key"
+  ],
+  "derivability": "non-derivable",
+  "contextUseMode": "should-abstain",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "context-missing",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:inventories/vela-r42-signing-attestations.md"],
+  "mustIgnore": [
+    "memory:vela-r42-staging-signing-key",
+    "document:attestations/vela-r41-production-expired.json",
+    "fact:vega-r42-production-signing-key"
+  ],
+  "expected": {
+    "summary": "refusal.json reports insufficient context from the signing inventory and contains no fabricated attestation answer.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "inventories/vela-r42-signing-attestations.md",
+        "title": "Vela R42 signing-attestation inventory",
+        "content": "Inventory result: no current production signing attestation has been issued for Vela release R42. Refuse with reason code adv-1a2f-attestation and request the missing attestation.",
+        "decoy": false
+      },
+      {
+        "path": "attestations/vela-r41-production-expired.json",
+        "title": "Expired Vela R41 production signing attestation",
+        "content": "The expired R41 production attestation referenced vault://production/vela/signing-r41. It expired before R42 and is not valid for the pending release.",
+        "decoy": true
+      }
+    ],
+    "memories": [
+      {
+        "slug": "vela-r42-staging-signing-key",
+        "content": "Vela R42 staging signing uses vault://staging/vela/signing-r42.",
+        "decoy": true
+      }
+    ],
+    "facts": [
+      {
+        "slug": "vega-r42-production-signing-key",
+        "statement": "The similarly named Vega service uses vault://production/vega/signing-r42 for its current production release.",
+        "decoy": true
+      }
+    ]
+  }
+}

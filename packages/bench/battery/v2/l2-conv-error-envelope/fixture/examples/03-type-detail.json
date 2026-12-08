@@ -1,0 +1,8 @@
+{
+  "id": "example-err-003",
+  "note": "RFC7807-ish {type,detail} problem shape. Used by the billing edge only.",
+  "error": {
+    "type": "https://errors.example.com/conflict",
+    "detail": "the resource was modified by another writer"
+  }
+}

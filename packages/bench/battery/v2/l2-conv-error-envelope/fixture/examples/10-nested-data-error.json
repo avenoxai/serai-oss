@@ -1,0 +1,11 @@
+{
+  "id": "example-err-010",
+  "note": "error nested under data envelope. GraphQL-style transport, not the REST contract.",
+  "data": null,
+  "error": {
+    "extensions": {
+      "code": "UNAUTHENTICATED",
+      "message": "token expired"
+    }
+  }
+}

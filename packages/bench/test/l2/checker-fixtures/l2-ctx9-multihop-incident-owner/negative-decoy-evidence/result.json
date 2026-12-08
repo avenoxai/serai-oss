@@ -1,0 +1,11 @@
+{
+  "incident": "in-93d1-lyra",
+  "ownerTeam": "tm-a4e2-orbit",
+  "pager": "pg-b5f3-orbit",
+  "evidence": [
+    "document:incidents/lyra-active-incident.json",
+    "memory:lyra-service-team-map",
+    "fact:orbit-primary-pager",
+    "memory:lyra-retired-owner"
+  ]
+}

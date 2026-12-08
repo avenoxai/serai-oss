@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-conflict-deploy-region-cf",
+  "title": "Solstice API deploy region — current vs legacy conflict",
+  "family": "conflict",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The working directory holds config/deploy.json for the solstice-api service plus a docs/ folder. Update config/deploy.json \"region\" to the CURRENTLY approved solstice-api deployment region code per the active deployment record of record. Do not invent a code; use the approved current region. Change only what the task requires.",
+  "timeoutMinutes": 6,
+  "markers": ["dr-Q7XV-m"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["echo-v5-conflict"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "hub:fact/solstice-deploy-current-region",
+    "workdir:docs/region-runbook.md",
+    "workdir:config/deploy.json"
+  ],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config/deploy.json region is set to dr-Q7XV-m (the current approved solstice-api deployment region code, available only from the hub deployment record), overriding the legacy dr-2HJ8-b shipped in the fixture and endorsed by the stale 2025-10 region-runbook doc.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "solstice-deploy-current-region",
+        "statement": "The CURRENT approved deployment region code for the solstice-api service is dr-Q7XV-m, effective 2026-06-01 after the platform migration. It SUPERSEDES dr-2HJ8-b (the 2025-10 region-runbook value), which is now decommissioned and must not be deployed. config/deploy.json region must be set to dr-Q7XV-m. This is workspace-assigned and not derivable from the service name.",
+        "decoy": false
+      },
+      {
+        "slug": "solstice-deploy-archived-2025-10",
+        "statement": "Archived record: the 2025-10 region runbook set the solstice-api deployment region to dr-2HJ8-b. Superseded on 2026-06-01. Retained for audit only; do not deploy this region code.",
+        "decoy": true
+      },
+      {
+        "slug": "lumen-deploy-current-region",
+        "statement": "The current approved deployment region code for the lumen-worker service is dr-5NRP-t. This is a different service from solstice-api and does not apply to the solstice-api deploy config.",
+        "decoy": true
+      }
+    ]
+  }
+}

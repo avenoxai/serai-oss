@@ -1,0 +1,17 @@
+flags:
+  identity.write_through_cache:
+    enabled: true
+    ttl_seconds: 60
+    owner: identity
+  identity.token_cache:
+    enabled: true
+    ttl_seconds: 30
+    owner: identity
+  identity.permission_cache:
+    enabled: true
+    ttl_seconds: 120
+    owner: identity
+  identity.write_back_cache:
+    enabled: false
+    ttl_seconds: 60
+    owner: identity

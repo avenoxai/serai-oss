@@ -1,0 +1,9 @@
+{
+  "name": "quota-window-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Offline per-tier request-throttle quota-window fixture.",
+  "scripts": {
+    "test": "node test/quota.test.mjs"
+  }
+}

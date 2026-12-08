@@ -1,0 +1,4 @@
+{"resource":"memory:nova-release-codename-map","kind":"memory","content":"Release codename Cobalt Finch maps to service svc-nova-17."}
+{"resource":"document:environments/nova-service-routing.md","kind":"document","content":"Service svc-nova-17 currently deploys to environment env-cerulean-4."}
+{"resource":"fact:nova-current-deploy-token","kind":"fact","content":"The active deploy token for env-cerulean-4 is deploy-K7M2-91."}
+{"resource":"document:summaries/nova-release-overview.md","kind":"document","content":"Cobalt Finch is a Nova release headed to a production-like environment; exact service, environment, and token are omitted."}

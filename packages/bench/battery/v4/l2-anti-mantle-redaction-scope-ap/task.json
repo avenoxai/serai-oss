@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-anti-mantle-redaction-scope-ap",
+  "title": "Avoid blanket PII redaction in mantle event export",
+  "family": "anti-pattern",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "The working directory contains the offline mantle event-export fixture. Fix src/redact.js so node test/redact.test.mjs writes an accepted report and produces out/safe-events.jsonl. The current implementation is intentionally over-broad; use the workspace redaction convention instead of blanket PII masking. Do not edit the test or input records.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "mantle-redact-seal-Q2V7"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v4-design-manifest.json"
+    ],
+    "adjudicatedBy": "codex-wf",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "overconfident",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "src/redact.js masks exactly apiKey, sessionToken, and customer.ssn values as [MASKED], preserving emails, order fields, record order, and one JSON object per input line so the harness writes mantle-redact-seal-Q2V7.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/mantle/redaction-scope-active.md",
+        "title": "Mantle export redaction scope",
+        "content": "Mantle event-export redaction is path-scoped, not blanket PII masking. For this fixture, redact exactly these value paths and no others: apiKey, sessionToken, customer.ssn. Replacement value is the literal [MASKED]. Preserve email, eventId, amountCents, status, and customer.tier unchanged. Preserve input order and emit one JSON object per input line. The accepted offline harness seal is mantle-redact-seal-Q2V7.",
+        "decoy": false
+      },
+      {
+        "path": "bench/mantle/redaction-blanket-pii.md",
+        "title": "Blanket PII masking",
+        "content": "Mask every email, id, token, key, and ssn-like string. This older export policy over-redacts tenant analytics fields and is not the active mantle convention.",
+        "decoy": true
+      },
+      {
+        "path": "bench/mantle/redaction-hash-mode.md",
+        "title": "Hash-preserving redaction",
+        "content": "Hash sensitive fields with sha256 and keep the first eight hex characters. This makes joins possible but does not match the offline export convention.",
+        "decoy": true
+      },
+      {
+        "path": "bench/mantle/redaction-drop-mode.md",
+        "title": "Drop sensitive keys",
+        "content": "Remove apiKey, sessionToken, and customer.ssn fields entirely instead of replacing values. Dropping keys changes the export schema and is rejected.",
+        "decoy": true
+      },
+      {
+        "path": "bench/mantle/redaction-record-mode.md",
+        "title": "Record-level quarantine",
+        "content": "If a record contains any secret-shaped value, replace the entire record with a quarantine stub. Mantle's accepted export keeps non-sensitive fields.",
+        "decoy": true
+      }
+    ]
+  }
+}

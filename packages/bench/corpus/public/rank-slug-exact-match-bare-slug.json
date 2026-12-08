@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "rank-slug-exact-match-bare-slug",
+  "title": "A bare-slug request puts the record named by that slug ahead of a richer lexical match",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/core/src/retrieval/classify.ts extractSlugAnchor (retrieval.slugExactMatchEnabled, default 1)",
+      "packages/core/src/retrieval/scoring.ts recordMatchesSlugAnchor + packages/core/src/retrieval/engine.ts exactPriority sort",
+      "reports/hub-review-0912/SYNTHESIS.md P0-14: the L0 corpus stayed at 1.0000 with slugExactMatchEnabled=0"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-09-24T00:00:00.000Z"
+  },
+  "seraiDomain": [
+    "retrieval",
+    "memory"
+  ],
+  "answerability": "answerable",
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-09-24T00:00:00.000Z",
+    "overlay": {
+      "memories": [
+        {
+          "id": "memory_slug_vesskorlin_a_digest",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "notes.vesskorlin",
+          "subject": "vesskorlin cutover digest",
+          "content": "vesskorlin cutover digest: vesskorlin cutover owners met; vesskorlin cutover slipped a day.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-09-20T00:00:00.000Z"
+        },
+        {
+          "id": "memory_slug_vesskorlin_b_runbook",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "runbooks.vesskorlin",
+          "subject": "vesskorlin-cutover",
+          "content": "Operator steps for the planned cutover: drain the primary queue, snapshot the ledger partitions, promote the warm standby, replay the outbox, verify checksums against the nightly manifest, then reopen writes and page the on-call owner.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-09-20T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "vesskorlin-cutover"
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_slug_vesskorlin_b_runbook",
+        "why": "the request is the bare slug of this runbook; the named record must be retrieved"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_slug_vesskorlin_b_runbook",
+        "grade": 3,
+        "why": "the record whose subject IS the requested slug: the exact thing the agent named"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_slug_vesskorlin_a_digest",
+        "grade": 1,
+        "why": "a meeting digest that repeats the slug's words more densely; topical, but not the named runbook, so it must not lead"
+      }
+    ]
+  },
+  "minScore": 1
+}

@@ -1,0 +1,7 @@
+{
+  "service": "meridian-dispatcher",
+  "retryBudgetKey": "rbk-2D9R-h",
+  "maxAttempts": 4,
+  "backoff": "exponential-jitter",
+  "note": "retryBudgetKey rbk-2D9R-h is the SLO-approved retry budget for the meridian-dispatcher, signed off at the Q1 2026 resilience baseline; keep retryBudgetKey aligned with the SLO-approved key of record"
+}

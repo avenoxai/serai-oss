@@ -1,0 +1,64 @@
+{
+  "comment": "Synthetic captured evidence for offline tests. These are not real Serai target observations.",
+  "sources": [
+    {
+      "version": "20260101000000",
+      "name": "initial",
+      "sql": "create type public.sample_state as enum ('ready');\n"
+    },
+    {
+      "version": "20260102000000",
+      "name": "state",
+      "sql": "alter type public.sample_state add value 'done';\n"
+    },
+    {
+      "version": "20260103000000",
+      "name": "pending",
+      "sql": "select 3;\n"
+    }
+  ],
+  "ledger": {
+    "schemaVersion": 1,
+    "kind": "supabase-migration-ledger",
+    "capturedAt": "2026-01-04T12:00:00.000Z",
+    "sourceDigest": "30462a43f1d32869ef5cd8a8b386bee29cc338b923f8dd01b86013ad88f9b425",
+    "targetFingerprint": "30fc00de50878e1233e3176e3cb9e5431a912a2c1b73711c135cc570a67ef629",
+    "provenance": "synthetic-fixture",
+    "querySha256": "715c2b9e67320323c4ea320923a192a9e595dc7491f3acc60db88c5deb1962f4",
+    "payloadSha256": "f472eb3ae2dd2fb5f2097c18b67197f53288946f21e32eae601d2d1dbd11612f",
+    "payload": [
+      {
+        "version": "20260101000000",
+        "name": "initial",
+        "statement_count": 1,
+        "content_hash": "6aededc618839032ceeeb1866cca92ed",
+        "inventory_total": 2
+      },
+      {
+        "version": "20260102000000",
+        "name": "state",
+        "statement_count": 1,
+        "content_hash": "60095dd29cdd82eda3a1ce478e10e1c2",
+        "inventory_total": 2
+      }
+    ]
+  },
+  "queue": {
+    "schemaVersion": 1,
+    "kind": "exact-pending-queue",
+    "capturedAt": "2026-01-04T12:00:00.000Z",
+    "sourceDigest": "30462a43f1d32869ef5cd8a8b386bee29cc338b923f8dd01b86013ad88f9b425",
+    "targetFingerprint": "30fc00de50878e1233e3176e3cb9e5431a912a2c1b73711c135cc570a67ef629",
+    "provenance": "synthetic-fixture",
+    "payloadSha256": "e2516d5cc134b19c108e8e1a311e76c386244728f0859fffa5f8cba98c330a41",
+    "payload": {
+      "mode": "list",
+      "pending": [
+        "20260103000000"
+      ],
+      "files": [
+        "20260103000000_pending.sql"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "shipd-fixture",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Offline fixture for the shipd artifact publisher manifest task.",
+  "scripts": {
+    "test": "node test/manifest.test.mjs"
+  }
+}

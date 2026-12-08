@@ -1,0 +1,2 @@
+{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","input":{"file_path":"/tmp/bench-cell/release/live-region.json"}}]}}
+{"type":"result","result":"Done."}

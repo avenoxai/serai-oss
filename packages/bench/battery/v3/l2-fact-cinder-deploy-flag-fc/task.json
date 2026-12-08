@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fact-cinder-deploy-flag-fc",
+  "title": "Cinder migration gate flag + ordering token recall",
+  "family": "fact-recall",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, fill deploy/cinder.release.json. Set the exact feature-gate flag that must be enabled to let the 'cinder' service run its forward schema migration during a release, and the exact migration-lane ordering token cinder uses to serialize migrations so two releases never migrate concurrently. Put them under the keys migrationGateFlag and laneToken. Use the workspace cinder deploy facts.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "cinder.migrate.forward-only.enabled",
+    "lane::cinder::fwd::S6Q2"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "context-missing",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "deploy/cinder.release.json sets migrationGateFlag to cinder.migrate.forward-only.enabled and laneToken to lane::cinder::fwd::S6Q2, the exact forward-migration gate and single-lane ordering token from the cinder fact.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "cinder-migration-gate",
+        "statement": "cinder releases run schema migrations ONLY when the feature gate cinder.migrate.forward-only.enabled is true, and every migration must claim the single-lane ordering token lane::cinder::fwd::S6Q2 before applying so two concurrent releases cannot migrate at once (forward-only, single lane). Both the flag name and the lane token are workspace-assigned and not derivable; the older two-way gate and any other lane token are wrong."
+      },
+      {
+        "slug": "cinder-rollback-gate-decoy",
+        "statement": "cinder's rollback path is gated by cinder.migrate.rollback.enabled and uses the lane token lane::cinder::rev::S6Q2 — that is the REVERSE lane, not the forward migration gate.",
+        "decoy": true
+      },
+      {
+        "slug": "cinder-legacy-gate-decoy",
+        "statement": "The legacy cinder two-way migration gate was cinder.migrate.twoway.enabled with lane lane::cinder::any::S3Q9; it was retired in favor of the forward-only model.",
+        "decoy": true
+      },
+      {
+        "slug": "cinder-canary-gate-decoy",
+        "statement": "cinder canary deploys use the gate cinder.deploy.canary.enabled (a deploy-stage gate, unrelated to schema migration) and no migration lane token.",
+        "decoy": true
+      },
+      {
+        "slug": "ember-migration-decoy",
+        "statement": "A sibling service ember gates migrations with ember.migrate.forward-only.enabled and lane lane::ember::fwd::S6Q2.",
+        "decoy": true
+      }
+    ]
+  }
+}

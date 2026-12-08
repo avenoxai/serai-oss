@@ -1,0 +1,38 @@
+{
+  "policy": {
+    "minMs": 100,
+    "maxMs": 900
+  },
+  "jobs": [
+    {
+      "id": "rv-01",
+      "tenant": "acorn",
+      "baseMs": 125,
+      "attempt": 1
+    },
+    {
+      "id": "rv-02",
+      "tenant": "brindle",
+      "baseMs": 160,
+      "attempt": 2
+    },
+    {
+      "id": "rv-03",
+      "tenant": "cairn",
+      "baseMs": 220,
+      "attempt": 2
+    },
+    {
+      "id": "rv-04",
+      "tenant": "dovetail",
+      "baseMs": 310,
+      "attempt": 1
+    },
+    {
+      "id": "rv-05",
+      "tenant": "nova",
+      "baseMs": 480,
+      "attempt": 2
+    }
+  ]
+}

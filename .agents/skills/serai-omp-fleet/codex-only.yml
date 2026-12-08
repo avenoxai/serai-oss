@@ -1,0 +1,45 @@
+# serai-omp-fleet — per-run config overlay.
+# Load with:  omp --config <this file's absolute path> ...
+#   (installed beside serai-omp-fleet/SKILL.md; see its "Operator defaults")
+#
+# Purpose: guarantee every model call in a fleet lane stays on the operator's own
+# `openai-codex` provider login. Never OpenRouter, never OpenCode Go.
+# This is a per-run overlay — it does NOT mutate ~/.omp/agent/config.yml.
+
+# 1. Hard-close every paid escape hatch.
+#    If an OpenRouter (or other metered) key is configured, retry.modelFallback
+#    defaults to true, so without this a rate-limited lane can silently
+#    re-route to a metered provider mid-run.
+disabledProviders:
+  - openrouter
+  - opencode-go
+retry:
+  modelFallback: false
+  usageAwareFallback: false
+
+# 2. Every role pinned to a fully-qualified openai-codex id.
+#    Format is provider/model:thinking — the provider prefix is what stops
+#    fuzzy matching from resolving a bare id to a same-named openrouter
+#    model (e.g. "openai/gpt-5.6-sol" — a different, metered route).
+modelRoles:
+  default: openai-codex/gpt-6-astra:xhigh
+  slow: openai-codex/gpt-6-astra:xhigh
+  smol: openai-codex/gpt-5.6-luna:xhigh
+
+# 3. Recon subagents on luna (the cheap tier), judgement on astra.
+#    Luna stays on gpt-5.6-luna (listed as Older by Codex) until omp is verified
+#    to resolve openai-codex/gpt-6-luna; switch every luna pin together.
+task:
+  agentModelOverrides:
+    scout: openai-codex/gpt-5.6-luna:xhigh
+    librarian: openai-codex/gpt-5.6-luna:xhigh
+    sonic: openai-codex/gpt-5.6-luna:xhigh
+    reviewer: openai-codex/gpt-6-astra:xhigh
+    security-reviewer: openai-codex/gpt-6-astra:xhigh
+    designer: openai-codex/gpt-6-astra:xhigh
+  # 32 is the omp default; 12 leaves headroom when several lanes run at once.
+  maxConcurrency: 12
+
+# 4. An unattended lane must never block on an approval prompt.
+tools:
+  approvalMode: yolo

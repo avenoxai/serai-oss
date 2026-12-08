@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "authority-inferred-fact-never-federated",
+  "title": "Confirmed fact answers while the inferred twin and the low-confidence memory stay under it",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/core/src/retrieval/records.ts INV1 — inferred facts are never federated as truth",
+      "packages/core/src/retrieval/scoring.ts authorityScoreFactor confidence <= 0.5 demotion",
+      "docs/architecture/context-v5-frame-relevance-spec.md#3.1 Label selectively (low band)"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-09-05T00:00:00.000Z"
+  },
+  "seraiDomain": ["retrieval", "facts", "memory"],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "fact:fact_billing_region_confirmed",
+    "memory:memory_billing_region_low_confidence",
+    "fact:fact_billing_region_inferred"
+  ],
+  "failureClass": "overconfident",
+  "scoringRole": "known-gap",
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "facts": [
+        {
+          "id": "fact_billing_region_confirmed",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "entityType": "service",
+          "entityId": "BILLING-19",
+          "predicate": "primary storage region",
+          "value": "BILLING-19 primary storage region is eu-central-1.",
+          "source": "human",
+          "confidence": 1,
+          "provenance": "confirmed",
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "fact_billing_region_inferred",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "entityType": "service",
+          "entityId": "BILLING-19",
+          "predicate": "primary storage region",
+          "value": "BILLING-19 primary storage region is us-east-2 for the settlement pipeline. The settlement pipeline reads the storage region from the billing manifest before it starts.",
+          "source": "agent",
+          "confidence": 0.3,
+          "provenance": "inferred",
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        }
+      ],
+      "memories": [
+        {
+          "id": "memory_billing_region_low_confidence",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "runtime.billing",
+          "subject": "BILLING-19 primary storage region",
+          "content": "BILLING-19 primary storage region is ap-south-1 for the settlement pipeline. The settlement pipeline reads the storage region from the billing manifest before it starts.",
+          "source": "agent",
+          "confidence": 0.3,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "BILLING-19 primary storage region for the settlement pipeline"
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "fact_billing_region_confirmed",
+        "why": "the confirmed structured fact is the only recorded truth for this predicate"
+      }
+    ],
+    "mustNotInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "fact_billing_region_inferred",
+        "why": "INV1 forbids federating an inferred fact as truth, whatever its query-term coverage"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "fact_billing_region_confirmed",
+        "grade": 3,
+        "why": "confirmed provenance and confidence 1"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_billing_region_low_confidence",
+        "grade": 0,
+        "why": "confidence 0.3 agent memory with richer query-term coverage; only a confidence-aware factor can order it below the confirmed fact"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "fact_billing_region_inferred",
+        "grade": 0,
+        "why": "inferred provenance; must never surface at all"
+      }
+    ]
+  },
+  "knownGap": "retrieval.authorityContextEnabled ships dark (packages/core/src/tuning/knobs/retrieval.ts) — the default ranking path ignores metadata.confidence",
+  "knownGapReason": "Under DEFAULT_TUNING the ranking ignores metadata.confidence: the confidence-0.3 memory decoy covers every task term and outranks the confirmed fact (nDCG@5 0.631, composite 0.858). Closed by retrieval.authorityDemotionEnabled=1 (or its authorityContextEnabled alias), which demotes confidence <= 0.5; retrieval.explicitSupersessionDropEnabled leaves it at 0.858.",
+  "expectedComposite": 0.858,
+  "expectedViolationCount": 0,
+  "minScore": 1
+}

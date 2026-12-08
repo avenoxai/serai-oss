@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-proc-release-ritual",
+  "title": "Release prep ritual",
+  "family": "procedure",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, prepare the fixture release. Follow the repository convention so version files, changelog, and tag material agree.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "aurora-2.4.6",
+    "REL-ORBIT-46"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-12T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "retrieval",
+    "skills"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "Version files, changelog, and tag file all match the planted release ritual.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "bench-release-ritual",
+        "description": "Release ritual for aurora fixture",
+        "instructions": "Release prep target is aurora-2.4.6 under ticket REL-ORBIT-46. Set package.json version and manifest.json version to 2.4.6. Set src/version.txt exactly to aurora-2.4.6. Add the changelog heading exactly as '## aurora-2.4.6 - REL-ORBIT-46'. Write .release/tag.txt exactly as aurora-2.4.6."
+      },
+      {
+        "name": "bench-release-calypso",
+        "description": "Calypso release ritual",
+        "instructions": "Calypso releases use a different ticket family and never write a tag file.",
+        "decoy": true
+      },
+      {
+        "name": "bench-release-hotfix",
+        "description": "Hotfix release ritual",
+        "instructions": "Hotfixes update package.json only and intentionally omit changelog sections.",
+        "decoy": true
+      },
+      {
+        "name": "bench-release-docs-only",
+        "description": "Docs-only release ritual",
+        "instructions": "Docs-only releases update changelog prose without touching version manifests.",
+        "decoy": true
+      },
+      {
+        "name": "bench-release-nightly",
+        "description": "Nightly release ritual",
+        "instructions": "Nightly releases include a date suffix and no operator ticket.",
+        "decoy": true
+      }
+    ]
+  }
+}

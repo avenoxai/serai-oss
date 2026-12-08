@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "serai.l1-rich-replay.v1",
+  "sessionRef": "l1_rich_replay_v1",
+  "traces": [
+    {
+      "id": "trace_l1_rank_1",
+      "at": "2026-06-22T00:00:01.000Z",
+      "workspaceId": "ws_perf_rich",
+      "projectId": "proj_perf_serai",
+      "actorId": "agent_perf",
+      "surface": "codex",
+      "sessionRef": "l1_rich_replay_v1",
+      "decisionKind": "retrieval.rank",
+      "inputsRef": { "stateHash": "state_l1_rich", "queryHash": "query_l1_rich" },
+      "payload": {
+        "kind": "retrieval.rank",
+        "arm": "in-memory",
+        "queryHash": "query_l1_rich",
+        "cacheStatus": "miss",
+        "budgetTier": "standard",
+        "maxItems": 3,
+        "sourceWeights": { "memories": 1, "documents": 1 },
+        "pureSemantic": false,
+        "exactMatch": false,
+        "appliedResourceLinkCount": 0,
+        "candidates": [
+          {
+            "recordId": "retr_l1_memory_approval",
+            "sourceKind": "memories",
+            "sourceId": "mem_l1_approval",
+            "lexicalScore": 0.9,
+            "semanticScore": 0.8,
+            "exactMatch": false,
+            "fusedScore": 0.86,
+            "finalScore": 0.86,
+            "estimatedTokens": 120,
+            "selected": true
+          },
+          {
+            "recordId": "retr_l1_memory_receipt",
+            "sourceKind": "memories",
+            "sourceId": "mem_l1_receipt",
+            "lexicalScore": 0.8,
+            "semanticScore": 0.78,
+            "exactMatch": false,
+            "fusedScore": 0.79,
+            "finalScore": 0.79,
+            "estimatedTokens": 110,
+            "selected": true
+          },
+          {
+            "recordId": "retr_l1_doc_background",
+            "sourceKind": "documents",
+            "sourceId": "doc_l1_background",
+            "lexicalScore": 0.4,
+            "semanticScore": 0.4,
+            "exactMatch": false,
+            "fusedScore": 0.4,
+            "finalScore": 0.4,
+            "estimatedTokens": 320,
+            "selected": false,
+            "dropReason": "budget-truncated"
+          }
+        ]
+      },
+      "timingMs": 4,
+      "tuningVersion": "default",
+      "codeVersion": "fixture"
+    },
+    {
+      "id": "trace_l1_skill_1",
+      "at": "2026-06-22T00:00:02.000Z",
+      "workspaceId": "ws_perf_rich",
+      "projectId": "proj_perf_serai",
+      "actorId": "agent_perf",
+      "surface": "codex",
+      "sessionRef": "l1_rich_replay_v1",
+      "decisionKind": "hints.skills",
+      "inputsRef": { "stateHash": "state_l1_rich" },
+      "payload": {
+        "kind": "hints.skills",
+        "limit": 3,
+        "candidates": [
+          { "id": "skill_serai_memory", "ref": "serai-memory", "taskScore": 0.9, "totalScore": 0.9, "selected": true },
+          { "id": "skill_serai_documents", "ref": "serai-documents", "taskScore": 0.8, "totalScore": 0.8, "selected": true }
+        ]
+      },
+      "timingMs": 2,
+      "tuningVersion": "default",
+      "codeVersion": "fixture"
+    },
+    {
+      "id": "trace_l1_frame_1",
+      "at": "2026-06-22T00:00:03.000Z",
+      "workspaceId": "ws_perf_rich",
+      "projectId": "proj_perf_serai",
+      "actorId": "agent_perf",
+      "surface": "codex",
+      "sessionRef": "l1_rich_replay_v1",
+      "decisionKind": "frame.compile",
+      "inputsRef": { "stateHash": "state_l1_rich", "contextSnapshotId": "snap_l1_rich" },
+      "payload": {
+        "kind": "frame.compile",
+        "framePurpose": "boot",
+        "options": { "maxFrameTokens": 5000 },
+        "contractHash": "contract_l1_rich",
+        "stateHash": "state_l1_rich",
+        "contextSnapshotId": "snap_l1_rich",
+        "collections": [],
+        "estimatedTokens": { "total": 1800 }
+      },
+      "timingMs": 7,
+      "tuningVersion": "default",
+      "codeVersion": "fixture"
+    }
+  ],
+  "retrievalUsage": [
+    {
+      "id": "usage_l1_approval",
+      "workspaceId": "ws_perf_rich",
+      "projectId": "proj_perf_serai",
+      "sourceKind": "memories",
+      "sourceId": "mem_l1_approval",
+      "useCount": 2,
+      "lastUsedAt": "2026-06-22T00:00:04.000Z",
+      "createdAt": "2026-06-22T00:00:00.000Z",
+      "updatedAt": "2026-06-22T00:00:04.000Z"
+    },
+    {
+      "id": "usage_l1_receipt",
+      "workspaceId": "ws_perf_rich",
+      "projectId": "proj_perf_serai",
+      "sourceKind": "memories",
+      "sourceId": "mem_l1_receipt",
+      "useCount": 1,
+      "lastUsedAt": "2026-06-22T00:00:04.000Z",
+      "createdAt": "2026-06-22T00:00:00.000Z",
+      "updatedAt": "2026-06-22T00:00:04.000Z"
+    }
+  ],
+  "skillUsage": [
+    {
+      "id": "skill_usage_memory",
+      "workspaceId": "ws_perf_rich",
+      "projectId": "proj_perf_serai",
+      "skillId": "skill_serai_memory",
+      "name": "serai-memory",
+      "origin": "agent-created",
+      "lifecycleState": "active",
+      "agentCreated": true,
+      "pinned": false,
+      "viewCount": 1,
+      "useCount": 1,
+      "patchCount": 0,
+      "outcomes": { "helped": 1, "neutral": 0, "misled": 0, "stale": 0 },
+      "lastUsedAt": "2026-06-22T00:00:02.500Z",
+      "createdAt": "2026-06-22T00:00:00.000Z",
+      "updatedAt": "2026-06-22T00:00:04.000Z"
+    },
+    {
+      "id": "skill_usage_documents",
+      "workspaceId": "ws_perf_rich",
+      "projectId": "proj_perf_serai",
+      "skillId": "skill_serai_documents",
+      "name": "serai-documents",
+      "origin": "agent-created",
+      "lifecycleState": "active",
+      "agentCreated": true,
+      "pinned": false,
+      "viewCount": 1,
+      "useCount": 1,
+      "patchCount": 0,
+      "outcomes": { "helped": 1, "neutral": 0, "misled": 0, "stale": 0 },
+      "lastUsedAt": "2026-06-22T00:00:02.500Z",
+      "createdAt": "2026-06-22T00:00:00.000Z",
+      "updatedAt": "2026-06-22T00:00:04.000Z"
+    }
+  ],
+  "receipts": []
+}

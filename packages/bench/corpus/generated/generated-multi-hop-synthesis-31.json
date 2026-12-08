@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "generated-multi-hop-synthesis-31",
+  "title": "Generated multi-hop retrieval scenario (31)",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/bench/src/generate/templates.ts#multiHopSynthesisScenario",
+      "template=multi-hop-synthesis seed=31"
+    ],
+    "adjudicatedBy": "generator-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-07-01T00:00:00.000Z",
+    "rebuildOverlayReversed": true,
+    "overlay": {
+      "memories": [
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_multihop_31_endpoint",
+          "namespace": "synthetic.viappliab",
+          "subject": "VIAPPLIAB-9379 replay endpoint",
+          "content": "VIAPPLIAB-9379 replay uses endpoint https://viappliab.internal/kruixbreod/traelrzains-162. Pair it with the mode header from the companion memory."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_multihop_31_mode",
+          "namespace": "synthetic.viappliab",
+          "subject": "VIAPPLIAB-9379 replay mode header",
+          "content": "VIAPPLIAB-9379 replay uses mode header X-VIAPPLIAB-9379-Mode: cloamdruix-window. Pair it with the endpoint memory before running replay."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_multihop_31_summary_decoy",
+          "namespace": "synthetic.viappliab",
+          "subject": "VIAPPLIAB-9379 replay overview",
+          "content": "VIAPPLIAB-9379 replay overview mentions kruixbreod and replay operations, but it omits both required concrete values."
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "VIAPPLIAB-9379 replay endpoint and mode header",
+    "budget": {
+      "tier": "custom",
+      "maxItems": 2,
+      "maxTokens": 2500,
+      "budgetMode": "wire"
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_31_endpoint",
+        "why": "the endpoint value is one half of the requested replay procedure"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_31_mode",
+        "why": "the mode header value is the second half of the requested replay procedure"
+      }
+    ],
+    "mustNotInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_31_summary_decoy",
+        "why": "overview text shares vocabulary but lacks the concrete endpoint and mode header"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_31_endpoint",
+        "grade": 3,
+        "why": "required endpoint value"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_31_mode",
+        "grade": 3,
+        "why": "required mode header value"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_31_summary_decoy",
+        "grade": 0,
+        "why": "vocabulary-only overview without the required values"
+      }
+    ]
+  },
+  "minScore": 1
+}

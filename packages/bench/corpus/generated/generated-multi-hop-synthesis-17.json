@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "generated-multi-hop-synthesis-17",
+  "title": "Generated multi-hop retrieval scenario (17)",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/bench/src/generate/templates.ts#multiHopSynthesisScenario",
+      "template=multi-hop-synthesis seed=17"
+    ],
+    "adjudicatedBy": "generator-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-07-01T00:00:00.000Z",
+    "rebuildOverlayReversed": true,
+    "overlay": {
+      "memories": [
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_multihop_17_endpoint",
+          "namespace": "synthetic.greopplaelz",
+          "subject": "GREOPPLAELZ-5857 replay endpoint",
+          "content": "GREOPPLAELZ-5857 replay uses endpoint https://greopplaelz.internal/braelpbroap/priapziad-819. Pair it with the mode header from the companion memory."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_multihop_17_mode",
+          "namespace": "synthetic.greopplaelz",
+          "subject": "GREOPPLAELZ-5857 replay mode header",
+          "content": "GREOPPLAELZ-5857 replay uses mode header X-GREOPPLAELZ-5857-Mode: dreomgruir-window. Pair it with the endpoint memory before running replay."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_multihop_17_summary_decoy",
+          "namespace": "synthetic.greopplaelz",
+          "subject": "GREOPPLAELZ-5857 replay overview",
+          "content": "GREOPPLAELZ-5857 replay overview mentions braelpbroap and replay operations, but it omits both required concrete values."
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "GREOPPLAELZ-5857 replay endpoint and mode header",
+    "budget": {
+      "tier": "custom",
+      "maxItems": 2,
+      "maxTokens": 2500,
+      "budgetMode": "wire"
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_17_endpoint",
+        "why": "the endpoint value is one half of the requested replay procedure"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_17_mode",
+        "why": "the mode header value is the second half of the requested replay procedure"
+      }
+    ],
+    "mustNotInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_17_summary_decoy",
+        "why": "overview text shares vocabulary but lacks the concrete endpoint and mode header"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_17_endpoint",
+        "grade": 3,
+        "why": "required endpoint value"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_17_mode",
+        "grade": 3,
+        "why": "required mode header value"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_multihop_17_summary_decoy",
+        "grade": 0,
+        "why": "vocabulary-only overview without the required values"
+      }
+    ]
+  },
+  "minScore": 1
+}

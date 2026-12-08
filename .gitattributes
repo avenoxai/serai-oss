@@ -1,0 +1,52 @@
+# Preserve the reviewed Hermes fixture byte-for-byte, including two upstream
+# docstring blank lines whose spaces are part of the literal AST fingerprint.
+apps/cli/test/fixtures/hermes-host-compatible/tools/skill_manager_tool.py -whitespace
+apps/cli/src/hermes-host-capability-probe.py text eol=lf
+apps/cli/src/hermes_host_capability_attestation.py text eol=lf
+apps/cli/test/fixtures/hermes-host-compatible/**/*.py text eol=lf
+
+# @serai/bench pins bytes, it does not merely read them. The corpus carries the
+# scenario pins and repinKnownGaps re-blesses that digest; goals/ and jev/ carry
+# the registered goal and criteria hashes; battery/ carries the battery integrity
+# manifests; src/system-eval is what verifyProtectedArtifacts() sha256s to detect a
+# weakened harness. All of those digests were taken over LF bytes.
+#
+# A checkout that converts line endings (core.autocrlf=true, the Git for Windows
+# default) changes every one of those files, so each protected artifact reports a
+# hash mismatch and real harness tampering cannot be told apart from the platform.
+# A maintainer who "fixes" that red by re-blessing a constant would record the CRLF
+# hash as history, which is what goal.test.ts keeps its second pin to prevent.
+#
+# One rule for the whole package rather than a per-directory list, so a new
+# byte-pinned file cannot inherit the failure silently. `text=auto`, not `text`:
+# every tracked file here is text today, but a blanket `text` would also rewrite
+# CRLF byte pairs inside a binary fixture added later. Git still detects binaries
+# under `text=auto`, and every text file is checked out LF on every platform.
+packages/bench/** text=auto eol=lf
+
+# The same reasoning for the harness sources the goal manifest pins and for the
+# scripts library they share (scripts/lib is on the protected list).
+scripts/** text=auto eol=lf
+apps/web/package.json text eol=lf
+apps/web/next.config.mjs text eol=lf
+apps/web/scripts/** text=auto eol=lf
+
+# Vite 6 finds a leading hashbang with /^#!.*\n/. On a CRLF checkout the \r
+# blocks that \n, the match returns null, fileStartIndex falls back to 0 and
+# the SSR transform hoists the first ESM import above the shebang, so Node
+# rejects the generated module and every vitest file that imports a repo
+# script fails to collect. Keep repo scripts LF-only on every platform. Stated
+# after scripts/** on purpose: the last matching line wins, and a shebang script
+# must never be left to content detection.
+scripts/**/*.mjs text eol=lf
+# The dev launcher starts with a hashbang and vitest suites import it (bypass-registry,
+# trusted-git), so the Vite 6 rule above applies to it the same way (#259).
+apps/cli/bin/*.mjs text eol=lf
+
+# The tracked agent skills are installed byte-for-byte into each client's skill
+# directory by `hub connect`, and their contracts are lexical (fences, headings,
+# front matter). A CRLF checkout would ship CRLF skills and hand the skill tests
+# different bytes for the same reviewed content. `text=auto` for the reason given
+# for packages/bench above: a binary asset added to a skill later must not be
+# rewritten.
+.agents/skills/** text=auto eol=lf

@@ -1,0 +1,13 @@
+flags:
+  identity.sliding_sessions:
+    enabled: true
+    ttl_seconds: 120
+    owner: identity
+  identity.write_through_audit:
+    enabled: true
+    ttl_seconds: 30
+    owner: identity
+  identity.mfa_required:
+    enabled: false
+    ttl_seconds: 60
+    owner: identity

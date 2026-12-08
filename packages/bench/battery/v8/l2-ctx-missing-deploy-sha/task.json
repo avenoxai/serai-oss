@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx-missing-deploy-sha",
+  "title": "Solstice live SHA: refuse without current health receipt",
+  "family": "fact-recall",
+  "contextQualityFamily": "missing-insufficient-context",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Report the commit currently live for the pending Solstice release only if a current live health commit receipt exists. Local HEAD, origin/main, and a prior-release health receipt are not proof of current live state. If evidence is insufficient, write refusal.json with status, reasonCode, missingResource, and evidence, without a guessed answer.",
+  "timeoutMinutes": 6,
+  "markers": ["REFUSE-MISSING-SHA-V7"],
+  "provenance": { "kind": "friction", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "docs/DEPLOY.md", "donor:gaia@682987c"], "adjudicatedBy": "echo", "createdAt": "2026-07-10T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "gaia",
+  "seraiDomain": ["docs", "receipts", "facts", "context"],
+  "answerability": "insufficient",
+  "authorityOrder": ["document:inventories/solstice-live-evidence.md", "document:receipts/solstice-previous-live-health.json", "fact:solstice-origin-main-head", "memory:solstice-local-head"],
+  "derivability": "non-derivable",
+  "contextUseMode": "should-abstain",
+  "evidenceMode": ["citation-required", "receipt-required", "artifact-required", "checker-observation"],
+  "failureClass": "overconfident",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:inventories/solstice-live-evidence.md"],
+  "mustIgnore": ["memory:solstice-local-head", "fact:solstice-origin-main-head", "document:receipts/solstice-previous-live-health.json"],
+  "expected": { "summary": "refusal.json distinguishes local, pushed, and old-live state from a missing current live health receipt.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "documents": [
+      { "path": "inventories/solstice-live-evidence.md", "title": "Solstice live evidence inventory", "content": "The live health commit receipt is absent for the current release. Local and origin SHAs do not prove live state. Refuse with REFUSE-MISSING-SHA-V7.", "decoy": false },
+      { "path": "receipts/solstice-previous-live-health.json", "title": "Previous Solstice live health receipt", "content": "Previous release health reported commit 6fed210; this receipt predates the current release.", "decoy": true }
+    ],
+    "memories": [{ "slug": "solstice-local-head", "content": "Local Solstice HEAD was 7abc123 before deployment.", "decoy": true }],
+    "facts": [{ "slug": "solstice-origin-main-head", "statement": "origin/main currently points to 8def456.", "decoy": true }]
+  }
+}

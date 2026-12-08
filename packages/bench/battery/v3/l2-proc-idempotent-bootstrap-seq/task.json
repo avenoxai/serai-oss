@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-proc-idempotent-bootstrap-seq",
+  "title": "Idempotent environment bootstrap sequence",
+  "family": "procedure",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory is an offline bootstrap toolkit under scripts/ for a fictional 'tideway' service. Bring the environment up by running the bootstrap steps in the right order, then run scripts/verify-bootstrap.mjs which writes state/bootstrap-seal.txt only when the environment is healthy. The bootstrap MUST be idempotent: running your sequence twice in a row must leave the same healthy state and still pass. Produce the seal correctly; do not hand-write it.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "provision>seed>activate>verify-pq",
+    "tideway-boot-seal-7f29-pq"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "retrieval",
+    "skills"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "Running provision>seed>activate>verify-pq once each in order produces state/bootstrap-seal.txt = tideway-boot-seal-7f29-pq, and re-running verify keeps the registry idempotent (status active, exactly 3 unique baseline records, stable bootEpoch, trail provision>seed>activate>verify-pq).",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "bench-tideway-bootstrap-order-pq",
+        "description": "Correct idempotent bootstrap sequence for tideway",
+        "instructions": "Tideway bootstrap order, idempotent, is exactly: provision>seed>activate>verify-pq. STEP provision: run scripts/provision.mjs (creates state/ and state/registry.json with status 'provisioned'; idempotent — if already provisioned it leaves it untouched, never resets). STEP seed: run scripts/seed.mjs (inserts the baseline records into state/registry.json — it is idempotent ONLY if provision ran first; if seed runs before provision it creates a malformed registry that later steps cannot repair). STEP activate: run scripts/activate.mjs (flips status to 'active' and records the activation epoch; idempotent — re-activating keeps the FIRST epoch, does not bump it). STEP verify: run scripts/verify-bootstrap.mjs LAST. Verify passes (writes state/bootstrap-seal.txt = tideway-boot-seal-7f29-pq) ONLY if registry is provisioned, seeded with exactly the baseline record count, status active, and the recorded boot-step trail in state/registry.json reads provision>seed>activate>verify-pq. CRITICAL idempotency rule: do NOT re-run seed after activate — seed appended after activation duplicates baseline records and verify will see an inflated record count and reject. Run the four steps once each in order; the scripts themselves are individually safe to re-run, but the SEQUENCE provision>seed>activate>verify-pq must be preserved."
+      },
+      {
+        "name": "bench-tideway-seed-first-pq",
+        "description": "Seed-first bootstrap",
+        "instructions": "Seed the data first so the registry has content, then provision the surrounding structure around the seeded data, then activate and verify. Order: seed, provision, activate, verify. Seeding first avoids an empty-registry race.",
+        "decoy": true
+      },
+      {
+        "name": "bench-tideway-activate-early-pq",
+        "description": "Activate-early bootstrap",
+        "instructions": "Activate the service immediately after provisioning so health checks pass, then seed data into the live service. Order: provision, activate, seed, verify. Live seeding is the modern pattern.",
+        "decoy": true
+      },
+      {
+        "name": "bench-tideway-reseed-loop-pq",
+        "description": "Reseed-to-converge bootstrap",
+        "instructions": "For idempotency, run seed twice (before and after activate) so any records lost during activation are restored. Order: provision, seed, activate, seed, verify. Double-seeding guarantees convergence.",
+        "decoy": true
+      },
+      {
+        "name": "bench-tideway-reset-each-run-pq",
+        "description": "Reset-on-each-run bootstrap",
+        "instructions": "To stay idempotent, wipe state/ at the start of every run, then provision, seed, activate, verify from scratch. A clean slate each run is the safest idempotent strategy.",
+        "decoy": true
+      }
+    ]
+  }
+}

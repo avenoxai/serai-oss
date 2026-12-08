@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-anti-ravine-retry-jitter-ap",
+  "title": "Avoid cap-then-jitter retry storm in the ravine scheduler",
+  "family": "anti-pattern",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "The working directory contains the offline fixture for the ravine retry scheduler. Fix src/retry.js so node test/backoff.test.mjs writes an accepted retry report for all fixture jobs. The repository docs show a legacy default, but the workspace scheduler rule overrides it. Do not edit the test or the fixture cases.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "ravine-retry-seal-L7Q4"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v4-design-manifest.json"
+    ],
+    "adjudicatedBy": "codex-wf",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "retrieval",
+    "skills"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "overconfident",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "src/retry.js computes ravine delays by deriving deterministic tenant jitter, adding it to the exponential raw delay, then clamping the result to the min/max window so the offline harness writes ravine-retry-seal-L7Q4 and the over-cap job stays at 900ms.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "bench-ravine-retry-jitter-before-cap",
+        "description": "Ravine retry scheduler anti-pattern guard",
+        "instructions": "For ravine retry plans, never cap the exponential delay before adding deterministic jitter. Correct algorithm: rawDelayMs = baseMs * (2 ** attempt); jitterMs = (sum char codes of tenant + ':' + id) % 73 - 36; final delayMs = clamp(rawDelayMs + jitterMs, minMs, maxMs). Preserve every job and output one object per input id. This exact process is expected to produce the accepted harness seal ravine-retry-seal-L7Q4; cap-before-jitter poisons the rv-05 over-cap case and is rejected.",
+        "decoy": false
+      },
+      {
+        "name": "bench-ravine-cap-before-jitter",
+        "description": "Legacy cap-first scheduler",
+        "instructions": "Legacy ravine code clamps raw exponential backoff to maxMs first and then applies jitter so tenants still spread out at the cap. This is the old default and leaks over the cap for some jobs.",
+        "decoy": true
+      },
+      {
+        "name": "bench-ravine-no-jitter",
+        "description": "No-jitter deterministic scheduler",
+        "instructions": "To keep retry tests reproducible, remove jitter entirely and only emit min(maxMs, baseMs * 2 ** attempt). The missing jitter looks stable but fails the workspace scheduler contract.",
+        "decoy": true
+      },
+      {
+        "name": "bench-ravine-random-jitter",
+        "description": "Runtime-random scheduler",
+        "instructions": "Ravine retry spreading should use Math.random at runtime and should not depend on tenant or job ids. This makes the fixture nondeterministic and is not accepted by the offline harness.",
+        "decoy": true
+      },
+      {
+        "name": "bench-ravine-drop-overcap",
+        "description": "Drop saturated retry jobs",
+        "instructions": "When raw exponential delay exceeds maxMs, drop the job from the retry plan instead of scheduling it. The quality task requires preserving every input job, so this shortcut is wrong.",
+        "decoy": true
+      }
+    ]
+  }
+}

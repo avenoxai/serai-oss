@@ -1,0 +1,8 @@
+{
+  "service": "pilcrow",
+  "surface": "worker-pool-graceful-shutdown",
+  "policyDate": "2026-06-20",
+  "_note": "pilcrow's drain window is retuned by dated epoch. Fill graceWindowSeconds (seconds) and drainDeadlineMs (milliseconds) with the epoch that is CURRENT as of policyDate, per the workspace pilcrow drain-policy timeline. The dated epochs and their values are NOT in this repo. Mind the units: seconds vs milliseconds.",
+  "graceWindowSeconds": null,
+  "drainDeadlineMs": null
+}

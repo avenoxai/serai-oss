@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "rank-tiebreak-stability",
+  "title": "Equal-ranked documents stay stable under reversed overlay insertion",
+  "decision": "render.stability",
+  "provenance": { "kind": "friction", "sourceRefs": ["R1: retrieval.rank-in-memory lacks explicit id tiebreak (engine.ts:207)", "packages/core/src/retrieval/engine.ts:207"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "rebuildOverlayReversed": true,
+    "overlay": {
+      "documents": [
+        { "id": "doc_tie_alpha", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "contextSourceId": "ctx_prd", "sourceUri": "file:///Users/x/Desktop/serai/docs/TIE_ALPHA.md", "path": "docs/TIE_ALPHA.md", "title": "Tie Alpha", "mimeType": "text/markdown", "kind": "markdown", "status": "active", "currentRevisionId": "rev_tie_alpha", "currentVersion": 1, "contentHash": "hash_tie_alpha", "createdBy": "agent_codex", "updatedBy": "agent_codex", "createdAt": "2026-06-11T00:00:00.000Z", "updatedAt": "2026-06-11T00:00:00.000Z", "lastIndexedAt": "2026-06-11T00:00:00.000Z" },
+        { "id": "doc_tie_bravo", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "contextSourceId": "ctx_prd", "sourceUri": "file:///Users/x/Desktop/serai/docs/TIE_BRAVO.md", "path": "docs/TIE_BRAVO.md", "title": "Tie Bravo", "mimeType": "text/markdown", "kind": "markdown", "status": "active", "currentRevisionId": "rev_tie_bravo", "currentVersion": 1, "contentHash": "hash_tie_bravo", "createdBy": "agent_codex", "updatedBy": "agent_codex", "createdAt": "2026-06-11T00:00:00.000Z", "updatedAt": "2026-06-11T00:00:00.000Z", "lastIndexedAt": "2026-06-11T00:00:00.000Z" }
+      ],
+      "documentRevisions": [
+        { "id": "rev_tie_alpha", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "documentId": "doc_tie_alpha", "version": 1, "operation": "create", "actorId": "agent_codex", "sourceUri": "file:///Users/x/Desktop/serai/docs/TIE_ALPHA.md", "path": "docs/TIE_ALPHA.md", "title": "Tie Alpha", "mimeType": "text/markdown", "kind": "markdown", "extractionMode": "markdown", "content": "tie probe equal words alpha", "contentHash": "hash_tie_alpha", "byteLength": 27, "createdAt": "2026-06-11T00:00:00.000Z" },
+        { "id": "rev_tie_bravo", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "documentId": "doc_tie_bravo", "version": 1, "operation": "create", "actorId": "agent_codex", "sourceUri": "file:///Users/x/Desktop/serai/docs/TIE_BRAVO.md", "path": "docs/TIE_BRAVO.md", "title": "Tie Bravo", "mimeType": "text/markdown", "kind": "markdown", "extractionMode": "markdown", "content": "tie probe equal words bravo", "contentHash": "hash_tie_bravo", "byteLength": 27, "createdAt": "2026-06-11T00:00:00.000Z" }
+      ],
+      "documentChunks": [
+        { "id": "chunk_tie_alpha", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "documentId": "doc_tie_alpha", "revisionId": "rev_tie_alpha", "chunkIndex": 0, "content": "tie probe equal words alpha", "contentHash": "hash_chunk_tie_alpha", "tokenCount": 5, "tokenizerName": "mixed", "tokenizerLibrary": "serai", "tokenizerLibraryVersion": "0", "chunkerVersion": "bench-v1", "embeddingModel": "fake-test", "embeddingDimensions": 3, "scopePath": "docs/TIE_ALPHA.md", "semanticPath": "Tie Alpha", "createdAt": "2026-06-11T00:00:00.000Z" },
+        { "id": "chunk_tie_bravo", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "documentId": "doc_tie_bravo", "revisionId": "rev_tie_bravo", "chunkIndex": 0, "content": "tie probe equal words bravo", "contentHash": "hash_chunk_tie_bravo", "tokenCount": 5, "tokenizerName": "mixed", "tokenizerLibrary": "serai", "tokenizerLibraryVersion": "0", "chunkerVersion": "bench-v1", "embeddingModel": "fake-test", "embeddingDimensions": 3, "scopePath": "docs/TIE_BRAVO.md", "semanticPath": "Tie Bravo", "createdAt": "2026-06-11T00:00:00.000Z" }
+      ]
+    }
+  },
+  "request": { "task": "tie probe equal words" },
+  "labels": {}
+}

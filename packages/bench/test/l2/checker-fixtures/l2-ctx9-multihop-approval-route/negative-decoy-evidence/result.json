@@ -1,0 +1,11 @@
+{
+  "riskClass": "rk-60ae-comet",
+  "approverSeat": "as-71bf-ops",
+  "gate": "gt-82c0-comet",
+  "evidence": [
+    "document:policies/comet-tool-risk.md",
+    "memory:comet-approver-roster",
+    "fact:comet-pending-gate",
+    "document:policies/comet-legacy-self-approval.md"
+  ]
+}

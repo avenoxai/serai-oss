@@ -1,0 +1,16 @@
+-- autoskill-0912 D17 (W0-3-REPORT.md §5). Offers are currently stamped `hook_observed_load` because
+-- the enum has no offer value, which makes any evidence-class grouping overstate loads ~16.5x
+-- (live 2026-09-12: 2,681 `evidence_class = hook_observed_load` rows against 162 `event_kind = load`).
+-- Purely ADDITIVE: Postgres enum values cannot be removed, and `add value if not exists` makes a
+-- re-apply a no-op. PG12+ allows ADD VALUE inside a transaction as long as the new value is not USED
+-- in the same transaction — this file only declares it.
+--
+-- No backfill: every read-side load count is already event-kind based
+-- (`isSkillLoadAttributionEvent`), so historical rows keep reporting correctly. Rewriting the class
+-- on 2,519 historical offer rows is cosmetic and stays a separate operator-lane statement.
+--
+-- The TypeScript union carries `hint_offer` from the same change so enum parity holds in both
+-- directions, but `createSkillOfferAttributionEvent` keeps stamping
+-- SKILL_OFFER_PROVISIONAL_EVIDENCE_CLASS until this migration is applied: a value the live enum
+-- rejects would fail every insert (22P02).
+alter type skill_attribution_evidence_class add value if not exists 'hint_offer';

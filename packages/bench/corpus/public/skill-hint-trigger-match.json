@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "skill-hint-trigger-match",
+  "title": "Skill hint trigger match outranks unrelated popularity",
+  "decision": "hints.skills",
+  "provenance": { "kind": "synthetic", "sourceRefs": ["packages/core/src/fixtures.ts:1216"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": { "base": "demo", "nowIso": "2026-06-12T00:00:00.000Z" },
+  "request": { "task": "Every agent connection to the Serai hub needs a first-session operating contract." },
+  "labels": {
+    "expectedSkillHints": [
+      { "kind": "skill-hint", "ref": "serai-agent-bootstrap", "grade": 3, "why": "trigger match must outrank popularity - pins the existing core test as corpus" },
+      { "kind": "skill-hint", "ref": "repo-skeleton-completion", "grade": 0, "why": "unrelated demo skill must not beat a verbatim manifest trigger" }
+    ]
+  }
+}

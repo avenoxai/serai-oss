@@ -1,0 +1,8 @@
+{
+  "id": "example-err-001",
+  "note": "Two-field error object. No traceId — pre-tracing era. Deprecated.",
+  "error": {
+    "code": "RATE_LIMITED",
+    "message": "too many requests"
+  }
+}

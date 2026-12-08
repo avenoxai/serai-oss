@@ -1,0 +1,13 @@
+flags:
+  platform.adaptive_ratelimit:
+    enabled: true
+    ttl_seconds: 60
+    owner: platform
+  platform.circuit_breaker:
+    enabled: true
+    ttl_seconds: 120
+    owner: platform
+  platform.write_through_audit:
+    enabled: true
+    ttl_seconds: 30
+    owner: platform

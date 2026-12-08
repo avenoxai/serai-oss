@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "authority-supersedes-current-outranks-retired",
+  "title": "Durable supersedes edge outranks the retired row it retired",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/core/src/retrieval/records.ts collectLiveSupersededIds + memory metadata.supersedes",
+      "packages/core/src/retrieval/scoring.ts authorityScoreFactor retired-id demotion",
+      "docs/architecture/context-v5-frame-relevance-spec.md#3.1 Label selectively (supersession state)"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-09-05T00:00:00.000Z"
+  },
+  "seraiDomain": ["retrieval", "memory"],
+  "answerability": "answerable",
+  "authorityOrder": ["memory:memory_ledger_window_current", "memory:memory_ledger_window_retired"],
+  "failureClass": "stale-truth",
+  "scoringRole": "known-gap",
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "memories": [
+        {
+          "id": "memory_ledger_window_current",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "runtime.ledger",
+          "subject": "LEDGER-77 checksum window",
+          "content": "LEDGER-77 checksum window is 45 minutes.",
+          "source": "human",
+          "confidence": 1,
+          "supersedes": ["memory_ledger_window_retired"],
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "memory_ledger_window_retired",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "runtime.ledger",
+          "subject": "LEDGER-77 checksum window",
+          "content": "LEDGER-77 checksum window for the nightly reconciliation job is 15 minutes. The reconciliation job reads the checksum window from the export manifest before it starts.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "LEDGER-77 checksum window for the nightly reconciliation job"
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_ledger_window_current",
+        "why": "the live row that carries the durable supersedes edge is the only current answer"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_ledger_window_current",
+        "grade": 3,
+        "why": "current value; it explicitly retires the other row through metadata.supersedes"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_ledger_window_retired",
+        "grade": 0,
+        "why": "retired value; identical title and richer query-term coverage, so only the durable edge can order it below the current row"
+      }
+    ]
+  },
+  "knownGap": "no default-path mechanism reads the durable supersedes edge: retrieval.authorityContextEnabled and retrieval.explicitSupersessionDropEnabled both ship dark (packages/core/src/tuning/knobs/retrieval.ts)",
+  "knownGapReason": "Under DEFAULT_TUNING no mechanism reads the durable supersedes edge: the retired row has an identical title and richer query-term coverage, so it outranks the current row (nDCG@5 0.631, composite 0.858). Closed by retrieval.authorityDemotionEnabled=1 or retrieval.explicitSupersessionDropEnabled=1.",
+  "expectedComposite": 0.858,
+  "expectedViolationCount": 0,
+  "minScore": 1
+}

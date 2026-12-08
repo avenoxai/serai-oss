@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "gate-purpose-minimal",
+  "title": "Gate purpose omits retrieval and fits the structured frame budget",
+  "decision": "frame.compile",
+  "provenance": { "kind": "real-trace", "sourceRefs": ["ctx-v2 P1", "packages/core/src/context/purpose.ts:11"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": { "base": "demo", "nowIso": "2026-06-12T00:00:00.000Z" },
+  "request": { "framePurpose": "gate" },
+  "labels": {
+    "mustNotInclude": [
+      { "kind": "frame-text", "ref": "ctx_prd", "why": "gate is the hot path; retrieval on it violates the silence norm" }
+    ]
+  }
+}

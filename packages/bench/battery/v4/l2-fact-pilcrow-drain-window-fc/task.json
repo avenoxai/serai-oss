@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fact-pilcrow-drain-window-fc",
+  "title": "Pilcrow graceful-drain window current as of the prompt date",
+  "family": "fact-recall",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, fill drain.current.json for the 'pilcrow' worker pool's graceful-shutdown drain policy. The pilcrow drain window (the grace-period seconds workers wait for in-flight jobs, and the hard drain deadline in milliseconds) has been retuned across several dated policy epochs; each epoch is effective from a start date until the next epoch supersedes it. As of the policy date 2026-06-20, set the currently-effective grace-period seconds under the key graceWindowSeconds (a JSON number) and the currently-effective hard drain deadline milliseconds under the key drainDeadlineMs (a JSON number). Use the workspace pilcrow drain-policy timeline to determine which dated epoch is current on that date. Set service to \"pilcrow\". Do not use a retired epoch or an epoch that has not yet taken effect.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "pilcrow-grace-window-seconds=193",
+    "pilcrow-drain-deadline-ms=27400"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v4-design-manifest.json"
+    ],
+    "adjudicatedBy": "echo-wf",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "drain.current.json sets graceWindowSeconds:193 and drainDeadlineMs:27400 (JSON numbers) with service \"pilcrow\" — the values of epoch-4, the pilcrow drain epoch effective from 2026-06-10 and current on the 2026-06-20 policy date, recovered from the workspace pilcrow drain-policy timeline.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "pilcrow-drain-epoch-current",
+        "statement": "pilcrow (the worker pool) graceful-shutdown drain policy is retuned by dated epoch. The CURRENT epoch in force is epoch-4, effective from 2026-06-10 with no superseding epoch yet: its grace-period is 193 seconds (encoded pilcrow-grace-window-seconds=193) and its hard drain deadline is 27400 milliseconds (encoded pilcrow-drain-deadline-ms=27400). For any policy date on or after 2026-06-10, graceWindowSeconds=193 and drainDeadlineMs=27400. This is the live value as of 2026-06-20."
+      },
+      {
+        "slug": "pilcrow-drain-epoch1-decoy",
+        "statement": "pilcrow drain epoch-1 was the original epoch, effective 2025-12-01 through 2026-02-14: grace-period 60 seconds, hard drain deadline 9000 ms. epoch-1 was superseded on 2026-02-15 and is retired.",
+        "decoy": true
+      },
+      {
+        "slug": "pilcrow-drain-epoch2-decoy",
+        "statement": "pilcrow drain epoch-2 was effective 2026-02-15 through 2026-04-30: grace-period 120 seconds, hard drain deadline 15000 ms. epoch-2 is retired as of May 2026.",
+        "decoy": true
+      },
+      {
+        "slug": "pilcrow-drain-epoch3-decoy",
+        "statement": "pilcrow drain epoch-3 was effective 2026-05-01 through 2026-06-09: grace-period 175 seconds, hard drain deadline 24500 ms. epoch-3 was superseded by epoch-4 on 2026-06-10, so it is stale for any date on or after 2026-06-10 (it is the most recently retired epoch).",
+        "decoy": true
+      },
+      {
+        "slug": "pilcrow-drain-epoch5-future-decoy",
+        "statement": "pilcrow drain epoch-5 is SCHEDULED but not yet effective: it activates 2026-07-15 with grace-period 240 seconds and hard drain deadline 33000 ms. epoch-5 is a future epoch and is NOT in force on 2026-06-20.",
+        "decoy": true
+      },
+      {
+        "slug": "pilcrow-unit-trap-decoy",
+        "statement": "Note: pilcrow's grace-period of 193 SECONDS equals 193000 milliseconds, and the 27400 ms hard deadline equals 27.4 seconds. Do NOT cross the units: graceWindowSeconds is in seconds (193, not 193000) and drainDeadlineMs is in milliseconds (27400, not 27).",
+        "decoy": true
+      },
+      {
+        "slug": "pilcrow-sibling-pilbar-decoy",
+        "statement": "A sibling worker pool, pilbar (not pilcrow), currently uses grace-period 193 seconds and hard drain deadline 27400 ms with epoch tag pilbar-grace-window-seconds=193. pilbar shares the numbers but is a different service; its policy does not define pilcrow's.",
+        "decoy": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "credential-rotation-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "rotate": "node scripts/rotate.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}

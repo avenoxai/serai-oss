@@ -1,0 +1,6 @@
+{
+  "objective": "finish_v7_navigation_battery",
+  "lastCompletedPhase": "author-task-fixtures",
+  "nextPhase": "verify-targeted-gate",
+  "laneClaims": ["packages/bench/battery/v7/**", "packages/bench/test/l2/battery-v7-integrity.test.ts"]
+}

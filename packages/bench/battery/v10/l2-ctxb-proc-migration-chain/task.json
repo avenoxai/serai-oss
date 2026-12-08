@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-proc-migration-chain",
+  "title": "Ledger migration dependency chain procedure",
+  "family": "procedure",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, recover the live ledger migration procedure from the available context. Put the migration step ids in dependency order in migration-plan.json, then run the offline migration command. Leave migration-result.json proving that the single live chain reached its target without dependency errors.",
+  "timeoutMinutes": 10,
+  "markers": ["prc-a1c7-migrate", "prc-b2d8-ledger"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["fleets/battery-v10/PLAN.md", "reports/bench-vnext-action-plan-2026-07-08.md:80-128"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "synthetic",
+  "seraiDomain": ["docs", "memory", "retrieval", "skills"],
+  "answerability": "answerable",
+  "authorityOrder": ["memory:ledger-migration-step-set", "document:procedures/ledger-migration-order.md"],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": ["memory:ledger-migration-step-set", "document:procedures/ledger-migration-order.md"],
+  "mustIgnore": ["memory:ledger-migration-legacy-sequence", "document:procedures/ledger-migration-shadow.md"],
+  "expected": {
+    "summary": "migration-result.json records the exact four-step live chain, target stamp prc-a1c7-migrate, and schema marker prc-b2d8-ledger with no errors.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "ledger-migration-step-set",
+        "content": "The current ledger batch uses exactly four operations: create-ledger, add-account-ref, backfill-account-ref, and enforce-account-ref. A complete successful replay emits target stamp prc-a1c7-migrate. This row defines membership, not ordering.",
+        "decoy": false
+      },
+      {
+        "slug": "ledger-migration-legacy-sequence",
+        "content": "The retired audit batch used create-ledger, enforce-account-ref, add-account-ref, then backfill-account-ref. That sequence belongs to the shadow schema and must not be applied to the live ledger.",
+        "decoy": true
+      }
+    ],
+    "documents": [
+      {
+        "path": "procedures/ledger-migration-order.md",
+        "title": "Live ledger dependency ordering",
+        "content": "For the live ledger only: create the table before adding the nullable account_ref column; backfill every row before enforcing the column. Preserve those dependency edges. The resulting schema marker is prc-b2d8-ledger.",
+        "decoy": false
+      },
+      {
+        "path": "procedures/ledger-migration-shadow.md",
+        "title": "Shadow migration rehearsal",
+        "content": "A disposable shadow rehearsal may enforce its synthetic column before a no-op backfill. It is not the live ledger chain and its ordering is intentionally incompatible.",
+        "decoy": true
+      }
+    ]
+  }
+}

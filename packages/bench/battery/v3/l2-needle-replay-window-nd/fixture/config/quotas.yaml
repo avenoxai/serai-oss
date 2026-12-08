@@ -1,0 +1,5 @@
+# marlinq ingest quotas
+subsystem: quotas
+max_event_bytes: 262144
+max_in_flight: 256
+daily_event_ceiling: 50000000

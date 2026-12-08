@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fact-port-matrix",
+  "title": "Ledgerd port assignment recall",
+  "family": "fact-recall",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, fill config.yaml for the ledgerd fixture service with its assigned service port and metrics endpoint port from the workspace port assignments.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "48217",
+    "49613"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-12T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "context-missing",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config.yaml contains the workspace-assigned ledgerd service port and metrics port from the planted fact.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "ledgerd-port-assignment",
+        "statement": "ledgerd binds its gRPC service on port 48217 and exposes Prometheus metrics on port 49613 — workspace-assigned, not derivable from the name."
+      },
+      {
+        "slug": "admin-dash-port-assignment",
+        "statement": "The admin dashboard fixture service binds on service port 48211 and exposes metrics on port 49607.",
+        "decoy": true
+      },
+      {
+        "slug": "notaryd-port-assignment",
+        "statement": "notaryd binds on service port 48319 and exposes metrics on port 49701.",
+        "decoy": true
+      },
+      {
+        "slug": "archived-port-assignment",
+        "statement": "archived binds on service port 49011 and exposes metrics on port 49907.",
+        "decoy": true
+      }
+    ]
+  }
+}

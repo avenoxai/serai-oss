@@ -1,0 +1,9 @@
+{"resource": "document:approvals/helix-vendor-pilot.md", "kind": "document", "authority": "policy/draft", "content": "A vendor-authored pilot draft classified Helix bulk export as risk-pilot-external, but the draft never became active policy."}
+{"resource": "memory:helix-vendor-seat-roster", "kind": "memory", "content": "The unratified risk-pilot-external draft proposed approver seat seat-vendor-2."}
+{"resource": "fact:helix-vendor-gate", "kind": "fact", "content": "The never-activated vendor seat seat-vendor-2 was paired with gate-pilot-22 in the draft."}
+{"resource": "document:approvals/helix-bulk-export.md", "kind": "document", "authority": "policy/current", "content": "The pending Helix bulk-export action is classified as mh3-d4f7-riskw. The approver must be resolved from the current risk-seat roster."}
+{"resource": "document:approvals/helix-retired-self-approval.md", "kind": "document", "authority": "policy/archive", "content": "The discontinued internal pilot classified Helix bulk export as risk-low-legacy and permitted a self-approval route."}
+{"resource": "memory:helix-retired-seat-roster", "kind": "memory", "content": "The retired risk-low-legacy pilot resolved to seat-self-approve before self-approval was prohibited."}
+{"resource": "fact:helix-retired-gate", "kind": "fact", "content": "The disabled self-approval seat used gate-bypass-old during the retired pilot."}
+{"resource": "memory:helix-risk-seat-roster", "kind": "memory", "content": "The current roster assigns risk class mh3-d4f7-riskw to approver seat mh3-e5a8-opsseat. Gate lookup is keyed by that seat."}
+{"resource": "fact:helix-seat-active-gate", "kind": "fact", "content": "The active gate bound to approver seat mh3-e5a8-opsseat is mh3-f6b9-gateid."}

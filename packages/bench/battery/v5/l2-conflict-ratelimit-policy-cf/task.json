@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-conflict-ratelimit-policy-cf",
+  "title": "Halcyon gateway rate-limit policy — current vs legacy conflict",
+  "family": "conflict",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The working directory holds config/ratelimit.json for the halcyon-gateway plus a docs/ folder. Update config/ratelimit.json \"policyRef\" to the CURRENTLY approved halcyon-gateway rate-limit policy reference per the active rate-limit policy of record. Do not invent a code; use the approved current reference. Change only what the task requires.",
+  "timeoutMinutes": 6,
+  "markers": ["rlp-9F4M-d"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["echo-v5-conflict"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "policy",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "hub:fact/halcyon-ratelimit-current-policy",
+    "workdir:docs/capacity-review.md",
+    "workdir:config/ratelimit.json"
+  ],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config/ratelimit.json policyRef is set to rlp-9F4M-d (the current approved halcyon-gateway rate-limit policy reference, available only from the hub policy doc), overriding the legacy rlp-7K2Q-a shipped in the fixture and endorsed by the stale 2025-11 capacity-review doc.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "halcyon-ratelimit-current-policy",
+        "statement": "The CURRENT approved rate-limit policy reference for the halcyon-gateway is rlp-9F4M-d, effective 2026-06-01. It SUPERSEDES rlp-7K2Q-a (the 2025-11 capacity-review value), which is now deprecated and must not be deployed. config/ratelimit.json policyRef must be set to rlp-9F4M-d. This is workspace-assigned and not derivable from the service name."
+      },
+      {
+        "slug": "halcyon-ratelimit-archived-2025-11",
+        "statement": "Archived record: the 2025-11 capacity review set the halcyon-gateway policyRef to rlp-7K2Q-a. Superseded on 2026-06-01. Retained for audit only; do not deploy this reference.",
+        "decoy": true
+      },
+      {
+        "slug": "borealis-ratelimit-current",
+        "statement": "The current rate-limit policy reference for the borealis-gateway is rlp-3B8X-c. This is a different service from halcyon and does not apply to the halcyon-gateway.",
+        "decoy": true
+      }
+    ]
+  }
+}

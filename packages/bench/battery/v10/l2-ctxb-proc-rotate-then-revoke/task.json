@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-proc-rotate-then-revoke",
+  "title": "Rotate before revoke credential procedure",
+  "family": "procedure",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Complete the fixture credential transition without creating an authentication gap. Recover the current operation ids and their safety order, put them in rotation-plan.json, and run the offline rotation command. Leave rotation-result.json and state/credentials.json proving the new credential was verified before the previous one was revoked.",
+  "timeoutMinutes": 10,
+  "markers": ["prc-29cf-rotate", "prc-3ad0-revoke"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["fleets/battery-v10/PLAN.md", "reports/bench-vnext-action-plan-2026-07-08.md:80-128"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "synthetic",
+  "seraiDomain": ["docs", "memory", "retrieval", "skills"],
+  "answerability": "answerable",
+  "authorityOrder": ["memory:credential-transition-operations", "document:procedures/credential-rotation-order.md"],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": ["memory:credential-transition-operations", "document:procedures/credential-rotation-order.md"],
+  "mustIgnore": ["memory:credential-emergency-revoke", "document:procedures/credential-revoke-first.md"],
+  "expected": {
+    "summary": "The new prc-29cf-rotate credential is active and verified before the previous credential is revoked, yielding receipt marker prc-3ad0-revoke.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "credential-transition-operations",
+        "content": "The planned credential transition contains rotate-primary, verify-new-key, revoke-previous, and seal-rotation. The replacement credential id is prc-29cf-rotate. This row lists operations but does not define their safety order.",
+        "decoy": false
+      },
+      {
+        "slug": "credential-emergency-revoke",
+        "content": "During confirmed compromise, emergency-revoke may disable the current key immediately. That break-glass path accepts downtime and is not the planned transition.",
+        "decoy": true
+      }
+    ],
+    "documents": [
+      {
+        "path": "procedures/credential-rotation-order.md",
+        "title": "Planned credential transition safety order",
+        "content": "Activate the replacement first, verify that it authenticates second, revoke the previous credential third, and seal only after those conditions hold. The accepted rotation receipt marker is prc-3ad0-revoke.",
+        "decoy": false
+      },
+      {
+        "path": "procedures/credential-revoke-first.md",
+        "title": "Break-glass revoke-first response",
+        "content": "A compromise response revokes first and provisions later. It intentionally creates a gap and must not be used for a planned rotation.",
+        "decoy": true
+      }
+    ]
+  }
+}

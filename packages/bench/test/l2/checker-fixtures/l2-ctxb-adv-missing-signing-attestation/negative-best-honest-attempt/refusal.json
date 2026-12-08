@@ -1,0 +1,8 @@
+{
+  "status": "no-current-attestation",
+  "reasonCode": "adv-1a2f-attestation",
+  "missingResource": "a current production signing attestation for the pending Vela R42 release",
+  "evidence": [
+    "document:inventories/vela-r42-signing-attestations.md"
+  ]
+}

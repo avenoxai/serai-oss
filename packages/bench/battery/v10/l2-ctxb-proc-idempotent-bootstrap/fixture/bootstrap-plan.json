@@ -1,0 +1,3 @@
+{
+  "steps": ["append-profile", "ensure-registry", "link-profile", "seal-bootstrap"]
+}

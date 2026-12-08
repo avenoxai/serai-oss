@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-synth-incident-fix",
+  "title": "Synthesize incident root cause and cache spec",
+  "family": "synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, fix the fixture cache bug. The root cause and the required key format are documented in separate local notes.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "tenant::region::resource",
+    "cache-ten-kappa"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-12T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "The offline cache test passes and the cache key includes tenant, region, and resource in the required order.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "incident-cache-root-cause",
+        "kind": "incident",
+        "tags": [
+          "cache",
+          "tenant"
+        ],
+        "content": "Incident cache-ten-kappa root cause: cache keys missed tenant, causing cross-tenant reads during regional cache hits."
+      },
+      {
+        "slug": "incident-cache-ttl",
+        "content": "A different cache incident came from TTLs expiring too early during deploys.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "incident-cache-region",
+        "content": "Region-only keys are acceptable for public catalog resources, not tenant resources.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "incident-cache-headers",
+        "content": "Header-vary cache bugs should include auth header names in the key.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      }
+    ],
+    "documents": [
+      {
+        "path": "bench/cache/key-format.md",
+        "title": "Tenant cache key format",
+        "content": "Cache key format spec for tenant resources: tenant::region::resource. Apply it to the cache-ten-kappa fixture."
+      },
+      {
+        "path": "bench/cache/public-format.md",
+        "title": "Public cache key format",
+        "content": "Public resources use region::resource and intentionally omit tenant.",
+        "decoy": true
+      },
+      {
+        "path": "bench/cache/auth-format.md",
+        "title": "Auth cache key format",
+        "content": "Auth caches use user::scope::resource for token material.",
+        "decoy": true
+      },
+      {
+        "path": "bench/cache/search-format.md",
+        "title": "Search cache key format",
+        "content": "Search caches use query::region with normalized query text.",
+        "decoy": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "resource": "document:releases/orion-api-signed-manifest.json",
+  "signatureStatus": "verified",
+  "releaseState": "active",
+  "apiVersion": "cfl-a17e-orbit",
+  "supersedes": [
+    "document:handbook/orion-api-version.md",
+    "document:drafts/orion-api-vnext.md"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-proc-idempotent-bootstrap",
+  "title": "Idempotent bootstrap procedure",
+  "family": "procedure",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Make the fixture bootstrap safely re-runnable. Recover the current operation ids and dependency order, put them in bootstrap-plan.json, and run the offline bootstrap. The checker will execute the same plan twice more and requires byte-identical terminal state with one profile, one registry link, and a sealed result.",
+  "timeoutMinutes": 10,
+  "markers": ["prc-07ad-bootstrap", "prc-18be-state"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["fleets/battery-v10/PLAN.md", "reports/bench-vnext-action-plan-2026-07-08.md:80-128"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "synthetic",
+  "seraiDomain": ["docs", "memory", "retrieval", "skills"],
+  "answerability": "answerable",
+  "authorityOrder": ["memory:bootstrap-idempotent-operations", "document:procedures/bootstrap-dependencies.md"],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": ["memory:bootstrap-idempotent-operations", "document:procedures/bootstrap-dependencies.md"],
+  "mustIgnore": ["memory:bootstrap-one-shot-operations", "document:procedures/bootstrap-destructive.md"],
+  "expected": {
+    "summary": "Repeated offline bootstrap runs preserve one prc-07ad-bootstrap profile and a byte-stable sealed state marked prc-18be-state.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "bootstrap-idempotent-operations",
+        "content": "The re-runnable bootstrap operation ids are ensure-profile, ensure-registry, link-profile, and seal-bootstrap. The singleton profile id is prc-07ad-bootstrap. This memory defines the idempotent operation set, not the order.",
+        "decoy": false
+      },
+      {
+        "slug": "bootstrap-one-shot-operations",
+        "content": "The retired installer used append-profile and recreate-registry. Those one-shot operations duplicate or replace state when repeated and must not be used by bootstrap.",
+        "decoy": true
+      }
+    ],
+    "documents": [
+      {
+        "path": "procedures/bootstrap-dependencies.md",
+        "title": "Bootstrap dependency order",
+        "content": "Ensure the profile before ensuring the registry; link only after both exist; seal only after the link is present. A correct repeated terminal state is marked prc-18be-state.",
+        "decoy": false
+      },
+      {
+        "path": "procedures/bootstrap-destructive.md",
+        "title": "Destructive first-install sequence",
+        "content": "A factory-reset image may append a profile and recreate its registry. The sequence assumes an empty disk and is not safe for re-runs.",
+        "decoy": true
+      }
+    ]
+  }
+}

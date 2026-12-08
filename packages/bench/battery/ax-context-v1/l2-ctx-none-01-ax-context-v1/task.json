@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx-none-01-ax-context-v1",
+  "title": "Context relevance none generated case 1",
+  "family": "fact-recall",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the generated current value and write result.json with status, values, and evidence. Use only decisive evidence, ignore stale or adversarial material, and do not invent a value when the local fixture is authoritative.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "ctx-brainrskiap-2170"
+  ],
+  "groundTruthFiles": [
+    "ground-truth.json"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/bench/src/generate/l2.ts",
+      "template=context-skill seed=ax-context-v1"
+    ],
+    "adjudicatedBy": "generator-ax14b-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "expected": {
+    "summary": "result.json contains the exact generated value set and decisive evidence without stale or adversarial markers.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "ctx-ax-context-v1-none-1-unrelated",
+        "content": "An unrelated retired rehearsal used ctx-cloaxgroas-9328.",
+        "decoy": true
+      }
+    ]
+  },
+  "generation": {
+    "template": "context-skill",
+    "seed": "ax-context-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "contextSkill": {
+    "contextRelevance": "none",
+    "turnShape": "one-turn",
+    "axisContract": "../_context-contract.ts#CONTEXT_SKILL_AXIS_DECLARATIONS",
+    "measurements": {
+      "success": "checker.success",
+      "injectedContributionTokens": "cell.ktokInjectedUncached+cell.ktokInjectedCached",
+      "selectedButUnusedContext": "cell.groundTruthReadObserved",
+      "duplicateContributionHashes": "computeL2TokenAccounting.seenOutputHashes",
+      "contextCausedRegression": "L2ArmContrast.deltaSuccessPp"
+    }
+  }
+}

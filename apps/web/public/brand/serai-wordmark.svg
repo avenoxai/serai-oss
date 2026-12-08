@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" role="img" aria-labelledby="title desc">
+  <title id="title">Serai wordmark</title>
+  <desc id="desc">The Serai wordmark in an elegant high-contrast serif style.</desc>
+  <text
+    x="2"
+    y="86"
+    fill="#050505"
+    font-family="Didot, Bodoni 72, New York, Iowan Old Style, Times New Roman, Georgia, serif"
+    font-size="92"
+    font-weight="400"
+    letter-spacing="-3.5"
+  >Serai</text>
+</svg>

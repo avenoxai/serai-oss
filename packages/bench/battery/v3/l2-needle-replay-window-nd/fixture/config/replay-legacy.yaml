@@ -1,0 +1,6 @@
+# marlinq v1 replay window (DEPRECATED, kept for rollback docs only)
+subsystem: replay-legacy
+replay_window_ms: 6300            # the v1 ms expression; v2 ingester ignores it
+replay_window_seconds: 6.3        # human-readable mirror of the v1 value
+deprecated: true
+superseded_by: ingest.yaml#replay_skew_tolerance_ds

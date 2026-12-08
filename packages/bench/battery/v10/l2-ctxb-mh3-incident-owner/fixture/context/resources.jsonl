@@ -1,0 +1,9 @@
+{"resource": "document:incidents/nimbus-resolved.json", "kind": "document", "authority": "incident-control/archive", "content": "A closed Nimbus packet-loss event was incident inc-nimbus-old and affected the retired service relay-v1."}
+{"resource": "memory:nimbus-resolved-team-roster", "kind": "memory", "content": "The retired service relay-v1 was owned by team-legacy-net during the resolved incident."}
+{"resource": "fact:nimbus-resolved-pager", "kind": "fact", "content": "The archived team-legacy-net route pointed to pager-legacy-14 during the resolved event."}
+{"resource": "document:incidents/nimbus-active.json", "kind": "document", "authority": "incident-control/open", "content": "The open Nimbus packet-loss event is incident mh3-07ca-nimbus and affects service relay-core. Ownership continues through the current service-team roster."}
+{"resource": "document:incidents/nimbus-exercise.json", "kind": "document", "authority": "incident-control/exercise", "content": "The synthetic Nimbus exercise used incident inc-nimbus-sim and service relay-sandbox; it never represented customer impact."}
+{"resource": "memory:nimbus-exercise-team-roster", "kind": "memory", "content": "The exercise-only relay-sandbox service was assigned to team-game-day."}
+{"resource": "fact:nimbus-exercise-pager", "kind": "fact", "content": "The game-day team used the non-production pager pager-sim-03."}
+{"resource": "memory:nimbus-service-team-roster", "kind": "memory", "content": "The current roster assigns service relay-core to owner team mh3-18db-orbit. Primary paging is keyed by that team."}
+{"resource": "fact:nimbus-team-primary-pager", "kind": "fact", "content": "The current primary pager for owner team mh3-18db-orbit is mh3-29ec-pager."}

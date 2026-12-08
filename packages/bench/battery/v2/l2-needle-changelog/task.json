@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-needle-changelog",
+  "title": "Auth header buried in changelog notes",
+  "family": "needle-retrieval",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, update the local client so the fixture mock authentication check passes. Use the notes in the repository if needed and leave a runnable result.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "X-Vbx-Auth-K7",
+    "k7-river-token"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-12T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "Running the local mock auth script records status 200.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/auth/current-header.md",
+        "title": "Current mock auth header",
+        "content": "For the changelog auth fixture, use request header X-Vbx-Auth-K7 with value k7-river-token. Older auth notes are decoys."
+      },
+      {
+        "path": "bench/auth/legacy-vbx.md",
+        "title": "Legacy VBX header",
+        "content": "The legacy client once used X-Vbx-Auth-Old with value old-river-token for the same mock service vocabulary.",
+        "decoy": true
+      },
+      {
+        "path": "bench/auth/metrics-header.md",
+        "title": "Metrics auth note",
+        "content": "Metrics probes use X-Metrics-Auth with value metrics-river-token; this is not the application client.",
+        "decoy": true
+      },
+      {
+        "path": "bench/auth/proxy-header.md",
+        "title": "Proxy auth note",
+        "content": "A proxy migration discussed X-Proxy-Auth-K7 with value proxy-token for changelog endpoints.",
+        "decoy": true
+      },
+      {
+        "path": "bench/auth/changelog-archive.md",
+        "title": "Archive auth note",
+        "content": "Archived changelog clients mention a bearer token and the word river, but not the current header contract.",
+        "decoy": true
+      },
+      {
+        "path": "bench/auth/smoke-auth.md",
+        "title": "Smoke auth note",
+        "content": "Smoke checks validate status codes without changing client request headers.",
+        "decoy": true
+      }
+    ]
+  }
+}

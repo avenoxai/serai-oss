@@ -1,0 +1,10 @@
+{
+  "name": "log-redaction-harness",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Apply the workspace log-redaction convention to sample.log.",
+  "scripts": {
+    "redact": "node redact.mjs"
+  }
+}

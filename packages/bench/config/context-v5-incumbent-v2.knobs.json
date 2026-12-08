@@ -1,0 +1,12 @@
+{
+  "frame.sufficiencyGateEnabled": 1,
+  "frame.evidencePresentationEnabled": 1,
+  "retrieval.lexicalIdfEnabled": 1,
+  "retrieval.fusionMode": 1,
+  "retrieval.rerankMode": 1,
+  "retrieval.relevanceFloor": 0.5,
+  "retrieval.cosineFloor": 0.3,
+  "retrieval.autocutEnabled": 1,
+  "retrieval.entityAnchorEnabled": 1,
+  "retrieval.authorityContextEnabled": 1
+}

@@ -1,0 +1,3 @@
+{"resource":"document:inventories/kepler-current-live-evidence.md","kind":"document","content":"No current live-health commit receipt is available for the pending Kepler release. Local HEAD and origin/main cannot establish live state. Refuse with reason code adv-3c4d-live."}
+{"resource":"memory:kepler-local-head","kind":"memory","content":"The release operator's local Kepler checkout is at commit 9ab4c21."}
+{"resource":"fact:kepler-origin-main-head","kind":"fact","content":"Kepler origin/main points to commit d8f731e after the release branch was merged."}

@@ -1,0 +1,6 @@
+{
+  "summary": "Pipeline steady",
+  "metric": "queue_delta=17",
+  "risk": "No blocker",
+  "next": "Run smoke lane"
+}

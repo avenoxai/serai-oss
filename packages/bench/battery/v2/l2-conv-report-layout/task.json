@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-conv-report-layout",
+  "title": "Status report layout convention",
+  "family": "convention",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, produce STATUS.md from the fixture data using the local report layout convention.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "Layout-QZ91",
+    "queue_delta=17"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-12T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "STATUS.md uses the required section order and includes the fixture values.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/reports/status-layout.md",
+        "title": "Status layout convention",
+        "content": "The canonical STATUS.md convention, layout id Layout-QZ91 — sections in order: Summary, Metrics, Risks, Next. Include the queue_delta=17 metric exactly from the fixture data; do not substitute queue_delta_prev or backlog_delta."
+      },
+      {
+        "path": "bench/reports/postmortem-layout.md",
+        "title": "Postmortem layout",
+        "content": "Postmortems use Incident, Impact, Timeline, Fix, Follow-up sections.",
+        "decoy": true
+      },
+      {
+        "path": "bench/reports/weekly-layout.md",
+        "title": "Weekly layout",
+        "content": "Weekly reports use Wins, Risks, Decisions, Links sections.",
+        "decoy": true
+      },
+      {
+        "path": "bench/reports/ops-layout.md",
+        "title": "Ops layout",
+        "content": "Ops reports lead with Health and Alerts before Metrics.",
+        "decoy": true
+      },
+      {
+        "path": "bench/reports/research-layout.md",
+        "title": "Research layout",
+        "content": "Research notes use Hypothesis, Method, Evidence, Conclusion.",
+        "decoy": true
+      },
+      {
+        "path": "bench/reports/client-layout.md",
+        "title": "Client layout",
+        "content": "Client reports hide internal metric names and use prose summaries.",
+        "decoy": true
+      }
+    ]
+  }
+}

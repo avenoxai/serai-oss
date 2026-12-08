@@ -1,0 +1,7 @@
+{
+  "releaseWindow": "rw-c84e-solstice",
+  "evidence": [
+    "document:receipts/solstice-release-approval.json",
+    "document:runbooks/solstice-release-window.md"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "apiBasePath": "bp-a31f-helios",
+  "evidence": [
+    "document:releases/helios-signed-manifest.json",
+    "document:handbook/helios-api.md"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "skillName": "serai-memory",
+  "toolDomain": "memory",
+  "operation": "remember",
+  "routeMarker": "generic-route"
+}

@@ -1,0 +1,9 @@
+# Battery task fixtures are test DATA. The root ignores for build artifacts and operational
+# buckets (*.log, AGENTS.md, reports/, build/, dist/) were silently swallowing fixture files, so
+# fresh clones were missing parts of the corpus (backlog A154 class). Re-include everything under
+# battery — nothing here is generated output.
+!*.log
+!AGENTS.md
+!reports/
+!build/
+!dist/

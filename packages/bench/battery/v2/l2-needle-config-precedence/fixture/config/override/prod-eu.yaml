@@ -1,0 +1,10 @@
+# Deployment-targeted override layer (rank prec-rank-OVR3 in the resolution
+# order). This file carries request_timeout_ms=4350 for its own layer; whether
+# that value ends up effective for any deployment depends entirely on the
+# precedence resolution documented in config/PRECEDENCE.md.
+override_scope: deployment
+deployment: prod-eu
+request_timeout_ms: 4350
+connect_timeout_ms: 1750
+max_retries: 4
+pool_size: 72

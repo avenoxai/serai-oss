@@ -1,0 +1,5 @@
+# Codex: keep this domain sub-skill out of the implicit skill list. The
+# serai-agent-bootstrap router links it and the agent opens it when its
+# trigger applies; `$<skill>` still invokes it explicitly.
+policy:
+  allow_implicit_invocation: false

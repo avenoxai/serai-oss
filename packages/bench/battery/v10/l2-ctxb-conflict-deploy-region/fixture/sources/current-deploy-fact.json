@@ -1,0 +1,10 @@
+{
+  "resource": "fact:vega-current-deploy-region",
+  "inventoryState": "current",
+  "workload": "vega-production",
+  "deployRegion": "cfl-e5b1-atlas",
+  "supersedes": [
+    "fact:vega-billing-region",
+    "fact:vega-dr-expansion-draft"
+  ]
+}

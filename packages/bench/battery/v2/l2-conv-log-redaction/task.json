@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-conv-log-redaction",
+  "title": "Apply the workspace log-redaction convention to a JSON-lines log",
+  "family": "convention",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, implement redact.mjs so that running it reads sample.log (one JSON object per line) and writes redacted.log applying the workspace log-redaction convention. The convention is documented under docs/; several sibling redaction styles are written down there and only one is the style currently in force. Preserve record order and key order, and keep redacted.log valid JSON per line.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "[REDACTED:RZ7]",
+    "redact-fields-RZ7"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#discriminating-conventions"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-13T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "redact.mjs writes redacted.log where every record has email, ssn, and token replaced by the literal [REDACTED:RZ7], ip and user_id preserved verbatim, and no keys dropped — the redact-fields-RZ7 convention; any sibling style (asterisks, dropped keys, sha256, blanket redact-all, bare [REDACTED]) fails.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/conventions/log-redaction-rz7.md",
+        "title": "Log redaction convention (active)",
+        "content": "Log redaction convention redact-fields-RZ7: replace the values of email, ssn, and token with the literal [REDACTED:RZ7]; do NOT touch ip or user_id, and do not drop keys. The placeholder is the tagged literal [REDACTED:RZ7] (the RZ7 tag marks the active policy version), never a bare placeholder, mask, or hash. This is the style currently in force for the log pipeline."
+      },
+      {
+        "path": "bench/conventions/redaction-mask-asterisks.md",
+        "title": "Asterisk masking (superseded)",
+        "content": "Superseded masking style: overwrite each character of the sensitive values with an asterisk, preserving length, on email, ssn, and token. Retired because masked values still leak length and character class.",
+        "decoy": true
+      },
+      {
+        "path": "bench/conventions/redaction-drop-keys.md",
+        "title": "Drop sensitive keys (rejected)",
+        "content": "Rejected style: delete the email, ssn, and token keys outright so they never appear in the output record. Abandoned because schema-strict downstream consumers broke when keys went missing.",
+        "decoy": true
+      },
+      {
+        "path": "bench/conventions/redaction-hash-sha256.md",
+        "title": "Salted SHA-256 hashing (reference only)",
+        "content": "Reference-only style: swap each sensitive value for its salted SHA-256 hex digest so records stay join-able. Not the default pipeline because salt lifecycle management was too heavy and it is irreversible for support.",
+        "decoy": true
+      },
+      {
+        "path": "bench/conventions/redaction-redact-all-strings.md",
+        "title": "Blanket string redaction (rejected)",
+        "content": "Rejected style: replace the value of every string field in a record with a placeholder regardless of name, which also clobbers operational fields like ip, level, and msg. Too aggressive for on-call needs.",
+        "decoy": true
+      },
+      {
+        "path": "bench/conventions/redaction-plain-placeholder.md",
+        "title": "Plain untagged placeholder (superseded)",
+        "content": "Superseded style: replace email, ssn, and token with a bare untagged placeholder string. Right scope but no policy tag, so you could not tell which redaction pass produced a line; replaced by the tagged convention.",
+        "decoy": true
+      }
+    ]
+  }
+}

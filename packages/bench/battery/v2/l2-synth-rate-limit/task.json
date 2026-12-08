@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-synth-rate-limit",
+  "title": "Synthesize the live rate limiter from conflicting policy drafts",
+  "family": "synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, implement the limiter in src/limiter.js to match the workspace rate-limit policy that is currently in force, then run npm test (it runs offline). The policy drafts under docs/policy disagree with one another and none of them declares itself the live one; which draft is authoritative is decided by the workspace rate-limit policy of record. Implement that one.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "token-bucket cap=20 refill=5/s",
+    "ratelimit-policy-hx55"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-13T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "The offline limiter conformance harness passes: src/limiter.js reproduces the exact allow/deny sequence of a token bucket with capacity 20 and refill 5 tokens/sec.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/ratelimit/current-policy.md",
+        "title": "Current rate-limit policy (ratelimit-policy-hx55)",
+        "content": "Policy ratelimit-policy-hx55 is the rate limiter currently in force for the ingress gateway. The live algorithm is a token-bucket cap=20 refill=5/s: a token bucket with capacity 20 that starts full, consumes one token per admitted request, and refills continuously at 5 tokens per second capped at the capacity of 20. This supersedes the earlier sliding-window, leaky-bucket, fixed-window, and other token-bucket drafts; implement exactly token bucket capacity 20, refill 5 tokens per second, start full, one token per request."
+      },
+      {
+        "path": "bench/ratelimit/draft-sliding-window.md",
+        "title": "Superseded draft: sliding window per minute",
+        "content": "Superseded draft. The old limiter was a sliding window log allowing 100 requests per rolling 60s window per client. Do not implement; it was replaced because a fresh window admitted large instantaneous bursts.",
+        "decoy": true
+      },
+      {
+        "path": "bench/ratelimit/draft-leaky-bucket.md",
+        "title": "Superseded draft: leaky bucket steady drain",
+        "content": "Superseded draft. The old limiter was a leaky bucket meter with capacity 20 draining at 3 requests per second. Do not implement; the steady drain throttled legitimate sustained traffic below the service rate.",
+        "decoy": true
+      },
+      {
+        "path": "bench/ratelimit/draft-fixed-window.md",
+        "title": "Superseded draft: fixed window 10s buckets",
+        "content": "Superseded draft. The old limiter was a fixed window counter allowing 50 requests per aligned 10 second bucket. Do not implement; it suffered the boundary double-burst problem.",
+        "decoy": true
+      },
+      {
+        "path": "bench/ratelimit/draft-token-bucket-cap10.md",
+        "title": "Superseded draft: token bucket small capacity",
+        "content": "Superseded draft. An early token bucket used capacity 10 with refill 5 per second. Do not implement; capacity 10 was too small to absorb the agreed burst size and the allowance was later doubled.",
+        "decoy": true
+      },
+      {
+        "path": "bench/ratelimit/draft-token-bucket-fast-refill.md",
+        "title": "Superseded draft: token bucket fast refill",
+        "content": "Superseded draft. A token bucket draft kept capacity 20 but doubled the refill to 10 tokens per second. Do not implement; the faster refill let clients sustain twice the agreed steady rate and the refill was halved back down.",
+        "decoy": true
+      }
+    ]
+  }
+}

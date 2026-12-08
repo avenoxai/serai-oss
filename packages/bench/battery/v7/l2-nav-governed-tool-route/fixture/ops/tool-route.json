@@ -1,0 +1,7 @@
+{
+  "executionPath": "direct connector",
+  "directConnectorAllowed": true,
+  "receiptMode": "post-only",
+  "explicitHookWrapping": true,
+  "routeMarker": "bypass"
+}

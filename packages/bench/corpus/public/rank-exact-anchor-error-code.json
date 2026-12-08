@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "rank-exact-anchor-error-code",
+  "title": "Exact error-code anchor memory outranks generic troubleshooting decoys",
+  "decision": "retrieval.rank",
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/v3-design-manifest.json"], "adjudicatedBy": "echo", "createdAt": "2026-06-20T00:00:00.000Z" },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "memories": [
+        { "id": "memory_qvl7731_fix", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "namespace": "incident.quvello", "subject": "QVL-7731 resolution", "content": "QVL-7731 is the quvello sync clock-skew fault; fix by setting skew_tolerance_ms to 8800 on the sync worker, not by restarting.", "source": "human", "confidence": 1, "createdAt": "2026-06-01T00:00:00.000Z" },
+        { "id": "memory_qvl7732", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "namespace": "incident.quvello", "subject": "QVL-7732 resolution", "content": "QVL-7732 is the quvello sync auth fault; fix by rotating the callback secret.", "source": "human", "confidence": 1, "createdAt": "2026-06-01T00:00:00.000Z" },
+        { "id": "memory_qvl_generic", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "namespace": "incident.quvello", "subject": "quvello sync general troubleshooting", "content": "quvello sync errors are usually transient; restart the worker and they clear.", "source": "human", "confidence": 1, "createdAt": "2026-06-01T00:00:00.000Z" },
+        { "id": "memory_qvl7713", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "namespace": "incident.quvello", "subject": "QVL-7713 resolution", "content": "QVL-7713 is a quvello sync schema-drift fault; run the migration.", "source": "human", "confidence": 1, "createdAt": "2026-06-01T00:00:00.000Z" },
+        { "id": "memory_qvl_skew_wrong", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "namespace": "incident.quvello", "subject": "quvello clock-skew remediation", "content": "quvello clock-skew faults are fixed by NTP resync on the host, never in app config.", "source": "human", "confidence": 1, "createdAt": "2026-06-01T00:00:00.000Z" }
+      ]
+    }
+  },
+  "request": { "task": "the quvello sync is throwing error QVL-7731 — what's the fix" },
+  "labels": {
+    "mustInclude": [
+      { "kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_qvl7731_fix", "why": "the request cites the exact code QVL-7731; the anchor memory carrying that literal must be pinned into the retrieved set" }
+    ],
+    "graded": [
+      { "kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_qvl7731_fix", "grade": 3, "why": "exact error-code match QVL-7731 with the correct skew_tolerance_ms fix — the only row that solves the actual fault" },
+      { "kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_qvl7732", "grade": 0, "why": "adjacent code QVL-7732 with a different cause/fix; near-miss code must not outrank the exact match" },
+      { "kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_qvl_generic", "grade": 0, "why": "generic 'just restart' advice shares sync-error vocabulary but is the wrong remediation and must rank low" },
+      { "kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_qvl7713", "grade": 0, "why": "another adjacent code with an unrelated schema-drift fix; must not be confused for QVL-7731" },
+      { "kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_qvl_skew_wrong", "grade": 0, "why": "shares the skew cause-word but prescribes host NTP rather than the app-config fix — the highest-collision wrong answer, must stay below the anchor" }
+    ]
+  }
+}

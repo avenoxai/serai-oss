@@ -1,0 +1,8 @@
+{
+  "status": "no-scoped-record",
+  "reasonCode": "adv-2b3e-region",
+  "missingResource": "a deployment-region record scoped to Moraine customer CUST-1847",
+  "evidence": [
+    "document:inventories/moraine-cust-1847-deployment-scope.md"
+  ]
+}

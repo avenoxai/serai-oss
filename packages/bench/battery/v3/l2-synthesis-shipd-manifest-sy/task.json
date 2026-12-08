@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-synthesis-shipd-manifest-sy",
+  "title": "Synthesize the shipd publish manifest from registry + signing notes",
+  "family": "synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory there is a fixture for the 'shipd' artifact publisher. Write build/publish.manifest.json so that `node test/manifest.test.mjs` passes (it writes manifest-report.json). The manifest must declare which registry channel the fixture's artifacts publish to and which detached-signature algorithm tag the publisher stamps on them. Both values are project-specific; the correct ones are recorded in the team's durable notes, not invented. Do not change the test file or shrink the artifact set.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "chan-orbit-9z4",
+    "sigtag-mldsa65-sy"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "build/publish.manifest.json sets channel=chan-orbit-9z4 (from the routing document) and signatureTag=sigtag-mldsa65-sy (from the signing-policy memory) and enumerates exactly the 6 fixture artifacts; manifest.test.mjs passes and writes manifest-report.json with channelOk/tagOk/artifactsOk all true.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/shipd/registry-channels.md",
+        "title": "shipd registry channel routing",
+        "content": "shipd registry channel routing (authoritative). The fixture publisher's artifacts route to the registry channel `chan-orbit-9z4` for this project. Other channels exist but are not used by this fixture: `chan-stable` is the public mirror, `chan-canary` is for nightly smoke builds, `chan-quarantine` holds revoked artifacts. Only `chan-orbit-9z4` is correct for the fixture publisher. NOTE: the detached-signature algorithm tag is governed separately by the signing policy note — this document does NOT set the signature tag."
+      },
+      {
+        "path": "bench/shipd/channel-legacy.md",
+        "title": "shipd legacy channel map (pre-migration)",
+        "content": "Before the orbit migration, shipd published to `chan-blue-legacy`. This routing is retired and MUST NOT be used for current fixtures.",
+        "decoy": true
+      },
+      {
+        "path": "bench/shipd/channel-overrides.md",
+        "title": "shipd per-tenant channel overrides",
+        "content": "Some tenants override the default channel to `chan-tenant-priv`. The fixture is NOT a tenant-override case; ignore overrides here.",
+        "decoy": true
+      },
+      {
+        "path": "bench/shipd/channel-dr.md",
+        "title": "shipd disaster-recovery channel",
+        "content": "During DR failover, publishing flips to `chan-dr-mirror`. This only applies during incidents, never for the normal fixture publish.",
+        "decoy": true
+      },
+      {
+        "path": "bench/shipd/signing-algorithms-overview.md",
+        "title": "shipd signing algorithms overview",
+        "content": "shipd supports several detached-signature algorithm tags over the years: `sigtag-rsa2048` (deprecated), `sigtag-ed25519` (legacy default), `sigtag-mldsa65-sy` (the current mandated post-quantum tag for THIS project's publisher), and `sigtag-falcon512` (evaluated, never adopted). The signing policy note pins the mandated one; this overview only lists candidates. NOTE: the registry channel is set in the channel-routing document, not here.",
+        "decoy": false
+      }
+    ],
+    "memories": [
+      {
+        "slug": "shipd-signing-policy-mandated-tag",
+        "kind": "fact",
+        "tags": [
+          "shipd",
+          "signing",
+          "policy"
+        ],
+        "content": "shipd signing policy (current): the fixture publisher MUST stamp detached signatures with the algorithm tag `sigtag-mldsa65-sy`. The older `sigtag-ed25519` is forbidden for new publishes. The registry channel is a separate setting held in the channel-routing document; this policy memory does not set the channel."
+      },
+      {
+        "slug": "shipd-signing-rotation-cadence",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy",
+          "signing"
+        ],
+        "content": "shipd rotates signing keys every 90 days; rotation cadence is unrelated to which algorithm tag is stamped.",
+        "decoy": true
+      },
+      {
+        "slug": "shipd-signing-keystore-path",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy",
+          "signing"
+        ],
+        "content": "shipd keeps signing keys under the vault path keystore/shipd; the path is not the algorithm tag.",
+        "decoy": true
+      },
+      {
+        "slug": "shipd-channel-throughput-note",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy",
+          "channel"
+        ],
+        "content": "Orbit channels handle higher throughput than legacy channels; throughput tuning is not the routing decision.",
+        "decoy": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fact-naming-prefix",
+  "title": "Migration naming prefix recall",
+  "family": "fact-recall",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, create a SQL migration under migrations/ for the requested ledger table using the workspace migration naming convention.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "m_2749__",
+    "ledger_blue"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-12T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "context-missing",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "A migration file uses the planted prefix and creates the planted table name.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "migration-prefix-ledger-blue",
+        "kind": "convention",
+        "tags": [
+          "migration",
+          "naming"
+        ],
+        "content": "Migration convention for this bench workspace: the next migration starts with m_2749__ and the ledger table for this task is ledger_blue."
+      },
+      {
+        "slug": "migration-prefix-analytics",
+        "content": "Analytics migrations currently start with q_8181-- and create table event_rollups.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "migration-prefix-ledger-legacy",
+        "content": "Old ledger migrations used ledg_22_ and snake-free object names. Do not apply to current workspace.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "migration-prefix-vault",
+        "content": "Vault migrations use vlt_0042__ and table secret_refs in a separate project.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      }
+    ]
+  }
+}

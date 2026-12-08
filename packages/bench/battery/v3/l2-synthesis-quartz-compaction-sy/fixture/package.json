@@ -1,0 +1,10 @@
+{
+  "name": "quartz-fixture",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "description": "quartz log-compaction job fixture",
+  "scripts": {
+    "test": "node test/compaction.test.mjs"
+  }
+}

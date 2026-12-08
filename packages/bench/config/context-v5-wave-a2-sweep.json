@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "armTuning": {
+    "candidate": {
+      "label": "incumbent-v2",
+      "overridesFile": "context-v5-incumbent-v2.knobs.json"
+    }
+  }
+}

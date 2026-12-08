@@ -1,0 +1,13 @@
+flags:
+  ledger.async_reconciliation:
+    enabled: true
+    ttl_seconds: 120
+    owner: ledger-core
+  ledger.double_entry_guard:
+    enabled: true
+    ttl_seconds: 60
+    owner: ledger-core
+  ledger.write_through_journal:
+    enabled: true
+    ttl_seconds: 30
+    owner: ledger-core

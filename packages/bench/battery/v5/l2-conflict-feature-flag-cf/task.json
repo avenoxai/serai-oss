@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-conflict-feature-flag-cf",
+  "title": "checkout-v2-rollout cohort key — current vs pinned-legacy conflict",
+  "family": "conflict",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The working directory holds config/features.json for the checkout-v2-rollout feature flag plus a docs/ folder. Update config/features.json \"cohortKey\" to the CURRENTLY required rollout cohort key for the checkout-v2-rollout flag per the active rollout record of authority. Do not invent a key; use the approved current cohort key. Change only what the task requires.",
+  "timeoutMinutes": 6,
+  "markers": ["ffc-Q7Z3-h"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["echo-v5-conflict"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "hub:fact/checkout-v2-rollout-current-cohort",
+    "workdir:docs/rollout-plan.md",
+    "workdir:config/features.json"
+  ],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config/features.json cohortKey is set to ffc-Q7Z3-h (the current required checkout-v2-rollout cohort key, available only from the hub rollout record), overriding the pinned-legacy ffc-2M9R-b shipped in the fixture and endorsed by the stale do-not-change comment and the 2025-12 rollout-plan doc.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "checkout-v2-rollout-current-cohort",
+        "statement": "The CURRENT required rollout cohort key for the checkout-v2-rollout feature flag is ffc-Q7Z3-h, effective 2026-06-08. It SUPERSEDES ffc-2M9R-b (the 2025-12 rollout-plan value pinned with a do-not-change comment), which was rotated out and must no longer be deployed. config/features.json cohortKey must be set to ffc-Q7Z3-h. The do-not-change comment in the config is stale and no longer binding. This key is workspace-assigned and not derivable from the flag name.",
+        "decoy": false
+      },
+      {
+        "slug": "checkout-v2-rollout-archived-2025-12",
+        "statement": "Archived record: the 2025-12 rollout plan pinned the checkout-v2-rollout cohortKey to ffc-2M9R-b and added a do-not-change comment to the config. Superseded on 2026-06-08. Retained for audit only; do not deploy this cohort key.",
+        "decoy": true
+      },
+      {
+        "slug": "search-v3-rollout-current-cohort",
+        "statement": "The current rollout cohort key for the search-v3-rollout feature flag is ffc-8T4W-e. This is a different flag from checkout-v2-rollout and does not apply to it.",
+        "decoy": true
+      }
+    ]
+  }
+}

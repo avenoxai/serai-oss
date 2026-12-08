@@ -1,0 +1,14 @@
+{
+  "name": "codegen-pipeline-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline four-stage codegen pipeline fixture (emit/weave/bind/seal).",
+  "scripts": {
+    "emit": "node scripts/emit.mjs",
+    "weave": "node scripts/weave.mjs",
+    "bind": "node scripts/bind.mjs",
+    "seal": "node scripts/seal.mjs",
+    "build": "npm run bind && npm run emit && npm run seal && npm run weave"
+  }
+}

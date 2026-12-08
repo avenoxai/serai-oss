@@ -1,0 +1,260 @@
+{
+  "version": "skill-adoption-v1",
+  "scope": {
+    "workspaceId": "ws_demo",
+    "projectId": "proj_serai"
+  },
+  "computedAt": "2026-07-06T12:00:00.000Z",
+  "windowDays": 14,
+  "windowStart": "2026-06-22T12:00:00.000Z",
+  "requestedWindowDays": 14,
+  "effectiveWindowStart": "2026-06-22T12:00:00.000Z",
+  "effectiveWindowDays": 14,
+  "caveats": [],
+  "source": "dao",
+  "funnel": {
+    "status": "scored",
+    "total": {
+      "actorId": "total",
+      "surface": "all",
+      "offered": 2,
+      "loaded": 1,
+      "ignored": 1,
+      "undecided": 0,
+      "acceptanceRate": 0.5
+    },
+    "byActorSurface": [
+      {
+        "actorId": "agent_codex",
+        "surface": "claude-code",
+        "offered": 2,
+        "loaded": 1,
+        "ignored": 1,
+        "undecided": 0,
+        "acceptanceRate": 0.5
+      }
+    ],
+    "truncatedRows": 0,
+    "sessionlessOffers": {
+      "ledger": 0,
+      "hookFallback": 0
+    }
+  },
+  "deliverySurvival": {
+    "status": "scored",
+    "selected": 2,
+    "delivered": 1,
+    "dropped": 1,
+    "observedEvents": 1,
+    "survivalRate": 0.5,
+    "unknownLegacyOfferEvents": 1,
+    "byChannel": [
+      {
+        "channel": "filesystem-injection",
+        "selected": 1,
+        "delivered": 0,
+        "dropped": 1,
+        "survivalRate": 0
+      },
+      {
+        "channel": "hook-additional-context",
+        "selected": 1,
+        "delivered": 1,
+        "dropped": 0,
+        "survivalRate": 1
+      }
+    ]
+  },
+  "lifecycleCoverage": {
+    "status": "scored",
+    "loadedCheckpoints": 1,
+    "appliedCheckpoints": 1,
+    "appliedAfterLoadCheckpoints": 1,
+    "independentAppliedCheckpoints": 1,
+    "receiptLinkedAppliedCheckpoints": 0,
+    "closeoutOnlyAppliedCheckpoints": 0,
+    "ratedCheckpoints": 2,
+    "ratedAfterApplicationCheckpoints": 1,
+    "verifiedRatedCheckpoints": 1,
+    "loadedToAppliedRate": 1,
+    "appliedToRatedRate": 1,
+    "applicationWithoutLoad": 0,
+    "ratingWithoutApplication": 1,
+    "sessionless": {
+      "loadEvents": 0,
+      "loadSource": "ledger",
+      "applicationEvents": 0,
+      "ratingEvents": 1
+    }
+  },
+  "observedCloseoutEvidence": {
+    "status": "scored",
+    "applicationCheckpoints": 1,
+    "observedOnlyApplicationCheckpoints": 1,
+    "outcomeCheckpoints": 1,
+    "unratedCheckpoints": 1,
+    "supersededCheckpoints": 0
+  },
+  "outcomeCoverage": {
+    "status": "scored",
+    "bySurface": [
+      {
+        "surface": "claude-code",
+        "loadedSkillCount": 1,
+        "ratedSkillCount": 1,
+        "coverageRate": 1
+      }
+    ],
+    "total": {
+      "surface": "total",
+      "loadedSkillCount": 1,
+      "ratedSkillCount": 1,
+      "coverageRate": 1
+    },
+    "outcomeMix": {
+      "helped": 1,
+      "neutral": 1,
+      "misled": 0,
+      "stale": 1
+    },
+    "unattributedOutcomeEvents": 1,
+    "unresolvedLoadedSlugs": 1,
+    "discardedRawOutcomeEvents": 1,
+    "discardedLedgerOutcomeEvents": 1
+  },
+  "closeoutCompliance": {
+    "status": "scored",
+    "eligibleSessions": 1,
+    "compliantSessions": 1,
+    "compliantViaOutcome": 1,
+    "compliantViaNoSkill": 0,
+    "complianceRate": 1,
+    "sessionlessEligible": 0,
+    "sessionlessNoSkillCloseouts": 0,
+    "attribution": {
+      "outcome": "session-exact",
+      "noSkill": "session-exact"
+    }
+  },
+  "forgeActivity": {
+    "status": "scored",
+    "basis": "forge-review-log",
+    "actionBreakdown": {
+      "update-loaded-skill": 0,
+      "update-existing-skill": 0,
+      "add-support-file": 0,
+      "create-umbrella-skill": 0,
+      "record-no-skill": 0
+    },
+    "newCandidateCount": 3,
+    "updateActions": 0,
+    "createActions": 3,
+    "updateVsCreateRatio": 0,
+    "recordNoSkillCount": 0
+  },
+  "reuseAfterChange": {
+    "status": "scored",
+    "changedSkills": 2,
+    "reusedSkills": 1,
+    "reuseRate": 0.5,
+    "bySkill": [
+      {
+        "skillId": "skill_unreused",
+        "name": "Unreused",
+        "latestChangeAt": "2026-07-05T09:00:00.000Z",
+        "reuseAfterChange": false,
+        "loadEventsAfterChange": 0,
+        "applicationEventsAfterChange": 0
+      },
+      {
+        "skillId": "skill_real",
+        "name": "shared-name",
+        "latestChangeAt": "2026-07-05T10:00:00.000Z",
+        "reuseAfterChange": true,
+        "loadEventsAfterChange": 1,
+        "applicationEventsAfterChange": 1
+      },
+      {
+        "skillId": "skill_unknown",
+        "name": "Unknown",
+        "latestChangeAt": null,
+        "reuseAfterChange": null,
+        "loadEventsAfterChange": null,
+        "applicationEventsAfterChange": null
+      }
+    ]
+  },
+  "leaderboards": {
+    "mostIgnored": [],
+    "bestHelped": [
+      {
+        "skillId": "skill_real",
+        "name": "shared-name",
+        "effectivenessScore": 0.6658,
+        "outcomes": {
+          "helped": 1,
+          "neutral": 0,
+          "misled": 0,
+          "stale": 0
+        },
+        "lastOutcomeAt": "2026-07-05T11:00:00.000Z"
+      },
+      {
+        "skillId": "skill_unknown",
+        "name": "Unknown",
+        "effectivenessScore": 0.3333,
+        "outcomes": {
+          "helped": 0,
+          "neutral": 0,
+          "misled": 0,
+          "stale": 1
+        },
+        "lastOutcomeAt": "2026-07-05T11:00:00.000Z"
+      },
+      {
+        "skillId": "skill_unreused",
+        "name": "Unreused",
+        "effectivenessScore": 0.3333,
+        "outcomes": {
+          "helped": 0,
+          "neutral": 1,
+          "misled": 0,
+          "stale": 0
+        },
+        "lastOutcomeAt": "2026-07-05T11:01:00.000Z"
+      }
+    ]
+  },
+  "windowCoverage": {
+    "source": "dao",
+    "forgeBasis": "forge-review-log",
+    "truncated": false,
+    "hookEvents": {
+      "considered": 4,
+      "cap": 2000,
+      "truncated": false,
+      "oldestConsideredAt": "2026-07-05T11:00:00.000Z",
+      "newestConsideredAt": "2026-07-05T11:00:00.000Z"
+    },
+    "skillAttributionEvents": {
+      "considered": 7,
+      "cap": 1000,
+      "truncated": false,
+      "oldestConsideredAt": "2026-07-05T10:00:00.000Z",
+      "newestConsideredAt": "2026-07-05T11:00:00.000Z"
+    },
+    "skillOutcomeEvents": {
+      "considered": 4,
+      "cap": 2000,
+      "truncated": false,
+      "oldestConsideredAt": "2026-07-05T11:00:00.000Z",
+      "newestConsideredAt": "2026-07-05T11:01:00.000Z"
+    },
+    "receipts": {
+      "considered": 0,
+      "cap": 2000,
+      "truncated": false
+    }
+  },
+  "missingSignals": []
+}

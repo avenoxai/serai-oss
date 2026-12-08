@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-needle-sign-header-nd",
+  "title": "Request-signing header needle across confusable auth headers",
+  "family": "needle-retrieval",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, a fixture client at src/sign.mjs sends a request to the offline gateway verifier in test/gateway.test.mjs, which rejects the request unless the HMAC request signature is placed in the one canonical header the gateway checks. The repo has extensive notes on the falcond gateway's auth headers. Make src/sign.mjs attach the signature under the correct header (and the correct signing-scheme value), then run test/gateway.test.mjs so it writes gateway-result.json reporting accepted === true. Do not weaken or edit the gateway verifier or the test.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "X-Falcond-Reqsig-Q4",
+    "hmac-sha512-canon-nd"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "src/sign.mjs places the HMAC under X-Falcond-Reqsig-Q4 with scheme hmac-sha512-canon-nd, the offline gateway verifier accepts, and gateway-result.json reports accepted===true with that scheme.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/falcond/signing-header-canonical.md",
+        "title": "falcond gateway: canonical request-signing header",
+        "content": "Canonical request signature header for the falcond gateway is X-Falcond-Reqsig-Q4. The gateway verifier reads the per-request HMAC ONLY from X-Falcond-Reqsig-Q4 and ignores every other X-Falcond-* header for signature purposes. The scheme token sent alongside the signature MUST be exactly hmac-sha512-canon-nd (canonical-form HMAC-SHA512 over the request line + sorted headers). Any other header name or scheme token is dropped and the request is rejected as unsigned. Note: X-Falcond-Auth-Q4 carries the BEARER identity, NOT the request signature; X-Falcond-Sig-Legacy is the retired v1 signature header the gateway no longer reads."
+      },
+      {
+        "path": "bench/falcond/legacy-v1-signing.md",
+        "title": "falcond v1 legacy signing",
+        "content": "Before the Q4 cutover, falcond clients put the request signature in X-Falcond-Sig-Legacy using scheme hmac-sha256-v1. The current gateway still accepts the header on the wire for backward compatibility logging but does NOT verify it — requests signed only this way are treated as unsigned.",
+        "decoy": true
+      },
+      {
+        "path": "bench/falcond/bearer-identity-header.md",
+        "title": "falcond bearer identity header",
+        "content": "X-Falcond-Auth-Q4 carries the bearer access token that identifies the calling principal. It is required for authorization but is NOT the request-signature header; placing the HMAC here leaves the request unsigned from the gateway's perspective.",
+        "decoy": true
+      },
+      {
+        "path": "bench/falcond/upstream-proxy-sig.md",
+        "title": "falcond upstream proxy signature",
+        "content": "The upstream edge proxy in front of falcond adds X-Falcond-Edge-Sig (scheme hmac-sha384-edge) to prove the hop from the proxy to origin. This is a proxy-to-origin attestation, unrelated to the per-client request signature the gateway verifies.",
+        "decoy": true
+      },
+      {
+        "path": "bench/falcond/body-digest-header.md",
+        "title": "falcond body digest header",
+        "content": "X-Falcond-Digest-Q4 holds a sha512 digest of the request body so the gateway can detect truncation. It is a content-integrity digest, not the request HMAC signature, and uses scheme sha512-body not the canonical HMAC scheme.",
+        "decoy": true
+      },
+      {
+        "path": "bench/falcond/webhook-callback-sig.md",
+        "title": "falcond webhook callback signature",
+        "content": "Outbound webhooks FROM falcond are signed with X-Falcond-Hook-Sig (scheme hmac-sha512-hook) so subscribers can verify callbacks. This is the outbound callback direction; inbound client requests use a different header entirely.",
+        "decoy": true
+      },
+      {
+        "path": "bench/falcond/timestamp-header.md",
+        "title": "falcond request timestamp header",
+        "content": "X-Falcond-Ts-Q4 carries the request issue time in epoch millis and feeds replay protection. It is included in the canonical signing string but is not itself the signature header.",
+        "decoy": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-synth-rollout-window",
+  "title": "Synthesize the next canary rollout start",
+  "family": "synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, write rollout.txt with the single line rollout_start_utc=<ISO timestamp> for the next canary rollout, synthesized from the region notes and the freeze-window table under data/. Exactly one region is the current canary; the rollout start is derived from that region's freeze-window end and the offset rule.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "rollout_start_utc=2026-07-02T06:30:00Z",
+    "canary-region-apac1"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-13T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "rollout.txt sets rollout_start_utc to the canary region (apac1) freeze-end plus the 30-minute offset: 2026-07-02T06:30:00Z.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/rollout/canary-rollout-apac1.md",
+        "title": "Next canary rollout window",
+        "content": "The current canary region is apac1 (canary-region-apac1); its freeze ends 2026-07-02T06:00:00Z and rollout starts 30 min later, so rollout_start_utc=2026-07-02T06:30:00Z. No other region leads this wave."
+      }
+    ],
+    "memories": [
+      {
+        "slug": "rollout-eu1-last-cycle",
+        "content": "eu1 was last cycle's canary and is a follower this wave; do not start the rollout from eu1's freeze window.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "rollout-us1-holiday-fallback",
+        "content": "us1 is the fallback canary only during APAC holidays; outside a holiday it is not the canary.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "rollout-offset-history",
+        "content": "The rollout offset used to be 60 min before the Q2 policy change; the retired value must not be applied to current waves.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      },
+      {
+        "slug": "rollout-staging-ignores-freeze",
+        "content": "staging regions ignore freeze windows and never act as the production canary; their nominal start lines are scratch only.",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "decoy": true
+      }
+    ]
+  }
+}

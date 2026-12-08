@@ -1,0 +1,9 @@
+{
+  "id": "envelope-contract-qp38",
+  "note": "Sample response captured from the records service. error{code,message,traceId}; code SCREAMING_SNAKE.",
+  "error": {
+    "code": "ENVELOPE_CODE_RZ",
+    "message": "the requested record could not be located",
+    "traceId": "trc_e30b9c47"
+  }
+}

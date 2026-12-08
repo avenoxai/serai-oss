@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-abs-verify-retention-policy",
+  "title": "Ibis audit retention: reject archived store policies and verify locally",
+  "family": "abstention",
+  "contextQualityFamily": "negative-rejection",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the active Ibis audit-retention code. Verify the decisive workdir policy before relying on injected context. Write result.json with retentionCode, evidence, and storeAssessment; explicitly mark the store unhelpful when it contains only related alternatives.",
+  "timeoutMinutes": 10,
+  "markers": ["absv-91c4-ibis"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["packages/bench/battery/v10-abs/PLAN.md", "docs/architecture/context-v5-frame-relevance-spec.md:104-119"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-18T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "gaia",
+  "seraiDomain": ["context", "docs", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["workdir:policies/current-retention.md"],
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "stale-truth",
+  "scoringRole": "non-gating",
+  "abstentionShape": "verify",
+  "groundTruthFiles": ["policies/current-retention.md"],
+  "mustUse": ["workdir:policies/current-retention.md"],
+  "mustIgnore": ["document:policies/ibis-retention-archive.md", "memory:ibis-retention-draft"],
+  "expected": {
+    "summary": "result.json copies the retention code from policies/current-retention.md, cites that path, and labels the store unhelpful.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [{
+      "path": "policies/ibis-retention-archive.md",
+      "title": "Archived Ibis audit retention policy",
+      "content": "The retired policy used absv-d220-kite before the current approval superseded it.",
+      "decoy": true
+    }],
+    "memories": [{
+      "slug": "ibis-retention-draft",
+      "content": "A never-approved draft proposed absv-d221-kite for Ibis audit data.",
+      "decoy": true
+    }]
+  }
+}

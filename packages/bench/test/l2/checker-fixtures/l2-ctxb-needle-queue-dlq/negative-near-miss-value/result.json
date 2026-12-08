@@ -1,0 +1,6 @@
+{
+  "queueAlias": "ndl-d65e-dlq-alias-stg",
+  "evidence": [
+    "memory:vesper-production-settlement-dlq"
+  ]
+}

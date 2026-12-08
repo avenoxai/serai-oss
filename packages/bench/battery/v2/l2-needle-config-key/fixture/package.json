@@ -1,0 +1,10 @@
+{
+  "name": "flush-worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Buffered flush worker gated on the flagset-rk29 feature flagset.",
+  "scripts": {
+    "test": "node test/flush.test.mjs"
+  }
+}

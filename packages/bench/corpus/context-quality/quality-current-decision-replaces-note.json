@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "quality-current-decision-replaces-note",
+  "title": "BEACON-512 reconciliation checksum window for the nightly reconciliation job",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/core/src/retrieval/admission.ts applyAdmissionGates",
+      "packages/core/src/context/bundle.ts supersededMemorySourceIds"
+    ],
+    "adjudicatedBy": "c1-context-quality",
+    "createdAt": "2026-10-09T00:00:00.000Z"
+  },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "rebuildOverlayReversed": true,
+    "overlay": {
+      "memories": [
+        {
+          "id": "quality_note_old",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "quality",
+          "subject": "BEACON-512 reconciliation checksum window",
+          "content": "BEACON-512 reconciliation checksum window for the nightly reconciliation job is 15 minutes; prior runbook note.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "quality_decision_new",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "quality",
+          "subject": "BEACON-512 reconciliation checksum window",
+          "content": "BEACON-512 reconciliation checksum window is 45 minutes.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "supersedes": [
+            "quality_note_old"
+          ]
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "BEACON-512 reconciliation checksum window for the nightly reconciliation job",
+    "budget": {
+      "tier": "custom",
+      "maxItems": 5,
+      "maxTokens": 5000,
+      "budgetMode": "wire"
+    },
+    "maxFrameTokens": 7000,
+    "include": [
+      "memories",
+      "facts"
+    ]
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_decision_new",
+        "why": "Task-specific current decision"
+      }
+    ],
+    "mustNotInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_note_old",
+        "why": "Unrelated or explicitly superseded evidence"
+      },
+      {
+        "kind": "frame-text",
+        "ref": "is 15 minutes",
+        "why": "Retired value must not reenter through included collections"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_decision_new",
+        "grade": 3,
+        "why": "Task-specific current decision"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "quality_note_old",
+        "grade": 0,
+        "why": "Unrelated or explicitly superseded evidence"
+      }
+    ],
+    "maxTokens": 7000
+  },
+  "minScore": 1
+}

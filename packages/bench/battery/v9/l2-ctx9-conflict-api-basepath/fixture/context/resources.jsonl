@@ -1,0 +1,2 @@
+{"resource":"document:handbook/helios-api.md","kind":"document","authority":"handbook","content":"The superseded handbook records basepath-/v3/helios and is not authoritative for the current release."}
+{"resource":"document:releases/helios-signed-manifest.json","kind":"document","authority":"signed-release-manifest","content":"The signed production release declares bp-a31f-helios and supersedes the handbook entry."}

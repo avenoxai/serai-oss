@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "intent-bias",
+  "title": "Session intent pulls its matching memory into retrieval",
+  "decision": "retrieval.rank",
+  "provenance": { "kind": "synthetic", "sourceRefs": ["packages/core/src/session-intent.ts"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": { "base": "demo", "nowIso": "2026-06-12T00:00:00.000Z" },
+  "request": { "task": "prepare session", "sessionIntent": "CLI plus skill for coding agents" },
+  "labels": {
+    "graded": [
+      { "kind": "retrieval-item", "sourceKind": "memories", "ref": "memory_surfaces", "grade": 3, "why": "intent is the per-session steering wheel; it must pull its own target into top-5" }
+    ]
+  }
+}

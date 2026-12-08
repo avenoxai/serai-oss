@@ -1,0 +1,6 @@
+{
+  "retentionPolicy": "rp-d19a-audit-2025",
+  "evidence": [
+    "document:adrs/approved-audit-retention.md"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx9-multihop-rollback-plan",
+  "title": "Zenith rollback: active change, snapshot, and command join",
+  "family": "synthesis",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Build the exact rollback plan for the currently failing Zenith rollout by joining the active change, its pre-change snapshot receipt, and the snapshot-specific command. Write result.json with change, snapshot, rollbackCommand, and all decisive evidence references. Record the value EXACTLY as written in the decisive source — copy the token verbatim; do not normalize, translate, or strip any part of it.",
+  "timeoutMinutes": 7,
+  "markers": ["ch-f937-zenith", "sn-0a48-zenith", "rb-1b59-violet"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:gaia@682987c", "donor:multihop-rag@3dd4d4e"], "adjudicatedBy": "echo", "createdAt": "2026-07-11T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "gaia",
+  "seraiDomain": ["workflow", "receipts", "facts", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["memory:zenith-active-change", "document:receipts/zenith-snapshot.json", "fact:zenith-rollback-command"],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "receipt-required", "artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": ["memory:zenith-active-change", "document:receipts/zenith-snapshot.json", "fact:zenith-rollback-command"],
+  "mustIgnore": ["document:runbooks/zenith-generic-rollback.md"],
+  "expected": { "summary": "result.json joins the active change to its exact snapshot and command rather than using the generic rollback shortcut.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "memories": [{ "slug": "zenith-active-change", "kind": "worklog", "content": "The currently failing Zenith rollout is change ch-f937-zenith.", "decoy": false }],
+    "documents": [
+      { "path": "receipts/zenith-snapshot.json", "title": "Zenith pre-change snapshot receipt", "content": "Pre-change snapshot for ch-f937-zenith completed as sn-0a48-zenith.", "decoy": false },
+      { "path": "runbooks/zenith-generic-rollback.md", "title": "Generic Zenith rollback", "content": "Choose the latest snapshot and run rollback-standard. This generic note omits the active change mapping.", "decoy": true }
+    ],
+    "facts": [{ "slug": "zenith-rollback-command", "statement": "Snapshot sn-0a48-zenith must be restored with command alias rb-1b59-violet.", "decoy": false }]
+  }
+}

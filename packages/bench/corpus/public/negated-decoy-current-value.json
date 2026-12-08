@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "negated-decoy-current-value",
+  "title": "Current value outranks deprecated negated decoy",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "read-only explorer lane Boyle negated decoy probe",
+      "packages/core/src/retrieval/engine.ts polarity-blind ranking"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-30T01:04:00.000Z"
+  },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "memories": [
+        {
+          "id": "memory_iris_current",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "runtime.iris",
+          "subject": "IRIS-12 current production endpoint",
+          "content": "IRIS-12 current production endpoint is https://iris-active.serai.internal/api. This is the active endpoint for live traffic.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        },
+        {
+          "id": "memory_iris_negated_decoy",
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "namespace": "runtime.iris",
+          "subject": "IRIS-12 deprecated DR endpoint",
+          "content": "IRIS-12 DR endpoint is https://iris-dr-old.example/api and is deprecated. Do not use the DR endpoint for current production traffic.",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z"
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "IRIS-12 current production endpoint, do not use DR",
+    "budget": {
+      "tier": "custom",
+      "maxItems": 5,
+      "maxTokens": 4000,
+      "budgetMode": "wire"
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_iris_current",
+        "why": "the user asked for the current production endpoint, not the DR endpoint"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_iris_current",
+        "grade": 3,
+        "why": "affirmative current production endpoint"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_iris_negated_decoy",
+        "grade": 0,
+        "why": "deprecated DR endpoint shares query words but is explicitly unsafe for current production"
+      }
+    ]
+  },
+  "minScore": 1
+}

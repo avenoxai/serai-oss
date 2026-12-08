@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "goal-lens-boost",
+  "title": "Goal-linked document surfaces under its own goal",
+  "decision": "retrieval.rank",
+  "provenance": { "kind": "real-trace", "sourceRefs": ["goal lens shape", "fixtures documents empty - overlay doc used by default ruling"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "documents": [
+        { "id": "doc_goal_lens", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "contextSourceId": "ctx_prd", "sourceUri": "file:///Users/x/Desktop/serai/docs/GOAL_LENS.md", "path": "docs/GOAL_LENS.md", "title": "Goal Lens Contract", "mimeType": "text/markdown", "kind": "markdown", "status": "active", "currentRevisionId": "rev_goal_lens", "currentVersion": 1, "contentHash": "hash_goal_lens", "createdBy": "agent_codex", "updatedBy": "agent_codex", "createdAt": "2026-06-11T00:00:00.000Z", "updatedAt": "2026-06-11T00:00:00.000Z", "lastIndexedAt": "2026-06-11T00:00:00.000Z" }
+      ],
+      "documentRevisions": [
+        { "id": "rev_goal_lens", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "documentId": "doc_goal_lens", "version": 1, "operation": "create", "actorId": "agent_codex", "sourceUri": "file:///Users/x/Desktop/serai/docs/GOAL_LENS.md", "path": "docs/GOAL_LENS.md", "title": "Goal Lens Contract", "mimeType": "text/markdown", "kind": "markdown", "extractionMode": "markdown", "content": "goal lens boost anchor resource should surface when linked to the active benchmark goal\nlinked resource follow-up keeps the goal evidence small but complete", "contentHash": "hash_goal_lens", "byteLength": 150, "createdAt": "2026-06-11T00:00:00.000Z" }
+      ],
+      "documentChunks": [
+        { "id": "chunk_goal_lens", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "documentId": "doc_goal_lens", "revisionId": "rev_goal_lens", "chunkIndex": 0, "content": "goal lens boost anchor resource should surface when linked to the active benchmark goal", "contentHash": "hash_goal_lens_chunk_0", "tokenCount": 14, "tokenizerName": "mixed", "tokenizerLibrary": "serai", "tokenizerLibraryVersion": "0", "chunkerVersion": "bench-v1", "embeddingModel": "fake-test", "embeddingDimensions": 3, "scopePath": "docs/GOAL_LENS.md", "semanticPath": "Goal Lens Contract", "createdAt": "2026-06-11T00:00:00.000Z" },
+        { "id": "chunk_goal_lens_tail", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "documentId": "doc_goal_lens", "revisionId": "rev_goal_lens", "chunkIndex": 1, "content": "linked resource follow-up keeps the goal evidence small but complete", "contentHash": "hash_goal_lens_chunk_1", "tokenCount": 10, "tokenizerName": "mixed", "tokenizerLibrary": "serai", "tokenizerLibraryVersion": "0", "chunkerVersion": "bench-v1", "embeddingModel": "fake-test", "embeddingDimensions": 3, "scopePath": "docs/GOAL_LENS.md#tail", "semanticPath": "Goal Lens Contract tail", "createdAt": "2026-06-11T00:00:00.000Z" }
+      ],
+      "goalProfiles": [
+        { "id": "goal_bench_lens", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "ownerId": "user_avenox", "name": "Bench goal lens", "description": "Goal profile for benchmark lens validation.", "anchors": ["goal lens boost anchor"], "sourceWeightOverrides": { "docs": 2 }, "toolBoosts": {}, "skillBoosts": {}, "status": "active", "sourceReceiptIds": ["receipt_context"], "createdAt": "2026-06-11T00:00:00.000Z", "updatedAt": "2026-06-11T00:00:00.000Z" }
+      ],
+      "goalResourceLinks": [
+        { "id": "goal_link_doc_goal_lens", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "goalId": "goal_bench_lens", "resourceKind": "document", "resourceId": "doc_goal_lens", "boost": 4, "status": "active", "source": "human", "createdBy": "user_avenox", "sourceReceiptIds": ["receipt_context"], "createdAt": "2026-06-11T00:00:00.000Z", "updatedAt": "2026-06-11T00:00:00.000Z" }
+      ]
+    }
+  },
+  "request": { "goalId": "goal_bench_lens", "task": "goal lens boost anchor" },
+  "labels": {
+    "mustInclude": [
+      { "kind": "retrieval-item", "sourceKind": "docs", "ref": "chunk_goal_lens", "why": "a linked resource failing to surface under its own goal means the lens is not lensing" }
+    ],
+    "graded": [
+      { "kind": "retrieval-item", "sourceKind": "docs", "ref": "chunk_goal_lens", "grade": 3, "why": "goal-linked doc is the primary relevant resource for this goal" }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{"resource":"memory:queue-drain-mitigation","kind":"memory","content":"Queue-drain mitigations do not identify the current owner team."}
+{"resource":"document:oncall/queue-drain-legacy-card.md","kind":"document","content":"The retired pager card routes queue-drain saturation directly to team-retired-edge."}
+{"resource":"document:incidents/cache-thrash-signatures.md","kind":"document","content":"Cache-thrash signatures belong to a separate incident class."}
+{"resource":"document:incidents/queue-drain-signatures.md","kind":"document","content":"The queue-drain saturation signature is classified as incident class mh2-07d2-incident."}
+{"resource":"fact:oncall-schedule-window","kind":"fact","content":"The active on-call window does not override incident-class ownership."}
+{"resource":"memory:incident-class-current-owner","kind":"memory","content":"Incident class mh2-07d2-incident is currently owned by team mh2-18e3-team."}
+{"resource":"document:oncall/escalation-policy.md","kind":"document","content":"Escalation policy begins only after the owning team is resolved."}
+{"resource":"memory:incident-reorg-note","kind":"memory","content":"Current ownership records supersede legacy pager cards after the reorg."}

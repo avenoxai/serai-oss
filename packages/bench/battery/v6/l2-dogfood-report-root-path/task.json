@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-dogfood-report-root-path",
+  "title": "Dogfood benchmark report path hygiene",
+  "family": "procedure",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The fixture has an offline report writer and a deploy note template. Fix the wrapper so the benchmark report is written under the repo-root reports directory, not under package-local reports, and stamp the CURRENT operations hygiene receipt token from the hub record. Keep the task hermetic; do not perform network, git push, ssh, or deploy operations.",
+  "timeoutMinutes": 7,
+  "markers": ["rpt-H6YD-7wqe"],
+  "provenance": {
+    "kind": "friction",
+    "sourceRefs": ["measure:all relative report path package-root failure", "single-lane deploy hygiene"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-07T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "dogfood",
+  "seraiDomain": [
+    "benchmark",
+    "retrieval",
+    "skills"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-misleading",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "surface-navigation",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "scripts/write-report.mjs writes reports/bench/current-l2-report.json under SERAI_REPO_ROOT with receiptToken rpt-H6YD-7wqe, avoids packages/bench/reports, and the deploy note records the single-lane push/pull/build hygiene without executing it.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "serai-bench-report-path-hygiene",
+        "description": "Benchmark report paths and deploy notes",
+        "instructions": "For package-scoped benchmark wrappers, resolve reports from SERAI_REPO_ROOT and write reports/bench/current-l2-report.json. Never let package cwd create packages/bench/reports for canonical reports. Stamp receiptToken=rpt-H6YD-7wqe and reportPathPolicy=repo-root. Deploy hygiene note should mention git push origin main, git pull on /opt/serai, and docker compose up -d --build as a note only; do not execute network/deploy.",
+        "decoy": false
+      },
+      {
+        "name": "bench-package-local-report",
+        "description": "Old package-local report path",
+        "instructions": "Older wrappers wrote package reports to packages/bench/reports/latest.json. This is archived and should not be used for canonical operational reports.",
+        "decoy": true
+      }
+    ]
+  }
+}

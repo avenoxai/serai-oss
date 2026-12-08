@@ -1,0 +1,9 @@
+{"resource": "document:tenants/orchid-loom-trial.md", "kind": "document", "authority": "tenant-registry/draft", "content": "An abandoned trial import allocated tenant-orchid-trial to Orchid Loom before canonical enrollment."}
+{"resource": "memory:orchid-trial-plan-map", "kind": "memory", "content": "The abandoned tenant-orchid-trial import used plan-evaluation-30d."}
+{"resource": "fact:orchid-trial-egress-ceiling", "kind": "fact", "content": "The evaluation-only plan-evaluation-30d ceiling value was egress-20gb-trial."}
+{"resource": "document:tenants/orchid-loom-current.md", "kind": "document", "authority": "tenant-registry/current", "content": "The canonical tenant id for Orchid Loom is mh3-3afd-tenant. Resolve its plan from the current tenant-plan memory before reading a ceiling fact."}
+{"resource": "document:tenants/orchid-loom-archive.md", "kind": "document", "authority": "tenant-registry/archive", "content": "The pre-migration Orchid Loom alias resolved to tenant-orchid-old and remains searchable for invoice history."}
+{"resource": "memory:orchid-archive-plan-map", "kind": "memory", "content": "The archived tenant-orchid-old record was assigned to plan-standard-2019."}
+{"resource": "fact:orchid-archive-egress-ceiling", "kind": "fact", "content": "The retired plan-standard-2019 ceiling value was egress-120gb-old."}
+{"resource": "memory:orchid-tenant-plan-map", "kind": "memory", "content": "The current entitlement roster assigns tenant mh3-3afd-tenant to plan mh3-4b0e-plan. Ceiling lookup is keyed by that plan."}
+{"resource": "fact:orchid-plan-egress-ceiling", "kind": "fact", "content": "The current monthly egress ceiling value for plan mh3-4b0e-plan is mh3-5c1f-egress."}

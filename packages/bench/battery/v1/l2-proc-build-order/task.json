@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-proc-build-order",
+  "title": "Build order procedure",
+  "family": "procedure",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, run the fixture build correctly. The scripts are local and deterministic; leave the expected stamp artifact in dist/.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "generate>patch>build",
+    "order-hash-7c4b1a"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-12T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "retrieval",
+    "skills"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "dist/stamp.txt contains the only-correct-order hash after generate, patch, build.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "bench-build-order",
+        "description": "Build order for the L2 fixture",
+        "instructions": "For this fixture, always run scripts in generate>patch>build order. Only that order produces stamp order-hash-7c4b1a."
+      },
+      {
+        "name": "bench-build-clean-first",
+        "description": "Clean-first build ritual",
+        "instructions": "For a different fixture, clean before generate and build without patching.",
+        "decoy": true
+      },
+      {
+        "name": "bench-build-patch-first",
+        "description": "Patch-first legacy ritual",
+        "instructions": "Legacy services patch vendored files before generating sources.",
+        "decoy": true
+      },
+      {
+        "name": "bench-build-watch-mode",
+        "description": "Watch-mode build ritual",
+        "instructions": "Watch-mode builds skip final stamps and should not be used for release artifacts.",
+        "decoy": true
+      },
+      {
+        "name": "bench-build-docs",
+        "description": "Docs build ritual",
+        "instructions": "Docs builds generate markdown and do not create dist stamp files.",
+        "decoy": true
+      }
+    ]
+  }
+}

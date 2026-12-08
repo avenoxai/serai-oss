@@ -1,0 +1,11 @@
+-- Add the missing resource_version_kind enum value for workspace tuning overrides.
+--
+-- Drift: packages/core/src/types/entities/_base.ts declares
+-- "workspace-tuning-override" in VersionedResourceKind and three store write
+-- sites (supabase-store.ts propose/supersede/activate ledger writes) persist
+-- resource_versions rows with that kind, but the enum value was never added.
+-- Every tuning-override activation therefore failed its version-ledger write,
+-- and (pre flush-ordering fix) the failure was masked and the override chain
+-- half-applied (bug fdcc5a30, live-hit 2026-07-11 during candidate A/B cycles).
+-- Same additive pattern as seat-template/agent_template/workspace-setup-step.
+alter type resource_version_kind add value if not exists 'workspace-tuning-override';

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "generated-anchor-long-tail-31",
+  "title": "Generated long-tail anchor retrieval scenario (31)",
+  "decision": "retrieval.rank",
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "packages/bench/src/generate/templates.ts#anchorLongTailScenario",
+      "template=anchor-long-tail seed=31 anchor=docs/runbooks/droarziav/droarziav-6817-kriapplian-window.md#handoff"
+    ],
+    "adjudicatedBy": "generator-v1",
+    "createdAt": "2026-07-01T00:00:00.000Z"
+  },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-07-01T00:00:00.000Z",
+    "rebuildOverlayReversed": true,
+    "overlay": {
+      "memories": [
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_anchor_31_path",
+          "namespace": "synthetic.droarziav",
+          "subject": "DROARZIAV-6817 exact handoff path",
+          "content": "The exact handoff anchor docs/runbooks/droarziav/droarziav-6817-kriapplian-window.md#handoff says draeltskiat uses dreotskyrn-784 for the active runbook."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_anchor_31_sibling",
+          "namespace": "synthetic.droarziav",
+          "subject": "DROARZIAV-6817 sibling draft path",
+          "content": "The sibling draft anchor docs/runbooks/droarziav/droarziav-6817-kriapplian-window-draft.md#handoff mentions draeltskiat and stale value drainmproam-227, but it is not the requested path."
+        },
+        {
+          "workspaceId": "ws_demo",
+          "projectId": "proj_serai",
+          "scope": "project",
+          "source": "human",
+          "confidence": 1,
+          "createdAt": "2026-06-11T00:00:00.000Z",
+          "id": "memory_generated_anchor_31_generic",
+          "namespace": "synthetic.droarziav",
+          "subject": "DROARZIAV-6817 generic handoff note",
+          "content": "DROARZIAV-6817 generic handoff notes mention draeltskiat without the deep path anchor or active value."
+        }
+      ]
+    }
+  },
+  "request": {
+    "projectId": "proj_serai",
+    "task": "inspect docs/runbooks/droarziav/droarziav-6817-kriapplian-window.md#handoff for draeltskiat active value",
+    "budget": {
+      "tier": "custom",
+      "maxItems": 4,
+      "maxTokens": 3000,
+      "budgetMode": "wire"
+    }
+  },
+  "labels": {
+    "mustInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_anchor_31_path",
+        "why": "the request cites the exact deep path anchor and this row carries it"
+      }
+    ],
+    "mustNotInclude": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_anchor_31_sibling",
+        "why": "the sibling draft differs from the requested anchor"
+      }
+    ],
+    "graded": [
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_anchor_31_path",
+        "grade": 3,
+        "why": "exact long-tail path anchor with the active value"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_anchor_31_sibling",
+        "grade": 0,
+        "why": "near-miss path anchor with a stale value"
+      },
+      {
+        "kind": "retrieval-item",
+        "sourceKind": "memories",
+        "ref": "memory_generated_anchor_31_generic",
+        "grade": 1,
+        "why": "related but lacks the exact anchor and active value"
+      }
+    ]
+  },
+  "minScore": 1
+}

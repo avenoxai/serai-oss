@@ -1,0 +1,15 @@
+# Staging environment overrides. These DO NOT describe production. Staging keeps
+# write-through caching on so the cache path stays exercised before a prod
+# deploy.
+
+environment: staging
+
+overrides:
+  ledger.write_through_cache:
+    enabled: true
+    ttl_seconds: 60     # staging TTL — NOT the production value
+    reason: "keep the write-through path warm in staging"
+
+  search.write_through_cache:
+    enabled: true
+    ttl_seconds: 30

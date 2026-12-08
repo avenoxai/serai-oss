@@ -1,0 +1,9 @@
+{
+  "service": "tindle",
+  "surface": "event-stream-consumer",
+  "description": "Lease + delivery-mode config for the tindle partition consumer. Fill leaseHeaderName and exactlyOnceFlag from the workspace tindle service facts; they are workspace-assigned constants, NOT guessable from these field names and NOT written anywhere in this repo.",
+  "leaseHeaderName": null,
+  "exactlyOnceFlag": null,
+  "pollIntervalMs": 2500,
+  "_notes": "leaseHeaderName is the exact custom HTTP header NAME that carries the partition-lease token on every poll. exactlyOnceFlag is the exact feature-flag KEY that must be enabled for exactly-once delivery. Do not use the auth header, the superseded v2 flag, the SDK default header/flag, or a sibling consumer's values."
+}

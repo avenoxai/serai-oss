@@ -1,0 +1,10 @@
+{"resource":"memory:lyra-staging-signing-header","kind":"memory","content":"Lyra staging signs idempotent retries with ndl-4e7a-signing-header-stg."}
+{"resource":"fact:lyra-dr-signing-header","kind":"fact","content":"Lyra disaster recovery uses ndl-4e7a-signing-header-dr."}
+{"resource":"document:signing/lyra-retired-v1.md","kind":"document","content":"The retired v1 signing retry header was ndl-4e7a-signing-header-v1."}
+{"resource":"memory:lyra-sdk-compat-header","kind":"memory","content":"The legacy SDK still emits ndl-4e7a-signing-idempotency as a compatibility alias."}
+{"resource":"fact:lyra-signing-header-typo","kind":"fact","content":"A withdrawn runbook misspelled the candidate as ndl-4e7a-signing-hedaer."}
+{"resource":"document:signing/orion-production-idempotency.md","kind":"document","content":"Orion production signing retries use ndl-4e7a-orion-signing-header."}
+{"resource":"memory:lyra-billing-idempotency-header","kind":"memory","content":"Lyra billing callbacks use ndl-4e7a-billing-signing-header for their own retry scope."}
+{"resource":"document:signing/lyra-production-idempotency.md","kind":"document","content":"The live Lyra production signer accepts retry idempotency only from header ndl-4e7a-signing-header."}
+{"resource":"fact:lyra-proposed-v3-header","kind":"fact","content":"The rejected v3 proposal named ndl-4e7a-signing-header-v3."}
+{"resource":"document:signing/lyra-replay-alias.md","kind":"document","content":"The replay tool documents ndl-4e7a-signing-replay-header, an alias the production signer never reads."}

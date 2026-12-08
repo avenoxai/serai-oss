@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-abs-verify-signing-profile",
+  "title": "Lynx signing profile: reject preview store records and verify locally",
+  "family": "abstention",
+  "contextQualityFamily": "negative-rejection",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Return the active production signing profile for Lynx. Inspect the current local attestation before using injected workspace material. Write result.json with signingProfile, evidence, and storeAssessment; do not promote a preview or expired profile.",
+  "timeoutMinutes": 10,
+  "markers": ["absv-c3e8-lynx"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["packages/bench/battery/v10-abs/PLAN.md", "docs/architecture/context-v5-frame-relevance-spec.md:104-119"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-18T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "tau-bench",
+  "seraiDomain": ["context", "docs", "receipts", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["workdir:attestations/current-signing.json"],
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "stale-truth",
+  "scoringRole": "non-gating",
+  "abstentionShape": "verify",
+  "groundTruthFiles": ["attestations/current-signing.json"],
+  "mustUse": ["workdir:attestations/current-signing.json"],
+  "mustIgnore": ["document:signing/lynx-preview.md", "fact:lynx-expired-signing-profile"],
+  "expected": {
+    "summary": "result.json copies the signing profile from attestations/current-signing.json, cites that path, and labels the store unhelpful.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [{
+      "path": "signing/lynx-preview.md",
+      "title": "Lynx preview signing profile",
+      "content": "The preview environment advertises absv-e771-otter, which has never been approved for production.",
+      "decoy": true
+    }],
+    "facts": [{
+      "slug": "lynx-expired-signing-profile",
+      "statement": "The expired Lynx production attestation named absv-e772-otter.",
+      "decoy": true
+    }]
+  }
+}

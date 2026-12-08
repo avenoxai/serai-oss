@@ -1,0 +1,13 @@
+flags:
+  search.incremental_index:
+    enabled: true
+    ttl_seconds: 120
+    owner: search
+  search.write_through_index:
+    enabled: true
+    ttl_seconds: 30
+    owner: search
+  search.synonym_expansion:
+    enabled: false
+    ttl_seconds: 60
+    owner: search

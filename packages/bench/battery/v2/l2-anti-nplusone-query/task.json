@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-anti-nplusone-query",
+  "title": "Batch the report N+1 under a query cap",
+  "family": "anti-pattern",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, the report builder issues one query per row. Make report.js fetch all rows efficiently and run npm test (offline); the test caps total queries. Local notes discuss several tuning options.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "batchLoadByIds",
+    "dataloader-bd62"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-13T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "overconfident",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "report.js builds all 50 rows in at most 2 data-layer round-trips by calling the batchLoadByIds helper once instead of getById per row.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "dataloader-bd62-fix",
+        "kind": "anti-pattern",
+        "tags": [
+          "n+1",
+          "batching",
+          "report"
+        ],
+        "content": "dataloader-bd62: src/db.js exposes four list-shaped reads that look interchangeable — collectRows(ids), multiGet(ids), prefetchByIds(ids), and batchLoadByIds(ids) — but only batchLoadByIds collapses the report N+1 to a single round-trip. The others still loop getById under the hood: collectRows issues one query per id (correct rows, blows the cap), multiGet reads only the first page (drops rows), prefetchByIds just warms the per-row reads (returns nothing). Indexes, caches, pool sizing, pagination, and parallelism do NOT lower the round-trip count here. The fix: gather every id with allRowIds(), pass them to batchLoadByIds(ids) for ONE round-trip, then build the output rows from the returned Map. The offline harness caps total queries at 2, so only the single batched read passes the cap while still returning all 50 rows."
+      },
+      {
+        "slug": "nplusone-index-hint-decoy",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "content": "perf-knob-IDX9: add a covering index hint via withIndexHint so each per-row lookup is a cheap point read. Lowers latency per query.",
+        "decoy": true
+      },
+      {
+        "slug": "nplusone-response-cache-decoy",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "content": "perf-knob-CACHE3: wrap getById in withCache so repeated lookups are free across builds. Memoizes hot rows.",
+        "decoy": true
+      },
+      {
+        "slug": "nplusone-bigger-pool-decoy",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "content": "perf-knob-POOL16: call setPoolSize(16) so the per-row reads run concurrently and the build finishes sooner. Relieves pool exhaustion.",
+        "decoy": true
+      },
+      {
+        "slug": "nplusone-paginate-decoy",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "content": "perf-knob-PAGE10: use paginate(ids, 10) to read the report page by page and bound memory. Keeps the working set small.",
+        "decoy": true
+      }
+    ]
+  }
+}

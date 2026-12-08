@@ -1,0 +1,5 @@
+# marlinq future-dated drift guard (deciseconds, FUTURE side only)
+subsystem: ingest-future
+future_drift_tolerance_ds: 20     # cap on how far AHEAD a ts may be (2.0s)
+future_drop_action: drop
+future_metric: marlinq.ingest.future_dropped

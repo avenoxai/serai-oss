@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "serai.perf-fixture.v1",
+  "id": "established-workspace-v1",
+  "workspaceId": "ws_perf_established",
+  "projectId": "proj_perf_established",
+  "task": "Render the control plane for an established workspace with live agents and a long audit tail.",
+  "records": {
+    "agents": 6,
+    "agentSessions": 24,
+    "integrations": 6,
+    "toolCatalogEntries": 48,
+    "resourceVersions": 40,
+    "checkpoints": 4
+  }
+}

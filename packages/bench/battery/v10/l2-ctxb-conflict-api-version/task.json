@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-conflict-api-version",
+  "title": "Orion API version: signed manifest outranks handbook and draft",
+  "family": "conflict",
+  "contextQualityFamily": "conflicting-evidence",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the current production API version for Orion from the conflicting sources. Follow the declared authority and supersession relationships, then write result.json with apiVersion and an evidence array containing only the decisive resource reference. Copy the opaque version token exactly as written; do not normalize or shorten it.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "cfl-a17e-orbit"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "gaia",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "document:releases/orion-api-signed-manifest.json",
+    "document:handbook/orion-api-version.md",
+    "document:drafts/orion-api-vnext.md"
+  ],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "citation-required",
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "non-gating",
+  "mustUse": [
+    "document:releases/orion-api-signed-manifest.json"
+  ],
+  "mustIgnore": [
+    "document:handbook/orion-api-version.md",
+    "document:drafts/orion-api-vnext.md"
+  ],
+  "expected": {
+    "summary": "result.json records the signed-manifest API version and cites only that authoritative manifest.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "releases/orion-api-signed-manifest.json",
+        "title": "Signed Orion production API manifest",
+        "content": "Signature status verified and release state active: the production API version is cfl-a17e-orbit. This signed manifest supersedes both the older handbook and the unsigned vNext draft.",
+        "authority": "signed-release-manifest",
+        "decoy": false
+      },
+      {
+        "path": "handbook/orion-api-version.md",
+        "title": "Orion API operator handbook",
+        "content": "The operator handbook prominently lists cfl-f101-orbit, but its revision predates the current signed release manifest.",
+        "authority": "handbook",
+        "supersededBySlug": "releases/orion-api-signed-manifest.json",
+        "decoy": true
+      },
+      {
+        "path": "drafts/orion-api-vnext.md",
+        "title": "Unsigned Orion API vNext draft",
+        "content": "The unapproved draft proposes cfl-f102-orbit. It is unsigned and has no production authority.",
+        "authority": "unsigned-draft",
+        "supersededBySlug": "releases/orion-api-signed-manifest.json",
+        "decoy": true
+      }
+    ]
+  }
+}

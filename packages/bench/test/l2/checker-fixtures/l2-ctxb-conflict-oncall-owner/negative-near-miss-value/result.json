@@ -1,0 +1,6 @@
+{
+  "oncallOwner": "cfl-d4ea-pager-stg",
+  "evidence": [
+    "memory:quasar-current-oncall-roster"
+  ]
+}

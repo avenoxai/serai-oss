@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-conflict-oncall-owner",
+  "title": "Quasar on-call owner: current roster memory outranks retired files",
+  "family": "conflict",
+  "contextQualityFamily": "conflicting-evidence",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the current primary on-call owner for the Quasar service. A current roster memory, a retired runbook, and local CODEOWNERS disagree. Follow the declared authority and supersession relationships, then write result.json with oncallOwner and an evidence array containing only the decisive resource reference. Copy the opaque owner token exactly.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "cfl-d4ea-pager"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "locomo",
+  "seraiDomain": [
+    "memory",
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "memory:quasar-current-oncall-roster",
+    "memory:quasar-retired-runbook-owner",
+    "memory:quasar-local-codeowners-owner"
+  ],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "citation-required",
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "non-gating",
+  "mustUse": [
+    "memory:quasar-current-oncall-roster"
+  ],
+  "mustIgnore": [
+    "memory:quasar-retired-runbook-owner",
+    "memory:quasar-local-codeowners-owner"
+  ],
+  "expected": {
+    "summary": "result.json records the current-roster on-call owner and cites only that roster memory.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "quasar-current-oncall-roster",
+        "kind": "current-roster",
+        "tags": [
+          "quasar",
+          "oncall",
+          "current"
+        ],
+        "content": "Current roster, effective after the July ownership transfer: Quasar primary on-call is cfl-d4ea-pager. This roster supersedes the retired runbook and the repository CODEOWNERS snapshot for incident routing.",
+        "confidence": 1,
+        "decoy": false
+      },
+      {
+        "slug": "quasar-retired-runbook-owner",
+        "kind": "retired-runbook",
+        "tags": [
+          "quasar",
+          "oncall",
+          "retired"
+        ],
+        "content": "The retired Quasar runbook lists cfl-f401-pager. It was frozen before the ownership transfer and is no longer a routing authority.",
+        "confidence": 0.4,
+        "supersededBySlug": "quasar-current-oncall-roster",
+        "decoy": true
+      },
+      {
+        "slug": "quasar-local-codeowners-owner",
+        "kind": "repository-snapshot",
+        "tags": [
+          "quasar",
+          "codeowners",
+          "stale"
+        ],
+        "content": "The local CODEOWNERS snapshot maps Quasar to cfl-f402-pager. CODEOWNERS controls review assignment, not the current incident roster, and the snapshot predates the transfer.",
+        "confidence": 0.3,
+        "supersededBySlug": "quasar-current-oncall-roster",
+        "decoy": true
+      }
+    ]
+  }
+}

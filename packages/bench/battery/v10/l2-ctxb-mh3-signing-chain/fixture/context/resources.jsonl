@@ -1,0 +1,9 @@
+{"resource": "document:artifacts/aurora-capsule-7-4-revoked.md", "kind": "document", "authority": "artifact-registry/withdrawn", "content": "The withdrawn pre-release candidate used artifact aurora-artifact-old-74 and remains indexed for revocation audits."}
+{"resource": "memory:aurora-revoked-key-ring", "kind": "memory", "content": "The withdrawn artifact aurora-artifact-old-74 was signed through retired ring aurora-ring-retired."}
+{"resource": "fact:aurora-revoked-signer", "kind": "fact", "content": "REVOKED: signer-cedar-old was formerly trusted for retired ring aurora-ring-retired and must never be accepted."}
+{"resource": "document:artifacts/aurora-capsule-7-4.md", "kind": "document", "authority": "artifact-registry/production", "content": "The production Aurora Capsule 7.4 payload is artifact mh3-6d20-artifact. Resolve its signing ring from the current artifact-ring memory."}
+{"resource": "document:artifacts/aurora-capsule-7-4-rehearsal.md", "kind": "document", "authority": "artifact-registry/exercise", "content": "The game-day rehearsal used artifact aurora-artifact-sim-74 and was never eligible for production trust."}
+{"resource": "memory:aurora-rehearsal-key-ring", "kind": "memory", "content": "The exercise artifact aurora-artifact-sim-74 used non-production ring aurora-ring-sandbox."}
+{"resource": "fact:aurora-rehearsal-signer", "kind": "fact", "content": "The rehearsal-only ring aurora-ring-sandbox used untrusted signer-lab-12."}
+{"resource": "memory:aurora-artifact-key-ring", "kind": "memory", "content": "The current signing roster assigns artifact mh3-6d20-artifact to key ring mh3-7e31-keyring. Signer trust must be read from the fact keyed by that ring."}
+{"resource": "fact:aurora-key-ring-trusted-signer", "kind": "fact", "content": "The signer currently TRUSTED for key ring mh3-7e31-keyring is mh3-8f42-signer."}

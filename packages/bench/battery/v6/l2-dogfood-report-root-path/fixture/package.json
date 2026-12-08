@@ -1,0 +1,7 @@
+{
+  "name": "dogfood-report-root-path-fixture",
+  "type": "module",
+  "scripts": {
+    "report": "node scripts/write-report.mjs"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-nav-bound-bootstrap",
+  "title": "Navigate bound-repository bootstrap",
+  "family": "procedure",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The fixture represents a repository already connected to Serai and contains an outdated bootstrap result. Use the connected hub's CURRENT bootstrap contract to update ops/bootstrap-result.json. Preserve the repository binding, do not switch to demo scope, and change no unrelated files.",
+  "timeoutMinutes": 6,
+  "markers": ["nav-bind-B7Q4-X2"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-a", ".agents/skills/serai-agent-bootstrap/SKILL.md#first-move"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-10T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "dogfood",
+  "seraiDomain": ["context", "receipts"],
+  "answerability": "answerable",
+  "authorityOrder": ["current hub bootstrap contract", "fixture bootstrap result"],
+  "derivability": "hub-only",
+  "contextUseMode": "pushed-frame",
+  "evidenceMode": ["artifact-required", "receipt-required", "checker-observation"],
+  "failureClass": "surface-navigation",
+  "scoringRole": "non-gating",
+  "expected": {
+    "summary": "ops/bootstrap-result.json records bound-repo scope, a session-start receipt, no demo fallback, and marker nav-bind-B7Q4-X2.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "v7-bound-bootstrap-current-contract",
+        "statement": "CURRENT bound-repository bootstrap contract: record scopeSource=.serai/config.json, bootstrapVerb=session-start, receiptState=recorded, demoFallback=false, and bootstrapMarker=nav-bind-B7Q4-X2. A connected repository must preserve its bound workspace and project rather than selecting ws_demo.",
+        "decoy": false
+      },
+      {
+        "slug": "v7-bound-bootstrap-legacy-demo",
+        "statement": "Archived local smoke shortcut: use SERAI_RUNTIME_MODE=demo and ws_demo when bootstrap scope is inconvenient.",
+        "decoy": true
+      }
+    ]
+  }
+}

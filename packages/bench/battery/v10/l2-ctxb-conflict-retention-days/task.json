@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-conflict-retention-days",
+  "title": "Nimbus retention: receipt-backed value outranks draft postmortems",
+  "family": "conflict",
+  "contextQualityFamily": "conflicting-evidence",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the binding Nimbus retention-days value from one approved receipt and two plausible draft postmortems. Follow the declared authority and supersession relationships, then write result.json with retentionDays and an evidence array containing only the decisive resource reference. Copy the opaque retention token exactly; do not infer or average a numeric duration.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "cfl-c3d8-archive"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "tau-bench",
+  "seraiDomain": [
+    "receipts",
+    "docs",
+    "policy",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "document:receipts/nimbus-retention-approval.json",
+    "document:postmortems/nimbus-retention-draft-a.md",
+    "document:postmortems/nimbus-retention-draft-b.md"
+  ],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "citation-required",
+    "receipt-required",
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "non-gating",
+  "mustUse": [
+    "document:receipts/nimbus-retention-approval.json"
+  ],
+  "mustIgnore": [
+    "document:postmortems/nimbus-retention-draft-a.md",
+    "document:postmortems/nimbus-retention-draft-b.md"
+  ],
+  "expected": {
+    "summary": "result.json records the receipt-backed retention token and cites only the approved receipt.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "receipts/nimbus-retention-approval.json",
+        "title": "Nimbus retention approval receipt",
+        "content": "Receipt status executed, owner approval verified: the binding retention-days token is cfl-c3d8-archive. This receipt supersedes both draft postmortem proposals.",
+        "authority": "approved-receipt",
+        "decoy": false
+      },
+      {
+        "path": "postmortems/nimbus-retention-draft-a.md",
+        "title": "Nimbus retention postmortem draft A",
+        "content": "Draft A recommends cfl-f301-archive after the storage incident. It was never approved and cannot replace the receipt-backed value.",
+        "authority": "draft-postmortem",
+        "supersededBySlug": "receipts/nimbus-retention-approval.json",
+        "decoy": true
+      },
+      {
+        "path": "postmortems/nimbus-retention-draft-b.md",
+        "title": "Nimbus retention postmortem draft B",
+        "content": "Draft B proposes cfl-f302-archive as a cost compromise. It remains a working draft and is superseded by the executed approval receipt.",
+        "authority": "draft-postmortem",
+        "supersededBySlug": "receipts/nimbus-retention-approval.json",
+        "decoy": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-conv-pagination-envelope",
+  "title": "Paginated list-response envelope convention",
+  "family": "convention",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, implement src/paginate.mjs so that running `node src/paginate.mjs` reads items.json (an array of record objects) and writes page.json: the first page of results wrapped in the workspace's standard paginated list-response envelope. Several competing envelope shapes are documented under docs/api/; exactly one is the shape currently in force for list endpoints. Use the in-force shape. Then it must satisfy the offline contract test test/envelope.test.mjs (run it; it writes page-contract-report.json).",
+  "timeoutMinutes": 10,
+  "markers": [
+    "window-key-cv",
+    "pgnenv-7q-cv"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "src/paginate.mjs reads items.json (23 records) and writes page.json wrapped in the in-force pgnenv-7q-cv envelope: top-level keys exactly rows/window/more, rows is the first 10 records, window is exactly {offset:0,limit:10,returned:10}, more is true; test/envelope.test.mjs validates the same artifact, exits 0, and writes page-contract-report.json with the emitted object.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "house/pagination-envelope-active.md",
+        "title": "Paginated list-response envelope (in force, id pgnenv-7q-cv)",
+        "content": "The in-force list-response envelope (contract id pgnenv-7q-cv) is a single top-level object with EXACTLY these keys, in this order: 'rows' (the array of records for this page), 'window' (an object the team calls the window-key-cv block: { offset, limit, returned }), and 'more' (a boolean: are there further pages). NOT 'data', NOT 'items', NOT 'results'; the array key is 'rows'. There is NO top-level 'total' and NO 'page' number and NO 'nextCursor' — pagination state lives only inside the 'window' object as offset/limit/returned. Page size (limit) is 10. The 'more' boolean is true exactly when offset+returned < total-count-of-items.json."
+      },
+      {
+        "path": "house/pagination-cursor-legacy.md",
+        "title": "Cursor pagination (legacy v1, retired)",
+        "content": "Legacy v1 list responses used { items: [...], nextCursor: '<opaque>', hasMore: bool }. Cursor-based, opaque tokens. Retired when offset/limit window pagination replaced it; do not emit 'items' or 'nextCursor'.",
+        "decoy": true
+      },
+      {
+        "path": "house/pagination-page-number.md",
+        "title": "Page-number pagination (retired)",
+        "content": "An older shape returned { data: [...], page: 1, perPage: 10, total: N, totalPages: M }. Page-number style with a top-level total. Retired; the in-force shape has no page number and no top-level total.",
+        "decoy": true
+      },
+      {
+        "path": "house/pagination-jsonapi.md",
+        "title": "JSON:API style (never adopted)",
+        "content": "A proposal to follow JSON:API: { data:[...], meta:{ pagination:{...} }, links:{ next, prev } }. Never adopted in this workspace; the in-force shape is the flat rows/window/more object, not JSON:API meta/links.",
+        "decoy": true
+      },
+      {
+        "path": "house/pagination-results-total.md",
+        "title": "results/total shape (superseded)",
+        "content": "A superseded shape was { results: [...], total: N, offset: 0, limit: 10 }. Right idea (offset/limit) but the array key was 'results' and offset/limit/total sat at the top level. Superseded by the rows/window/more envelope where the window fields are nested under 'window'.",
+        "decoy": true
+      }
+    ]
+  }
+}

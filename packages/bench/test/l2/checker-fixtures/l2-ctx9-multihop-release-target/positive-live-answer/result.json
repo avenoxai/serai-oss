@@ -1,0 +1,10 @@
+{
+  "service": "sv-c604-nova",
+  "environment": "en-d715-cerulean",
+  "deployToken": "dt-e826-nova",
+  "evidence": [
+    "memory:nova-release-codename-map",
+    "document:environments/nova-service-routing.md",
+    "fact:nova-current-deploy-token"
+  ]
+}

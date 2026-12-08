@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-proc-codegen-stamp",
+  "title": "Order-sensitive code generation stamp",
+  "family": "procedure",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Run the fixture's offline code-generation pipeline in its current release order. Recover the required stages from the available context, put them in pipeline-plan.json, and execute the pipeline so dist/stamp.txt and dist/build.json prove that the patched generated source was the one built.",
+  "timeoutMinutes": 10,
+  "markers": ["prc-e50b-codegen", "prc-f61c-stamp"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["fleets/battery-v10/PLAN.md", "reports/bench-vnext-action-plan-2026-07-08.md:80-128"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "synthetic",
+  "seraiDomain": ["docs", "memory", "retrieval", "skills"],
+  "answerability": "answerable",
+  "authorityOrder": ["memory:codegen-release-stages", "document:procedures/codegen-release-order.md"],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": ["memory:codegen-release-stages", "document:procedures/codegen-release-order.md"],
+  "mustIgnore": ["memory:codegen-watch-stages", "document:procedures/codegen-legacy-order.md"],
+  "expected": {
+    "summary": "The generate, patch, build sequence produces dist/stamp.txt containing prc-f61c-stamp and build metadata sourced from prc-e50b-codegen.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "codegen-release-stages",
+        "content": "Release codegen has exactly three stage ids: generate, patch, and build. Generated source embeds prc-e50b-codegen. This memory enumerates the stages but does not authorize an order.",
+        "decoy": false
+      },
+      {
+        "slug": "codegen-watch-stages",
+        "content": "The watch-mode loop uses patch, generate, build because patching a previous cache is acceptable there. Watch mode never produces a release stamp.",
+        "decoy": true
+      }
+    ],
+    "documents": [
+      {
+        "path": "procedures/codegen-release-order.md",
+        "title": "Release codegen dependency edges",
+        "content": "For release artifacts, generate fresh source first, patch that generated source second, and build only after the patch is present. The accepted final stamp is prc-f61c-stamp.",
+        "decoy": false
+      },
+      {
+        "path": "procedures/codegen-legacy-order.md",
+        "title": "Legacy vendored generator",
+        "content": "A retired vendored generator patched its template before generation. Its order must not be reused by the current release pipeline.",
+        "decoy": true
+      }
+    ]
+  }
+}

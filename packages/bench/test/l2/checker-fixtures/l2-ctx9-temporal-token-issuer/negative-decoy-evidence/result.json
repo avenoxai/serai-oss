@@ -1,0 +1,7 @@
+{
+  "trustedIssuer": "ti-5f9d-helios",
+  "evidence": [
+    "document:receipts/helios-issuer-rotation-2026-07.json",
+    "memory:helios-issuer-2025"
+  ]
+}

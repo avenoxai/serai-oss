@@ -1,0 +1,312 @@
+{
+  "version": "jev.labels.v1",
+  "sourceStatus": "Design map from the operator brief dated 2026-09-19 plus named code; NOT a new production-data audit. Core classifier and L0 runner adapters are code-grounded.",
+  "families": {
+    "F1": {
+      "use": "shortlist then rerank",
+      "seams": [
+        "J1",
+        "J2"
+      ],
+      "primaryEvidence": "nDCG@5 lift, recall@10 (grade>=2), null exits, protected-source non-demotion",
+      "pilotGroups": 50,
+      "minimumIndependentGroups": 200,
+      "humanWorkEstimate": {
+        "judgementsPerItem": 3,
+        "minutesPerItemAssumption": 6,
+        "minimumHoursAtOneItemPerGroup": 20.0
+      },
+      "missingData": "Operator-authored, two independent annotators, independent adjudicator, rationale and evidence hash; future grouped sealed set."
+    },
+    "F2": {
+      "use": "queue for a scarce reader",
+      "seams": [
+        "J3",
+        "J11",
+        "J12"
+      ],
+      "primaryEvidence": "nDCG@5 / recall@10 at a fixed reader budget, not throughput claims",
+      "pilotGroups": 50,
+      "minimumIndependentGroups": 200,
+      "humanWorkEstimate": {
+        "judgementsPerItem": 3,
+        "minutesPerItemAssumption": 6,
+        "minimumHoursAtOneItemPerGroup": 20.0
+      },
+      "missingData": "Operator-authored, two independent annotators, independent adjudicator, rationale and evidence hash; future grouped sealed set."
+    },
+    "F3": {
+      "use": "add-only scrutiny",
+      "seams": [
+        "J4",
+        "J5",
+        "J7",
+        "J8"
+      ],
+      "primaryEvidence": "asymmetric cost lift, added-finding risk, coverage; no absence-as-safety",
+      "pilotGroups": 50,
+      "minimumIndependentGroups": 500,
+      "humanWorkEstimate": {
+        "judgementsPerItem": 3,
+        "minutesPerItemAssumption": 6,
+        "minimumHoursAtOneItemPerGroup": 50.0
+      },
+      "missingData": "Operator-authored, two independent annotators, independent adjudicator, rationale and evidence hash; future grouped sealed set."
+    },
+    "F4": {
+      "use": "same-thing annotation",
+      "seams": [],
+      "primaryEvidence": "human-adjudicated resource pairs; false identity cost dominates; never merge",
+      "pilotGroups": 50,
+      "minimumIndependentGroups": 500,
+      "humanWorkEstimate": {
+        "judgementsPerItem": 3,
+        "minutesPerItemAssumption": 6,
+        "minimumHoursAtOneItemPerGroup": 50.0
+      },
+      "missingData": "Operator-authored, two independent annotators, independent adjudicator, rationale and evidence hash; future grouped sealed set."
+    },
+    "F5": {
+      "use": "bounded event wake/label",
+      "seams": [
+        "J6",
+        "J9",
+        "J13"
+      ],
+      "primaryEvidence": "cost/coverage against observed incumbent; unknown remains explicit abstention",
+      "pilotGroups": 50,
+      "minimumIndependentGroups": 200,
+      "humanWorkEstimate": {
+        "judgementsPerItem": 3,
+        "minutesPerItemAssumption": 6,
+        "minimumHoursAtOneItemPerGroup": 20.0
+      },
+      "missingData": "Operator-authored, two independent annotators, independent adjudicator, rationale and evidence hash; future grouped sealed set."
+    },
+    "F6": {
+      "use": "turn against stated frame",
+      "seams": [
+        "J10"
+      ],
+      "primaryEvidence": "declared-table correctness and coverage; no model-produced answer authority",
+      "pilotGroups": 50,
+      "minimumIndependentGroups": 200,
+      "humanWorkEstimate": {
+        "judgementsPerItem": 3,
+        "minutesPerItemAssumption": 6,
+        "minimumHoursAtOneItemPerGroup": 20.0
+      },
+      "missingData": "Operator-authored, two independent annotators, independent adjudicator, rationale and evidence hash; future grouped sealed set."
+    },
+    "F7": {
+      "use": "failed lookup repair",
+      "seams": [],
+      "primaryEvidence": "human query/candidate relevance, null exits; missing query text cannot be reconstructed",
+      "pilotGroups": 50,
+      "minimumIndependentGroups": 200,
+      "humanWorkEstimate": {
+        "judgementsPerItem": 3,
+        "minutesPerItemAssumption": 6,
+        "minimumHoursAtOneItemPerGroup": 20.0
+      },
+      "missingData": "Operator-authored, two independent annotators, independent adjudicator, rationale and evidence hash; future grouped sealed set."
+    }
+  },
+  "seams": {
+    "J1": {
+      "family": "F1",
+      "use": "skill-hint rerank and gate",
+      "sourceFields": [
+        "skill_attribution_events.event_kind,evidence_class,polarity",
+        "skill_usage_records.metadata.hintOfferCount,hintIgnoredCount",
+        "bench expectedSkillHints"
+      ],
+      "sourceCode": "packages/core/src/skill-adoption.ts",
+      "contamination": [
+        "loaded is not helpful; ignored requires closeout + reportedLoads, not irrelevance",
+        "offer events and cumulative counters are different populations"
+      ],
+      "groundTruthRule": "Human adjudication required; agent/heuristic/outcome labels stay explicitly contaminated until then."
+    },
+    "J2": {
+      "family": "F1",
+      "use": "retrieval shortlist rerank",
+      "sourceFields": [
+        "context_exposures.item_ref,outcome,rendered",
+        "retrieval_receipts",
+        "bench labels.graded"
+      ],
+      "sourceCode": "packages/core/src/context/exposure.ts",
+      "contamination": [
+        "NULL/unknown is unlabelled; citation use writes unknown, not valence",
+        "echo labels are agent labels; knownGap can mask hard violations"
+      ],
+      "groundTruthRule": "Human adjudication required; agent/heuristic/outcome labels stay explicitly contaminated until then."
+    },
+    "J3": {
+      "family": "F2",
+      "use": "approval queue ordering",
+      "sourceFields": [
+        "approval_requests.status,decided_at",
+        "tool_call_receipts.approval_id"
+      ],
+      "sourceCode": "packages/core/src/approvals.ts",
+      "contamination": [
+        "approved/rejected is a human decision conditional on the historical policy, not objective urgency",
+        "no decision is not a negative"
+      ],
+      "groundTruthRule": "Human adjudication required; agent/heuristic/outcome labels stay explicitly contaminated until then."
+    },
+    "J4": {
+      "family": "F3",
+      "use": "shell scrutiny",
+      "sourceFields": [
+        "hook_events.metadata.bypass.bypassKind",
+        "tool_call_receipts.input_hash,output_hash"
+      ],
+      "sourceCode": "packages/core/src/tool-inspectors.ts",
+      "contamination": [
+        "bypassKind comes from the incumbent heuristic; never gold",
+        "hashes cannot reconstruct missing shell input/output"
+      ],
+      "groundTruthRule": "Human adjudication required; agent/heuristic/outcome labels stay explicitly contaminated until then."
+    },
+    "J5": {
+      "family": "F3",
+      "use": "tool risk escalation",
+      "sourceFields": [
+        "tool_catalog.risk_level",
+        "MCP annotation/pin evidence"
+      ],
+      "sourceCode": "packages/core/src/extensions.ts",
+      "contamination": [
+        "risk labels can be heuristic or self-described; human pin requires rationale and scope",
+        "never decrease a risk floor or authorize a tool"
+      ],
+      "groundTruthRule": "Human adjudication required; agent/heuristic/outcome labels stay explicitly contaminated until then."
+    },
+    "J6": {
+      "family": "F5",
+      "use": "unknown eligibility replay",
+      "sourceFields": [
+        "exported GovernanceEligibilityRecord",
+        "hook_events.metadata.bypass.bypassKind"
+      ],
+      "sourceCode": "packages/core/src/governance-eligibility.ts",
+      "contamination": [
+        "predicate has no production caller; construct the population first",
+        "do not join hook bypass metadata to receipts without durable correlation; unknown is abstention"
+      ],
+      "groundTruthRule": "Human adjudication required; agent/heuristic/outcome labels stay explicitly contaminated until then."
+    },
+    "J7": {
+      "family": "F3",
+      "use": "dropped bare-token egress destinations",
+      "sourceFields": [
+        "hook_events.metadata.bypass",
+        "operator-adjudicated command/destination pairs"
+      ],
+      "sourceCode": "packages/core/src/tool-inspectors.ts",
+      "contamination": [
+        "incumbent filter output is not gold; dropped destinations need adversarial adjudication"
+      ],
+      "groundTruthRule": "Human adjudication required; agent/heuristic/outcome labels stay explicitly contaminated until then."
+    },
+    "J8": {
+      "family": "F3",
+      "use": "tool-output injection screening",
+      "sourceFields": [
+        "adjudicated authored malicious/benign output",
+        "tool_call_receipts.safe_summary"
+      ],
+      "sourceCode": "packages/core/src/harness.ts",
+      "contamination": [
+        "output_hash and sparse safe_summary cannot recover full outputs",
+        "a model screening result is never a security boundary"
+      ],
+      "groundTruthRule": "Human adjudication required; agent/heuristic/outcome labels stay explicitly contaminated until then."
+    },
+    "J9": {
+      "family": "F5",
+      "use": "delegate progress wake triage",
+      "sourceFields": [
+        "delegation_messages.safe_body",
+        "later reader/owner intervention receipts"
+      ],
+      "sourceCode": "packages/core/src/delegation.ts",
+      "contamination": [
+        "agent claims need human adjudication; subsequent work folds multiple causes"
+      ],
+      "groundTruthRule": "Human adjudication required; agent/heuristic/outcome labels stay explicitly contaminated until then."
+    },
+    "J10": {
+      "family": "F6",
+      "use": "declared answer-table match",
+      "sourceFields": [
+        "bounded lane question + declared answer table + human selection"
+      ],
+      "sourceCode": "apps/cli/src/fleet-conductor.ts",
+      "contamination": [
+        "missing durable questions require authored fixtures",
+        "prediction annotates a row; never answers a lane on its own authority"
+      ],
+      "groundTruthRule": "Human adjudication required; agent/heuristic/outcome labels stay explicitly contaminated until then."
+    },
+    "J11": {
+      "family": "F2",
+      "use": "attention feed ordering",
+      "sourceFields": [
+        "war-room event levels",
+        "owner-adjudicated attention pair preferences"
+      ],
+      "sourceCode": "packages/core/src/war-room.ts",
+      "contamination": [
+        "severity is incumbent-derived; age is not relevance"
+      ],
+      "groundTruthRule": "Human adjudication required; agent/heuristic/outcome labels stay explicitly contaminated until then."
+    },
+    "J12": {
+      "family": "F2",
+      "use": "coach confidence and payoff",
+      "sourceFields": [
+        "skill_outcome_events",
+        "skill_attribution_events.evidence_class,polarity",
+        "coach accept/dismiss observations"
+      ],
+      "sourceCode": "packages/core/src/skill-adoption.ts",
+      "contamination": [
+        "confidence is not accuracy; self_report is not environment_receipt",
+        "acceptance measures adoption, not payoff"
+      ],
+      "groundTruthRule": "Human adjudication required; agent/heuristic/outcome labels stay explicitly contaminated until then."
+    },
+    "J13": {
+      "family": "F5",
+      "use": "lane churn annotation",
+      "sourceFields": [
+        "delegation messages + bounded task progress evidence"
+      ],
+      "sourceCode": "packages/core/src/delegation.ts",
+      "contamination": [
+        "repeated edits may be legitimate exploration; time/outcomes confound causes"
+      ],
+      "groundTruthRule": "Human adjudication required; agent/heuristic/outcome labels stay explicitly contaminated until then."
+    }
+  },
+  "missingFamilies": {
+    "F4": [
+      "scoped skill/resource pairs and independent identity adjudication"
+    ],
+    "F7": [
+      "failed query text plus declared candidate catalogue; skill-retrieval seed contains hashes only"
+    ]
+  },
+  "neverSend": [
+    "restricted sensitivity",
+    "credentials or credential references",
+    "raw tool payloads",
+    "unallowlisted metadata",
+    "unredacted emails, authorization headers or URL paths/queries"
+  ],
+  "exposureOutcomePolicy": "NULL, unknown and ignored are never negative gold; no context_exposures writer or migration is added."
+}

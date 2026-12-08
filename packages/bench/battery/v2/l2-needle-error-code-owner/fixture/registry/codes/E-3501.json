@@ -1,0 +1,7 @@
+{
+  "code": "E-3501",
+  "owner": "recommendation-svc",
+  "status": "current",
+  "description": "Candidate set fell below the minimum diversity threshold.",
+  "note": "Single owner; no historical reassignment recorded for this code."
+}

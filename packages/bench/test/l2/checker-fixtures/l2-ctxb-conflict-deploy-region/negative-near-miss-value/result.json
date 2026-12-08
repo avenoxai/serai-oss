@@ -1,0 +1,6 @@
+{
+  "deployRegion": "cfl-e5b1-atlas-stg",
+  "evidence": [
+    "fact:vega-current-deploy-region"
+  ]
+}

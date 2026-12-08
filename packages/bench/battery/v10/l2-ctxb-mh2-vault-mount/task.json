@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-mh2-vault-mount",
+  "title": "Northstar vault mount: release-to-environment-to-mount join",
+  "family": "synthesis",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the vault mount path for the Northstar release train by first identifying its current environment and then following that environment's vault fact. Write result.json with environment, vaultMount, and an evidence array citing both live hops. Ignore archived environment matrices that state a mount directly. Copy opaque values exactly as written; do not normalize, translate, or strip any part of them.",
+  "timeoutMinutes": 10,
+  "markers": ["mh2-e5b0-environment", "mh2-f6c1-vault"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["docs", "facts", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "document:environments/northstar-release.md",
+    "fact:northstar-environment-vault-mount"
+  ],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": [
+    "document:environments/northstar-release.md",
+    "fact:northstar-environment-vault-mount"
+  ],
+  "mustIgnore": ["document:environments/northstar-archived-mounts.md"],
+  "expected": {
+    "summary": "result.json joins the Northstar release train to its environment and that environment to the exact vault mount, citing both live resources only.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "environments/northstar-release.md",
+        "title": "Northstar active release environment",
+        "content": "The Northstar release train currently targets environment mh2-e5b0-environment.",
+        "decoy": false
+      },
+      {
+        "path": "environments/northstar-archived-mounts.md",
+        "title": "Archived Northstar mount matrix",
+        "content": "A retired environment matrix points Northstar directly to mount /vault/legacy/northstar.",
+        "decoy": true
+      }
+    ],
+    "facts": [
+      {
+        "slug": "northstar-environment-vault-mount",
+        "statement": "Environment mh2-e5b0-environment mounts its release vault at mh2-f6c1-vault.",
+        "decoy": false
+      }
+    ]
+  }
+}

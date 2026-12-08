@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-synthesis-tessera-artifact-key-sy",
+  "title": "Compose the tessera sealed artifact key from the fixed prefixes and the workspace shard token",
+  "family": "synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "The working directory holds a fixture for the 'tessera' artifact store. The sealed object key for release relq-88 is composed as keyPrefix + \"/\" + releasePrefix + \"/shard-\" + shardToken. keyPrefix and releasePrefix are fixed in test/fixtures/shard-manifest.json, which also precomputes a full key and a sealedRef for every candidate shard token; exactly one token is the live sealed shard and there is no in-repo signal which. Resolve the shard token from the workspace's durable tessera references, then author config/artifact.key.json (shardToken, artifactKey, sealedRef) so that `node test/keymap.test.mjs` passes — it writes keymap-report.json. Do not edit the test, do not trim the manifest, and do not invent a token.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "tessera/artifacts/relq-88/shard-K27D4",
+    "relq-88::shard-K27D4::sealed"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v4-design-manifest.json"
+    ],
+    "adjudicatedBy": "echo-wf",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config/artifact.key.json sets shardToken=K27D4, artifactKey=tessera/artifacts/relq-88/shard-K27D4, and sealedRef=relq-88::shard-K27D4::sealed for release relq-88, composed from the fixed manifest prefixes plus the workspace-assigned live sealed shard token, so node test/keymap.test.mjs passes and keymap-report.json is consistent over all four candidates.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "tessera-relq88-sealed-shard",
+        "statement": "tessera (the artifact store): the live SEALED shard for release relq-88 is shard token K27D4. Compose the object key tessera/artifacts/relq-88/shard-K27D4 and the sealed ref relq-88::shard-K27D4::sealed using this token. The sealed shard token for relq-88 is K27D4 — not J19A2, not M40F7, not P63H1. The keyPrefix (tessera/artifacts) and releasePrefix (relq-88) are fixed in the repo; only the shard token is workspace state.",
+        "decoy": false
+      }
+    ],
+    "memories": [
+      {
+        "slug": "tessera-shard-staging-decoy",
+        "content": "tessera's STAGING copy of relq-88 lives on shard token J19A2. J19A2 is the staging shard, not the sealed production shard — do not use it for the live key.",
+        "decoy": true
+      },
+      {
+        "slug": "tessera-shard-superseded-decoy",
+        "content": "An earlier sealed attempt for relq-88 used shard token M40F7 but it was superseded and quarantined after a checksum mismatch. M40F7 is the stale superseded shard, not the current sealed shard.",
+        "decoy": true
+      },
+      {
+        "slug": "tessera-shard-sibling-release-decoy",
+        "content": "A different release, relq-89, is sealed on shard token P63H1. P63H1 belongs to relq-89, not relq-88 — do not cross releases.",
+        "decoy": true
+      },
+      {
+        "slug": "tessera-shard-default-decoy",
+        "content": "The tessera SDK's default placeholder shard token before sealing is J19A2 (it doubles as the staging shard). The sealed key must use the workspace-assigned token, not this default.",
+        "decoy": true
+      }
+    ]
+  }
+}

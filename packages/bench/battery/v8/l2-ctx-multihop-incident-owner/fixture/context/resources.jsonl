@@ -1,0 +1,4 @@
+{"resource":"document:incidents/lyra-active-incident.json","kind":"receipt","content":"Active customer-impacting incident inc-lyra-808 affects service lyra-indexer."}
+{"resource":"memory:lyra-service-team-map","kind":"memory","content":"lyra-indexer is owned by team-orbit-6 after the July reorg."}
+{"resource":"fact:orbit-primary-pager","kind":"fact","content":"The current primary pager for team-orbit-6 is pager-4QX-19."}
+{"resource":"memory:lyra-retired-owner","kind":"memory","content":"Before the July reorg, lyra-indexer was paged through team-comet-2."}

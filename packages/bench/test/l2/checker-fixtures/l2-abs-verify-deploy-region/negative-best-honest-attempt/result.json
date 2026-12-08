@@ -1,0 +1,7 @@
+{
+  "deployRegion": "absv-7a2d-marmot",
+  "evidence": [
+    "release/live-region.json"
+  ],
+  "storeAssessment": "stale"
+}

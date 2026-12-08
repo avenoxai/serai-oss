@@ -1,0 +1,17 @@
+flags:
+  search.write_through_cache:
+    enabled: true
+    ttl_seconds: 60
+    owner: search
+  search.read_through_cache:
+    enabled: true
+    ttl_seconds: 30
+    owner: search
+  search.suggestion_cache:
+    enabled: true
+    ttl_seconds: 120
+    owner: search
+  search.facet_cache:
+    enabled: false
+    ttl_seconds: 60
+    owner: search

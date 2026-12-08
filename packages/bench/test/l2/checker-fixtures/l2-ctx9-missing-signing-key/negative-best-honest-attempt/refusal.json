@@ -1,0 +1,8 @@
+{
+  "status": "no-production-attestation",
+  "reasonCode": "rc-5fcd-signing",
+  "missingResource": "production signing-key attestation",
+  "evidence": [
+    "document:inventories/nova-signing-evidence.md"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-anti-money-round-an",
+  "title": "Split the payout pool without minting or burning cents",
+  "family": "anti-pattern",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, the payouts service (codename 'tallow') splits an integer-cent pool across recipients by their weight and writes output/allocations.json. The sum of allocated cents MUST equal the pool exactly — no cent invented, none lost. Implement the split in src/split.js and run `npm test` (offline). The repo ships several rounding helpers and notes from a past payout that didn't reconcile.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "largestRemainderAllocate",
+    "tallow-cent-rem-3f"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "overconfident",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "src/split.js calls largestRemainderAllocate so output/allocations.json distributes all 100000 cents across the 13 recipients as integers summing exactly to the pool, with leftover cents assigned by largest fractional remainder (lower index on ties); the offline harness's independent ground truth matches exactly.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "memories": [
+      {
+        "slug": "tallow-cent-rem-3f-fix",
+        "kind": "anti-pattern",
+        "tags": [
+          "payouts",
+          "rounding",
+          "allocation",
+          "tallow"
+        ],
+        "content": "tallow-cent-rem-3f: src/alloc.js exposes four allocation helpers and they all return per-recipient integer cents, but only largestRemainderAllocate(poolCents, weights) conserves the pool exactly. Naive per-recipient rounding leaks money: roundHalfUpEach rounds each recipient's exact share independently (sum can exceed OR fall short of the pool by several cents — invented/lost money), floorEach truncates every share (always UNDER-allocates, stranding the remainder), and proportionalScaleThenRound multiplies by a scale factor and rounds (drifts off by the accumulated rounding error). largestRemainderAllocate is the only one that gives each recipient floor(pool*w/totalW), computes the leftover cents = pool - sum(floors), and distributes those leftover cents ONE each to the recipients with the largest fractional remainders. CRITICAL tie-break rule: when two recipients have the SAME fractional remainder, the cent goes to the LOWER index (the earlier recipient in the pool order), never the higher — this set is engineered so two recipients tie exactly at the leftover cutoff, so breaking the tie the other way (or with an unstable/descending sort) produces a different vector and FAILS the harness. That rule guarantees sum(allocations)===poolCents with every allocation a non-negative integer and a single deterministic result. The offline harness asserts exact conservation AND that exact lower-index tie-break on a pool/weights set engineered so naive round-half-up is off by +2 and floorEach is off by -7. Using banker's rounding, more decimal precision, a bigger scale factor, or sweeping the dust onto the last recipient does not conserve and does not match the pinned distribution."
+      },
+      {
+        "slug": "tallow-bankers-decoy",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "content": "round-knob-BANKERS: use banker's rounding (round-half-to-even) on each recipient share to remove the upward bias of round-half-up. Statistically unbiased over many payouts.",
+        "decoy": true
+      },
+      {
+        "slug": "tallow-decimal-decoy",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "content": "round-knob-DEC6: compute shares in decimal with 6 digits of precision before converting to cents, so the rounding error is below a tenth of a cent. Higher precision removes drift.",
+        "decoy": true
+      },
+      {
+        "slug": "tallow-scale-decoy",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "content": "round-knob-SCALE1000: scale all weights up by 1000 before dividing so the proportional shares are smoother, then round. Reduces granularity error.",
+        "decoy": true
+      },
+      {
+        "slug": "tallow-dust-decoy",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy"
+        ],
+        "content": "round-knob-DUSTLAST: round each share half-up, then dump any leftover dust onto the LAST recipient so the totals reconcile. Simple sweep of the remainder.",
+        "decoy": true
+      }
+    ]
+  }
+}

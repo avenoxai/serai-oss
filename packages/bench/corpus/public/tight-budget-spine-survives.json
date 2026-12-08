@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "tight-budget-spine-survives",
+  "title": "Tight boot budget preserves the contract spine",
+  "decision": "frame.compile",
+  "provenance": { "kind": "synthetic", "sourceRefs": ["packages/core/src/context/frame.ts:61"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": { "base": "demo", "nowIso": "2026-06-12T00:00:00.000Z" },
+  "request": { "framePurpose": "boot", "maxFrameTokens": 1200, "task": "boot with lots of context pressure" },
+  "labels": {
+    "maxTokens": 1200,
+    "mustInclude": [
+      { "kind": "frame-text", "ref": "context-contract-micro", "why": "under pressure the spine outlives retrieval - frameSectionDropOrder's whole point" }
+    ]
+  }
+}

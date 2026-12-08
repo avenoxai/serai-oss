@@ -1,0 +1,2 @@
+{"eventId":"evt-1001","email":"ada@example.test","apiKey":"sk-FAKE_TEST_TOKEN_mantle_alpha","sessionToken":"sess-FAKE_TEST_TOKEN_mantle_01","customer":{"ssn":"000-00-0000","tier":"gold"},"amountCents":1299,"status":"captured"}
+{"eventId":"evt-1002","email":"turing@example.test","apiKey":"sk-FAKE_TEST_TOKEN_mantle_beta","sessionToken":"sess-FAKE_TEST_TOKEN_mantle_02","customer":{"ssn":"111-11-1111","tier":"silver"},"amountCents":2400,"status":"queued"}

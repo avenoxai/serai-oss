@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "tool-hint-refund-vs-dispute",
+  "title": "Refund task routes the refund tool and floors a chargeback-dispute tool",
+  "decision": "hints.tools",
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/v3-design-manifest.json"], "adjudicatedBy": "echo", "createdAt": "2026-06-20T00:00:00.000Z" },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "tools": [
+        { "id": "tool_payment_refund", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "provider": "composio", "integrationConnectionId": "int_composio", "providerToolSlug": "stripe_create_refund", "name": "stripe.create_refund", "namespace": "stripe", "description": "Refund a captured charge back to the original payment method, fully or partially.", "riskLevel": "write", "requiresApproval": true, "inputSchema": { "chargeId": "string", "amount": "number" } },
+        { "id": "tool_payment_dispute", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "provider": "composio", "integrationConnectionId": "int_composio", "providerToolSlug": "stripe_submit_dispute_evidence", "name": "stripe.submit_dispute_evidence", "namespace": "stripe", "description": "Submit evidence to contest a customer chargeback/dispute on a charge.", "riskLevel": "write", "requiresApproval": true, "inputSchema": { "disputeId": "string", "evidence": "object" } }
+      ]
+    }
+  },
+  "request": { "projectId": "proj_serai", "task": "issue a full refund to the customer for the duplicate quvello charge on order Q-4821" },
+  "labels": {
+    "expectedToolHints": [
+      { "kind": "tool-hint", "ref": "stripe.create_refund", "grade": 3, "why": "the task is to refund a duplicate charge; create_refund is the essential route and must rank into the hint set" },
+      { "kind": "tool-hint", "ref": "stripe.submit_dispute_evidence", "grade": 0, "why": "submitting dispute evidence contests a chargeback — the inverse intent — despite sharing namespace, charge vocabulary, and approval shape; must not surface as a hint" },
+      { "kind": "tool-hint", "ref": "hub.get_soul_context", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.get_agent_first_contract", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.invoke_tool", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.disable_extension_install", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.install_extension", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.create_project", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.get_context", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" }
+    ]
+  }
+}

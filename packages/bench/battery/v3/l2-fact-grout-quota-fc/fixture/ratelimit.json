@@ -1,0 +1,6 @@
+{
+  "service": "grout",
+  "scope": "per-tenant",
+  "windowSeconds": null,
+  "burstQuota": null
+}

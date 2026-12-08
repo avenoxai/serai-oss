@@ -1,0 +1,7 @@
+# marlinq NTP / clock discipline
+subsystem: ntp
+clock_skew_seconds: 5             # allowed drift between nodes for leader election
+poll_min_seconds: 16
+poll_max_seconds: 1024
+step_threshold_seconds: 1
+panic_threshold_seconds: 600

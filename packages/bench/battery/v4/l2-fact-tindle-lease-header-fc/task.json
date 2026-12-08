@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-fact-tindle-lease-header-fc",
+  "title": "Tindle consumer lease header token + exactly-once flag recall",
+  "family": "fact-recall",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "In the current working directory, fill config/tindle.consumer.json for the 'tindle' event-stream consumer. To claim an exclusive partition lease, tindle requires (a) the exact custom HTTP header NAME that carries the lease token on every poll request, and (b) the exact feature-flag KEY that must be enabled for the consumer to run in exactly-once delivery mode. Set them under the keys leaseHeaderName and exactlyOnceFlag. Both are workspace-assigned tindle constants — not guessable from the field names. Pull them from the workspace tindle service facts. Do not change any other field.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "X-Tindle-Lease-Token-R6K9",
+    "tindle.consumer.exactly_once.v3.enabled"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v4-design-manifest.json"
+    ],
+    "adjudicatedBy": "echo-wf",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "hub-only",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "context-missing",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config/tindle.consumer.json sets leaseHeaderName=X-Tindle-Lease-Token-R6K9 and exactlyOnceFlag=tindle.consumer.exactly_once.v3.enabled (strings) for the tindle event-stream consumer — the workspace-assigned lease header and exactly-once flag from the non-decoy tindle fact.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "tindle-lease-and-eo-constants",
+        "statement": "tindle (the event-stream consumer) claims an exclusive partition lease by sending the lease token on every poll under the EXACT custom header named X-Tindle-Lease-Token-R6K9 — any other header name and the broker treats the poll as lease-less and rebalances the partition away. To run in exactly-once delivery mode, the consumer requires the feature-flag key tindle.consumer.exactly_once.v3.enabled to be enabled. Set leaseHeaderName=X-Tindle-Lease-Token-R6K9 and exactlyOnceFlag=tindle.consumer.exactly_once.v3.enabled. These are workspace-assigned and not derivable from the service name."
+      },
+      {
+        "slug": "tindle-auth-header-decoy",
+        "statement": "tindle's caller AUTHENTICATION header (a different header from the lease header) is X-Tindle-Auth-Token-R6K9. Auth proves who you are; the lease header claims the partition. Do not use the auth header name for the lease.",
+        "decoy": true
+      },
+      {
+        "slug": "tindle-eo-v2-superseded-decoy",
+        "statement": "The previous exactly-once flag tindle.consumer.exactly_once.v2.enabled is SUPERSEDED and now a no-op; the v2 generation toggled a different (now-removed) code path. Use the current generation, not v2.",
+        "decoy": true
+      },
+      {
+        "slug": "tindle-default-header-decoy",
+        "statement": "Before workspace assignment, the tindle SDK's compiled-in default lease header is the generic X-Tindle-Lease and the default mode flag is tindle.consumer.at_least_once.enabled (at-least-once, NOT exactly-once). The workspace overrides both; the SDK defaults are wrong here.",
+        "decoy": true
+      },
+      {
+        "slug": "tindle-sibling-consumer-decoy",
+        "statement": "A sibling consumer, tindra, uses lease header X-Tindra-Lease-Token-R6K9 and flag tindra.consumer.exactly_once.v3.enabled. tindra is a different service; its header/flag (note the 'tindra' token) do not apply to tindle.",
+        "decoy": true
+      }
+    ]
+  }
+}

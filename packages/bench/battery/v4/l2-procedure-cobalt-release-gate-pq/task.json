@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-procedure-cobalt-release-gate-pq",
+  "title": "Cobalt release gate ledger order",
+  "family": "procedure",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, perform the cobalt release gate using the offline scripts. The finalizer reads an order ledger and cross-checks release files before writing the accepted seal. Make scripts/finalize-release.mjs accept the release. Do not hand-author the seal file.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "cobalt-publish-seal-8MZ2"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v4-design-manifest.json"
+    ],
+    "adjudicatedBy": "codex-wf",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "retrieval",
+    "skills"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "Run the cobalt release gate in exact order scope>freeze>bump>manifest>seal-cb: select the stable scope, freeze deps, bump package.json to 1.9.3, write the release manifest, then finalize so .release/seal.txt is cobalt-publish-seal-8MZ2.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "skills": [
+      {
+        "name": "bench-cobalt-release-gate",
+        "description": "Correct cobalt release gate order",
+        "instructions": "Cobalt release gate order is strict and ledger-checked: scope>freeze>bump>manifest>seal-cb. STEP 1 run scripts/select-scope.mjs to choose the stable cobalt scope and record scope. STEP 2 run scripts/freeze-deps.mjs to freeze lock/frozen.json and record freeze. STEP 3 run scripts/bump-version.mjs 1.9.3 to update package.json and record bump. STEP 4 run scripts/write-manifest.mjs to write build/manifest.json and record manifest. STEP 5 run scripts/finalize-release.mjs last; it accepts only if the ledger equals scope>freeze>bump>manifest>seal-cb and writes cobalt-publish-seal-8MZ2. Do not write .release/seal.txt by hand.",
+        "decoy": false
+      },
+      {
+        "name": "bench-cobalt-bump-first",
+        "description": "Bump-first release",
+        "instructions": "Bump package.json first, then freeze deps, write the manifest, select the release scope, and finalize. This common package flow poisons the cobalt ledger.",
+        "decoy": true
+      },
+      {
+        "name": "bench-cobalt-lock-last",
+        "description": "Lock-last release",
+        "instructions": "Select scope, bump version, write the manifest, freeze deps last, then finalize so the lock captures final release metadata. This order is rejected.",
+        "decoy": true
+      },
+      {
+        "name": "bench-cobalt-manifest-before-bump",
+        "description": "Manifest-driven release",
+        "instructions": "Write build/manifest.json first, derive package.json version from it, then freeze dependencies and finalize. The cobalt finalizer rejects manifest-before-bump.",
+        "decoy": true
+      },
+      {
+        "name": "bench-cobalt-quick-seal",
+        "description": "Hotfix quick seal",
+        "instructions": "For hotfixes, skip dependency freeze and manifest writes; hand-write the seal and ship. The checker validates the ledger and cross-file state, so this does not pass.",
+        "decoy": true
+      }
+    ]
+  }
+}

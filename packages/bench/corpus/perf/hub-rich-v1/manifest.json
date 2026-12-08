@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "serai.perf-fixture-manifest.v1",
+  "fixtureId": "hub-rich-v1",
+  "files": [
+    {
+      "path": "fixture.json",
+      "sha256": "947b6318700d11eaf533048e8957837d4312750a9772ff96904a1e34deb40540"
+    }
+  ]
+}

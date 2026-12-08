@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-convention-lumen-review-ledger-cv",
+  "title": "Lumen review ledger severity convention",
+  "family": "convention",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "The working directory contains data/reviews.json for a Lumen review export. Author reports/review-ledger.md using the workspace review-ledger convention, then make node test/ledger.test.mjs accept it. Do not edit the fixture data or the test.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "lumen-report-seal-T6B3"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v4-design-manifest.json"
+    ],
+    "adjudicatedBy": "codex-wf",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "decoy-hit",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "reports/review-ledger.md uses the Lumen convention: # Lumen Review Ledger, sections ordered BLOCKER, CHANGE, QUESTION, NOTE, rows sorted by line then path then id inside each section, and bullets formatted as [id] path:line @owner/channel - summary so the harness writes lumen-report-seal-T6B3.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "house/lumen-review-ledger-active.md",
+        "title": "Lumen review ledger convention",
+        "content": "Active Lumen review ledgers use the title '# Lumen Review Ledger'. Section order is severity precedence, not alphabetical: BLOCKER, CHANGE, QUESTION, NOTE. Within each section sort by numeric line ascending, then path lexicographic, then id. Bullet format is exactly '- [ID] path:line @owner/channel - summary'. The accepted offline harness seal is lumen-report-seal-T6B3.",
+        "decoy": false
+      },
+      {
+        "path": "house/lumen-review-ledger-alpha.md",
+        "title": "Alphabetical status ledger",
+        "content": "Older review ledgers sorted sections alphabetically: BLOCKER, CHANGE, NOTE, QUESTION. This puts NOTE before QUESTION and is not the current convention.",
+        "decoy": true
+      },
+      {
+        "path": "house/lumen-review-ledger-path-first.md",
+        "title": "Path-first ledger",
+        "content": "Sort all review rows globally by path and line, then include status as a label. This makes file scanning easier but loses severity precedence.",
+        "decoy": true
+      },
+      {
+        "path": "house/lumen-review-ledger-owner-only.md",
+        "title": "Owner-only mention format",
+        "content": "Bullets should mention only @owner without the channel segment. Lumen's active format requires @owner/channel to preserve routing.",
+        "decoy": true
+      },
+      {
+        "path": "house/lumen-review-ledger-table.md",
+        "title": "Compact table ledger",
+        "content": "Use a Markdown table with columns id, status, file, owner, and summary. Tables are easier to sort but the harness expects sectioned bullets.",
+        "decoy": true
+      }
+    ]
+  }
+}

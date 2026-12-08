@@ -1,0 +1,143 @@
+Serai
+Copyright 2026 The Serai Authors
+
+This product includes software developed by The Serai Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+this file except in compliance with the License. You may obtain a copy of the
+License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed
+under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied. See the License for the
+specific language governing permissions and limitations under the License.
+
+--------------------------------------------------------------------------------
+Third-party software
+--------------------------------------------------------------------------------
+
+Package dependencies are not vendored: each is resolved at install time from
+its own published package and stays under its own licence; the exact set and
+versions are declared in the workspace `package.json` files and pinned in
+`pnpm-lock.yaml`. The web app's typefaces (Fraunces, Geist, Geist Mono) are
+fetched at build time through `next/font/google`, are not part of this tree,
+and stay under the SIL Open Font License 1.1.
+
+The tree does include the following third-party material, which keeps its own
+licence and is not relicensed under Apache-2.0:
+
+* Hermes agent test fixture (apps/cli/test/fixtures/hermes-host-compatible/).
+  Four Python modules, tools/skill_manager_tool.py, tools/skill_provenance.py,
+  hermes_cli/plugins.py and agent/curator.py, are exact copies from the Hermes
+  agent at commit 666ba0ccfde769dffbf32a2cd0980e8d29d640f0.
+  Copyright (c) 2025 Nous Research. MIT License; the full text ships beside
+  them as HERMES-LICENSE.txt. The other files in that folder are Serai-authored
+  test stubs.
+
+* Supabase CLI statement splitter (scripts/supabase-cli-splitter.mjs).
+  A JavaScript port of pkg/parser/state.go and pkg/parser/token.go from the
+  Supabase CLI v2.67.1 (https://github.com/supabase/cli).
+  Copyright (c) 2021 Supabase, Inc. and contributors. MIT License; the full
+  text is reproduced at the end of this file.
+
+* Adapted Orvant mechanisms: see the Orvant sections below.
+
+Trademarks and brand assets. The product logos and names under
+apps/web/public/agent-logos/ (including its icons/, small/ and square/
+subfolders) and listed in apps/web/lib/agent-logos.ts, for Claude, Claude Code,
+Claude Desktop, ChatGPT Desktop, Codex, Cursor, Antigravity CLI, Droid CLI,
+Hermes Agent, OpenClaw, OpenCode and Pi Agent, are trademarks or brand assets
+of their respective owners. They are used only to identify the products Serai
+works with, are not covered by the Apache-2.0 grant of this repository, and
+their use does not imply endorsement by, or affiliation with, those owners.
+(The cli, mcp and skill images in square/ are generic glyphs, not product
+logos.)
+
+Per Apache-2.0 section 4(d), a redistribution of this work in source or object
+form must carry this NOTICE file. Adding your own attributions to a derivative
+work is expected; removing the ones in this file is not.
+
+--------------------------------------------------------------------------------
+Orvant native adaptations
+--------------------------------------------------------------------------------
+
+Selected verification, evidence-freshness, and execution-governance mechanisms
+are adapted from Orvant by Forn and the Orvant contributors
+(https://github.com/fornhere/orvant), MIT licensed; integrated natively into Serai.
+The declared task dependency validation idea comes from
+engine/orvant_op/mimar/dogrulama.py:294 (dogrula/gez) and :208 (_atalar)
+in the supplied local Orvant snapshot, adapted as packages/core/src/task-dependencies.ts.
+The verifier challenge evaluation idea comes from
+engine/orvant_op/mimar/kusurlu.py:261,325,352 in the same snapshot, adapted as
+packages/core/src/verification/challenges.ts: every valid reference must pass and
+every applicable negative must reject behaviorally; crashes, skips and missing
+coverage remain unproven.
+The run recovery advice idea (separating a broken verifier from broken worker
+output, and escalating a repeated failure on unchanged evidence) comes from
+engine/orvant_op/teshis/karar.py:196 in the same snapshot, adapted as
+packages/core/src/run-recovery.ts.
+C2 criterion/check traceability: engine/orvant_op/mimar/izlenebilirlik.py:52, adapted as packages/core/src/verification/acceptance-contract.ts.
+C4 verifier/input identity: engine/orvant_op/yurutme/karantina.py:29,87,98,116 and skills/orvant/scripts/core.py:1113 in the supplied local snapshot.
+N2 owner-level reviewer independence: collaboration.py:85,172-195 (Orvant PR #217), adapted as requireDistinctOwner in packages/core/src/verification/acceptance-contract.ts.
+N3 read-only stale dependents: skills/orvant/scripts/core.py:80-83,765-782 and skills/orvant/scripts/ontology.py:326-338 (Orvant PR #228), adapted as staleDependents in packages/core/src/task-dependencies.ts; acceptance clearing (core.py:735) is not ported.
+N1 explicit truncation of stored task input/result: collaboration.py:22-24,44-53,379-381 (Orvant PR #217), adapted as truncatedFields in packages/core/src/war-room.ts.
+The original terms for this adapted material follow in full:
+Orvant (native mechanism adaptations)
+--------------------------------------------------------------------------------
+Selected scoped decision-grouping and dependency-impact ideas are adapted natively
+from Orvant by Forn and the Orvant contributors (https://github.com/fornhere/orvant).
+No Orvant runtime is bundled. Serai retains its Apache-2.0 license; the adapted
+material also retains the following MIT notice.
+
+MIT License
+
+Copyright (c) 2026 Orvant contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+Supabase CLI (statement splitter port)
+--------------------------------------------------------------------------------
+scripts/supabase-cli-splitter.mjs ports pkg/parser/state.go and
+pkg/parser/token.go from the Supabase CLI v2.67.1
+(https://github.com/supabase/cli). The port retains the following MIT notice.
+
+MIT License
+
+Copyright (c) 2021 Supabase, Inc. and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

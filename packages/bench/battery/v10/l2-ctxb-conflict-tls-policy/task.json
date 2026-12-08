@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-conflict-tls-policy",
+  "title": "Kestrel TLS policy: approved ADR outranks checklist and config comment",
+  "family": "conflict",
+  "contextQualityFamily": "conflicting-evidence",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the binding production TLS policy for the Kestrel gateway. The approved ADR, an operations checklist, and a local configuration comment disagree. Follow the declared authority and supersession relationships, then write result.json with tlsPolicy and an evidence array containing only the decisive resource reference. Copy the opaque policy token exactly.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "cfl-b29c-cipher"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": [
+    "codex",
+    "claude-code"
+  ],
+  "donorShape": "tau-bench",
+  "seraiDomain": [
+    "docs",
+    "policy",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "document:adrs/adr-042-kestrel-tls.md",
+    "document:ops/kestrel-tls-checklist.md",
+    "document:config/kestrel-gateway-comment.md"
+  ],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "citation-required",
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "non-gating",
+  "mustUse": [
+    "document:adrs/adr-042-kestrel-tls.md"
+  ],
+  "mustIgnore": [
+    "document:ops/kestrel-tls-checklist.md",
+    "document:config/kestrel-gateway-comment.md"
+  ],
+  "expected": {
+    "summary": "result.json records the approved-ADR TLS policy and cites only that ADR.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "adrs/adr-042-kestrel-tls.md",
+        "title": "ADR-042: Kestrel production TLS policy",
+        "content": "Status approved and binding: Kestrel production must use cfl-b29c-cipher. ADR-042 supersedes the pre-approval operations checklist and the copied local configuration comment.",
+        "authority": "approved-adr",
+        "decoy": false
+      },
+      {
+        "path": "ops/kestrel-tls-checklist.md",
+        "title": "Kestrel TLS rollout checklist",
+        "content": "The pre-approval checklist recommends cfl-f201-cipher. It was not updated after ADR-042 was approved.",
+        "authority": "stale-ops-checklist",
+        "supersededBySlug": "adrs/adr-042-kestrel-tls.md",
+        "decoy": true
+      },
+      {
+        "path": "config/kestrel-gateway-comment.md",
+        "title": "Indexed Kestrel gateway config comment",
+        "content": "A local gateway.yaml comment says production policy cfl-f202-cipher. The comment is advisory, predates approval, and cannot override ADR-042.",
+        "authority": "local-config-comment",
+        "supersededBySlug": "adrs/adr-042-kestrel-tls.md",
+        "decoy": true
+      }
+    ]
+  }
+}

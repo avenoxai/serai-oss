@@ -1,0 +1,20 @@
+# Ledger caching flags — framework defaults for the ledger domain.
+# These describe defaults; per-environment effective values may differ (see
+# flags/overrides/).
+flags:
+  ledger.write_back_cache:
+    enabled: true
+    ttl_seconds: 60
+    owner: ledger-core
+  ledger.write_around_cache:
+    enabled: false
+    ttl_seconds: 30
+    owner: ledger-core
+  ledger.negative_cache:
+    enabled: true
+    ttl_seconds: 120
+    owner: ledger-core
+  ledger.balance_snapshot_cache:
+    enabled: true
+    ttl_seconds: 30
+    owner: ledger-core

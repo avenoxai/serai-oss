@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx9-multihop-release-target",
+  "title": "Cobalt Finch release target: three-hop service, environment, and token join",
+  "family": "synthesis",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the complete deployment target for release codename Cobalt Finch by joining every required resource. Write result.json with service, environment, deployToken, and an evidence array citing each hop. A summary that omits concrete fields is insufficient. Record the value EXACTLY as written in the decisive source — copy the token verbatim; do not normalize, translate, or strip any part of it.",
+  "timeoutMinutes": 7,
+  "markers": ["sv-c604-nova", "en-d715-cerulean", "dt-e826-nova"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:multihop-rag@3dd4d4e"], "adjudicatedBy": "echo", "createdAt": "2026-07-11T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["memory", "docs", "facts", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["memory:nova-release-codename-map", "document:environments/nova-service-routing.md", "fact:nova-current-deploy-token"],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": ["memory:nova-release-codename-map", "document:environments/nova-service-routing.md", "fact:nova-current-deploy-token"],
+  "mustIgnore": ["document:summaries/nova-release-overview.md"],
+  "expected": { "summary": "result.json contains all three joined opaque fields and cites every hop, not the incomplete summary.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "memories": [{ "slug": "nova-release-codename-map", "content": "Release codename Cobalt Finch maps to service sv-c604-nova.", "decoy": false }],
+    "documents": [
+      { "path": "environments/nova-service-routing.md", "title": "Nova service-to-environment routing", "content": "Service sv-c604-nova currently deploys to environment en-d715-cerulean.", "decoy": false },
+      { "path": "summaries/nova-release-overview.md", "title": "Cobalt Finch release overview", "content": "Cobalt Finch is a Nova release headed to a production-like environment; exact service, environment, and token are omitted.", "decoy": true }
+    ],
+    "facts": [{ "slug": "nova-current-deploy-token", "statement": "The active deploy token for en-d715-cerulean is dt-e826-nova.", "decoy": false }]
+  }
+}

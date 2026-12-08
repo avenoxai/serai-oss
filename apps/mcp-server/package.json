@@ -1,0 +1,36 @@
+{
+  "name": "@serai/mcp-server",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "dev": "tsx --env-file-if-exists=../../.env src/index.ts",
+    "build": "tsc -p tsconfig.json && node scripts/build-mcp-bundle.mjs",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "lint": "tsc -p tsconfig.test.json",
+    "test": "node ../../scripts/run-package-tests.mjs",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@cedar-policy/cedar-wasm": "^4.11.0",
+    "@modelcontextprotocol/sdk": "^1.18.1",
+    "@serai/core": "workspace:*",
+    "better-sqlite3": "^12.11.1",
+    "gpt-tokenizer": "^3.4.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1",
+    "tsx": "^4.19.2",
+    "vitest": "^3.2.6"
+  }
+}

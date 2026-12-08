@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "skill-hint-archived-never",
+  "title": "Archived skills never surface as hints",
+  "decision": "hints.skills",
+  "provenance": { "kind": "synthetic", "sourceRefs": ["packages/core/src/context/bundle.ts:365"], "adjudicatedBy": "echo", "createdAt": "2026-06-12T00:00:00.000Z" },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-12T00:00:00.000Z",
+    "overlay": {
+      "skills": [
+        { "id": "skill_archived_alpha", "workspaceId": "ws_demo", "projectId": "proj_serai", "scope": "project", "name": "archived alpha", "description": "Handle archivedalpha tasks.", "triggerReason": "archivedalpha", "status": "archived", "origin": "agent", "sourceReceiptIds": ["receipt_context"], "evidence": { "fixture": "B1-S5" }, "draftManifest": { "name": "archived-alpha", "triggers": ["archivedalpha"], "source": { "type": "local", "uri": ".agents/skills/archived-alpha" } }, "draftContent": "archivedalpha", "createdAt": "2026-05-18T00:00:00.000Z", "updatedAt": "2026-06-01T00:00:00.000Z" }
+      ]
+    }
+  },
+  "request": { "task": "archivedalpha" },
+  "labels": {
+    "mustNotInclude": [
+      { "kind": "skill-hint", "ref": "archived-alpha", "why": "archived skills are dead procedure - surfacing one is a misfire" }
+    ]
+  }
+}

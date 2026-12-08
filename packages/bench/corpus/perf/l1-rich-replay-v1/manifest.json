@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "serai.perf-fixture-manifest.v1",
+  "fixtureId": "l1-rich-replay-v1",
+  "files": [
+    {
+      "path": "fixture.json",
+      "sha256": "28f66ff25eb09789f34f6bc468731d30f533c5a7a6676c7e9ab0b4baf79c959b"
+    }
+  ]
+}

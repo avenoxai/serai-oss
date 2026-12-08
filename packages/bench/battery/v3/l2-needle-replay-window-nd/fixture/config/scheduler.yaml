@@ -1,0 +1,7 @@
+# marlinq retry scheduler
+subsystem: scheduler
+retry_base_ms: 200
+retry_max_ms: 60000
+retry_jitter_ratio: 0.3
+delivery_window_ms: 5000
+skew_compensation_ms: 800

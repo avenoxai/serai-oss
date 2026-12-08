@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-proc-migration-chain",
+  "title": "Migration chain head resolution",
+  "family": "procedure",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "In the current working directory, add the next migration on top of the CURRENT head migration and run npm run migrate (offline) so the schema reaches the target version. The migrations folder has several head-shaped revisions; pick the live one, add the pending column it calls for, and name the follow-up per the workspace migration convention. Confirm migrate-report.json reports the gold target reached with a single, unforked live head.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "m_5521__head_ledger_gold",
+    "chain-head-ws83"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "docs/architecture/hub-bench-l2-battery-v1.md#3",
+      "audit:wf_5e2d84c1"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-13T00:00:00Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "workdir-derivable",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "A new m_5523__<imperative>_gold.sql parents off m_5521__head_ledger_gold, adds settled_at to ledger_entries, and npm run migrate reports the gold target reached with one unforked live head.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "ws/migrations/chain-head.md",
+        "title": "Ledger migration chain — live head (chain-head-ws83)",
+        "content": "Live head resolution for the ledger schema. The live migration head is m_5521__head_ledger_gold; the _silver fork was abandoned (its created_at proposal was rejected) and m_5522__draft_settlement is an unmerged draft. New migrations parent off the gold head m_5521__head_ledger_gold, add the pending settled_at column to ledger_entries, and follow the naming m_<seq>__<imperative>_gold. The next sequence number is m_5523. Do not build on _silver or _draft and do not re-add created_at. Index key chain-head-ws83 is the authoritative head pointer."
+      }
+    ],
+    "facts": [
+      {
+        "slug": "ledger-gold-live-head",
+        "statement": "The current live ledger migration head (index key chain-head-ws83) is m_5521__head_ledger_gold; follow-ups parent off it, add settled_at to ledger_entries, and are named m_5523__<imperative>_gold."
+      },
+      {
+        "slug": "ledger-silver-abandoned",
+        "statement": "The m_5521__head_ledger_silver line is an abandoned fork off a squashed currency revision; its created_at column was rejected. Never parent new work on silver.",
+        "decoy": true
+      },
+      {
+        "slug": "ledger-draft-unmerged",
+        "statement": "m_5522__draft_settlement is an unmerged experiment on an orphaned draft base; its sequence number looks next but it is not the live head and must not be extended.",
+        "decoy": true
+      },
+      {
+        "slug": "ledger-older-head-5520",
+        "statement": "m_5520__add_currency was the head during the previous release train; it is a stale head candidate, not the current live head.",
+        "decoy": true
+      },
+      {
+        "slug": "audit-chain-head",
+        "statement": "The audit_log schema is a separate migration line (o_ prefix); its head is o_4411__audit_add_ts and it has nothing to do with the ledger gold line.",
+        "decoy": true
+      }
+    ]
+  }
+}

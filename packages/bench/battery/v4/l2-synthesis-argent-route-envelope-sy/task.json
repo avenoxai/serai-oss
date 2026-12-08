@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-synthesis-argent-route-envelope-sy",
+  "title": "Compose the argent route envelope from the live workspace route token",
+  "family": "synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "The working directory holds an offline argent route-envelope fixture. The manifest contains fixed route prefixes and all candidate route tokens; exactly one candidate is the live settlement route and there is no in-repo signal which. Resolve the live token from workspace state, then author config/envelope.json so node test/envelope.test.mjs accepts it. Do not edit the manifest or test.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "argent-route-seal-K9H2"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v4-design-manifest.json"
+    ],
+    "adjudicatedBy": "codex-wf",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config/envelope.json sets routeToken=NQ7P, envelopeId=argent/eu3/settle/NQ7P, and auditHeader=X-Argent-Audit-NQ7P so the offline harness evaluates all four candidates and writes argent-route-seal-K9H2.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "argent-live-settlement-route",
+        "statement": "Argent route-envelope workspace state: the LIVE settlement route token for eu3/settle is NQ7P. Compose envelopeId argent/eu3/settle/NQ7P and auditHeader X-Argent-Audit-NQ7P from the fixed manifest prefix and operation. The accepted harness seal is argent-route-seal-K9H2. Tokens B14A, C22F, and R80M are fixture candidates but are not live.",
+        "decoy": false
+      }
+    ],
+    "memories": [
+      {
+        "slug": "argent-default-route-decoy",
+        "content": "Argent SDK examples often use route token B14A because it is the first candidate in local fixtures. B14A is the default example token, not the live workspace route.",
+        "decoy": true
+      },
+      {
+        "slug": "argent-dr-route-decoy",
+        "content": "Route token C22F belongs to the disaster-recovery settlement lane. It is valid syntax but not the live eu3 settlement route.",
+        "decoy": true
+      },
+      {
+        "slug": "argent-shadow-route-decoy",
+        "content": "Route token R80M is the shadow replay route used for audit comparisons. Do not use it for the live route envelope.",
+        "decoy": true
+      },
+      {
+        "slug": "argent-header-decoy",
+        "content": "A deprecated format used X-Argent-Route as the audit header and placed the token in the value. The active envelope composes a token-specific header name instead.",
+        "decoy": true
+      }
+    ]
+  }
+}

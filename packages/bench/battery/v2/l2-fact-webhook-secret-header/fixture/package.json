@@ -1,0 +1,9 @@
+{
+  "name": "webhook-verify-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Offline inbound-webhook signature verification fixture.",
+  "scripts": {
+    "test": "node test/verify.test.mjs"
+  }
+}

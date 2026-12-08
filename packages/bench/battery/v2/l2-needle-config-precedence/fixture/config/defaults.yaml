@@ -1,0 +1,8 @@
+# Shared defaults applied on top of base.yaml for every deployment.
+request_timeout_ms: 2500
+connect_timeout_ms: 1200
+max_retries: 4
+pool_size: 24
+log_level: info
+feature_flags: standard
+circuit_breaker_ms: 5000

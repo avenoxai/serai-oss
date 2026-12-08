@@ -1,0 +1,8 @@
+{
+  "name": "idempotent-bootstrap-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bootstrap": "node scripts/bootstrap.mjs"
+  }
+}

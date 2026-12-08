@@ -1,0 +1,9 @@
+{
+  "id": "example-err-006",
+  "note": "Right shape, WRONG code casing. code is kebab-case. Mobile SDK variant.",
+  "error": {
+    "code": "rate-limited",
+    "message": "too many requests",
+    "traceId": "trc_1188ce04"
+  }
+}

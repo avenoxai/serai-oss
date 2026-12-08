@@ -1,0 +1,6 @@
+# marlinq inbound webhook transport (transport-level, not replay logic)
+subsystem: webhook
+max_body_bytes: 131072
+request_timeout_ms: 8000
+keepalive_seconds: 60
+accept_skew_hint_seconds: 6       # display hint only; not enforced here

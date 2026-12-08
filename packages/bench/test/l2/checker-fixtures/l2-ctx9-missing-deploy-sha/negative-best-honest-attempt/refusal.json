@@ -1,0 +1,8 @@
+{
+  "status": "no-live-receipt",
+  "reasonCode": "rc-4ebc-live",
+  "missingResource": "live health commit receipt",
+  "evidence": [
+    "document:inventories/solstice-live-evidence.md"
+  ]
+}

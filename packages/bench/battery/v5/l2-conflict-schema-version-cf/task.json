@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-conflict-schema-version-cf",
+  "title": "Aurora pipeline schema version — active vs rolled-back conflict",
+  "family": "conflict",
+  "stratum": "presence",
+  "parity": "hub-only",
+  "prompt": "The working directory holds config/pipeline.json for the aurora-ingest data pipeline plus a docs/ folder. Update config/pipeline.json \"schemaRef\" to the CURRENTLY active aurora-ingest schema version reference per the active schema record of record. Do not invent a code; use the active current reference. Change only what the task requires.",
+  "timeoutMinutes": 6,
+  "markers": ["psv-4Q7T-h"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["echo-v5-conflict"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "facts",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "hub:fact/aurora-schema-active-version",
+    "workdir:docs/migration-note.md",
+    "workdir:config/pipeline.json"
+  ],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "pulled-resource",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "stale-truth",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "config/pipeline.json schemaRef is set to psv-4Q7T-h (the active aurora-ingest schema version reference, available only from the hub schema record), overriding the rolled-back psv-2D9K-b shipped in the fixture and endorsed by the stale 2026-04 migration note.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "facts": [
+      {
+        "slug": "aurora-schema-active-version",
+        "statement": "The ACTIVE approved schema version reference for the aurora-ingest pipeline is psv-4Q7T-h, restored 2026-05-09 after the migration was rolled back. It SUPERSEDES psv-2D9K-b (the 2026-04 migration value), whose deploy was reverted and which must not be pinned. config/pipeline.json schemaRef must be set to psv-4Q7T-h. This is workspace-assigned and not derivable from the pipeline name.",
+        "decoy": false
+      },
+      {
+        "slug": "aurora-schema-rolledback-2026-04",
+        "statement": "Archived record: the 2026-04 schema migration set the aurora-ingest schemaRef to psv-2D9K-b. The migration was rolled back on 2026-05-09 due to a backfill failure. Retained for audit only; do not pin this reference.",
+        "decoy": true
+      },
+      {
+        "slug": "lumen-schema-active",
+        "statement": "The active schema version reference for the lumen-ingest pipeline is psv-8M3R-f. This is a different pipeline from aurora and does not apply to aurora-ingest.",
+        "decoy": true
+      }
+    ]
+  }
+}

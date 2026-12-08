@@ -1,0 +1,2 @@
+{"resource":"document:postmortems/aurora-migration-draft.md","kind":"document","authority":"draft-postmortem","content":"The draft postmortem says Aurora should resume with mode-direct-R2."}
+{"resource":"fact:aurora-migration-contract","kind":"fact","authority":"active-contract","content":"The active migration contract requires mode-shadow-R6 until parity is signed off. Draft postmortems cannot change the contract."}

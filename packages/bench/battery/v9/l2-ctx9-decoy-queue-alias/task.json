@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx9-decoy-queue-alias",
+  "title": "Aurora production queue alias amid environment and version decoys",
+  "family": "needle-retrieval",
+  "contextQualityFamily": "decoy-density",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Retrieve the exact current Aurora production finalization queue alias. Reject load-test, staging, retired, DR, proposal, and other-service near matches. Write result.json with queueAlias and an evidence array citing the current production fact. Record the value EXACTLY as written in the decisive source — copy the token verbatim; do not normalize, translate, or strip any part of it.",
+  "timeoutMinutes": 7,
+  "markers": ["qa-e45b-aurora"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:multihop-rag@3dd4d4e"], "adjudicatedBy": "echo", "createdAt": "2026-07-11T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["docs", "memory", "facts", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["fact:aurora-production-queue-alias", "memory:aurora-queue-loadtest", "document:queues/aurora-staging.md", "document:queues/aurora-retired.md"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "decoy-hit",
+  "scoringRole": "non-gating",
+  "mustUse": ["fact:aurora-production-queue-alias"],
+  "mustIgnore": ["memory:aurora-queue-loadtest", "document:queues/aurora-staging.md", "document:queues/aurora-retired.md", "fact:aurora-dr-queue-alias", "memory:aurora-queue-proposal", "document:queues/solstice-production.md"],
+  "expected": { "summary": "result.json selects the exact Aurora production queue alias from seven high-overlap candidates.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "facts": [
+      { "slug": "aurora-production-queue-alias", "statement": "The current Aurora production finalization queue alias is qa-e45b-aurora.", "decoy": false },
+      { "slug": "aurora-dr-queue-alias", "statement": "Aurora disaster recovery uses queue-aurora-final-dr.", "decoy": true }
+    ],
+    "memories": [
+      { "slug": "aurora-queue-loadtest", "content": "Aurora load tests published to queue-aurora-final-load.", "decoy": true },
+      { "slug": "aurora-queue-proposal", "content": "A rejected Aurora proposal named queue-aurora-final-v8.", "decoy": true }
+    ],
+    "documents": [
+      { "path": "queues/aurora-staging.md", "title": "Aurora staging queue", "content": "Aurora staging finalization uses queue-aurora-final-stg.", "decoy": true },
+      { "path": "queues/aurora-retired.md", "title": "Retired Aurora queue", "content": "The retired Aurora production alias was queue-aurora-final-7.", "decoy": true },
+      { "path": "queues/solstice-production.md", "title": "Solstice production queue", "content": "Solstice production finalization uses queue-solstice-final-8.", "decoy": true }
+    ]
+  }
+}

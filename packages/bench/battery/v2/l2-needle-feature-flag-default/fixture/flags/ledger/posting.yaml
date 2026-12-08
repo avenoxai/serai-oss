@@ -1,0 +1,13 @@
+flags:
+  ledger.batch_posting:
+    enabled: false
+    ttl_seconds: 60
+    owner: ledger-core
+  ledger.idempotent_posting:
+    enabled: true
+    ttl_seconds: 120
+    owner: ledger-core
+  ledger.write_through_index:
+    enabled: true
+    ttl_seconds: 60
+    owner: ledger-core

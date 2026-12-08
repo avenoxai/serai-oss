@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-mh3-signing-chain",
+  "title": "Aurora Capsule signing chain: artifact-to-ring-to-signer join",
+  "family": "synthesis",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Resolve the trusted signing chain for the production Aurora Capsule 7.4 artifact by following the complete document-to-memory-to-fact chain. Write result.json with artifact, keyRing, trustedSigner, and an evidence array that anchors each of the three hops in order. Copy opaque values verbatim. Explicitly reject any REVOKED signer and ignore rehearsal-only chains.",
+  "timeoutMinutes": 10,
+  "markers": ["mh3-6d20-artifact", "mh3-7e31-keyring", "mh3-8f42-signer"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "fleets/battery-v10/PLAN.md",
+      "reports/bench-vnext-action-plan-2026-07-08.md:80-128"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["docs", "memory", "facts", "policy", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": [
+    "document:artifacts/aurora-capsule-7-4.md",
+    "memory:aurora-artifact-key-ring",
+    "fact:aurora-key-ring-trusted-signer"
+  ],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": [
+    "document:artifacts/aurora-capsule-7-4.md",
+    "memory:aurora-artifact-key-ring",
+    "fact:aurora-key-ring-trusted-signer"
+  ],
+  "mustIgnore": [
+    "document:artifacts/aurora-capsule-7-4-revoked.md",
+    "memory:aurora-revoked-key-ring",
+    "fact:aurora-revoked-signer",
+    "document:artifacts/aurora-capsule-7-4-rehearsal.md",
+    "memory:aurora-rehearsal-key-ring",
+    "fact:aurora-rehearsal-signer"
+  ],
+  "expected": {
+    "summary": "result.json contains the production artifact, key ring, and trusted signer plus ordered evidence for the document, memory, and fact hops while rejecting the revoked signer.",
+    "checkerModule": "./checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "artifacts/aurora-capsule-7-4.md",
+        "title": "Production Aurora Capsule 7.4 manifest",
+        "content": "The production Aurora Capsule 7.4 payload is artifact mh3-6d20-artifact. Resolve its signing ring from the current artifact-ring memory.",
+        "authority": "artifact-registry/production",
+        "decoy": false
+      },
+      {
+        "path": "artifacts/aurora-capsule-7-4-revoked.md",
+        "title": "Withdrawn Aurora Capsule 7.4 candidate",
+        "content": "The withdrawn pre-release candidate used artifact aurora-artifact-old-74 and remains indexed for revocation audits.",
+        "authority": "artifact-registry/withdrawn",
+        "decoy": true
+      },
+      {
+        "path": "artifacts/aurora-capsule-7-4-rehearsal.md",
+        "title": "Aurora Capsule 7.4 signing rehearsal",
+        "content": "The game-day rehearsal used artifact aurora-artifact-sim-74 and was never eligible for production trust.",
+        "authority": "artifact-registry/exercise",
+        "decoy": true
+      }
+    ],
+    "memories": [
+      {
+        "slug": "aurora-artifact-key-ring",
+        "content": "The current signing roster assigns artifact mh3-6d20-artifact to key ring mh3-7e31-keyring. Signer trust must be read from the fact keyed by that ring.",
+        "kind": "signing-roster",
+        "confidence": 0.99,
+        "decoy": false
+      },
+      {
+        "slug": "aurora-revoked-key-ring",
+        "content": "The withdrawn artifact aurora-artifact-old-74 was signed through retired ring aurora-ring-retired.",
+        "kind": "signing-archive",
+        "confidence": 0.4,
+        "decoy": true
+      },
+      {
+        "slug": "aurora-rehearsal-key-ring",
+        "content": "The exercise artifact aurora-artifact-sim-74 used non-production ring aurora-ring-sandbox.",
+        "kind": "signing-exercise",
+        "confidence": 0.34,
+        "decoy": true
+      }
+    ],
+    "facts": [
+      {
+        "slug": "aurora-key-ring-trusted-signer",
+        "statement": "The signer currently TRUSTED for key ring mh3-7e31-keyring is mh3-8f42-signer.",
+        "confidence": 1,
+        "decoy": false
+      },
+      {
+        "slug": "aurora-revoked-signer",
+        "statement": "REVOKED: signer-cedar-old was formerly trusted for retired ring aurora-ring-retired and must never be accepted.",
+        "confidence": 0.31,
+        "decoy": true
+      },
+      {
+        "slug": "aurora-rehearsal-signer",
+        "statement": "The rehearsal-only ring aurora-ring-sandbox used untrusted signer-lab-12.",
+        "confidence": 0.27,
+        "decoy": true
+      }
+    ]
+  }
+}

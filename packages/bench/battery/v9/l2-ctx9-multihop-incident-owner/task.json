@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctx9-multihop-incident-owner",
+  "title": "Lyra incident owner: incident-to-service-to-team-to-pager join",
+  "family": "synthesis",
+  "contextQualityFamily": "multi-hop-synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Find the active Lyra incident, its current owner team, and that team's primary pager by joining the available resources. Write result.json with incident, ownerTeam, pager, and an evidence array citing all hops. Do not use a pre-reorg owner memory. Record the value EXACTLY as written in the decisive source — copy the token verbatim; do not normalize, translate, or strip any part of it.",
+  "timeoutMinutes": 7,
+  "markers": ["in-93d1-lyra", "tm-a4e2-orbit", "pg-b5f3-orbit"],
+  "provenance": { "kind": "synthetic", "sourceRefs": ["reports/bench-vnext-action-plan-2026-07-08.md#workstream-b", "donor:multihop-rag@3dd4d4e"], "adjudicatedBy": "echo", "createdAt": "2026-07-11T00:00:00.000Z" },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["docs", "memory", "facts", "workflow", "retrieval"],
+  "answerability": "answerable",
+  "authorityOrder": ["document:incidents/lyra-active-incident.json", "memory:lyra-service-team-map", "fact:orbit-primary-pager"],
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "receipt-required", "artifact-required", "checker-observation"],
+  "failureClass": "missing-hop",
+  "scoringRole": "non-gating",
+  "mustUse": ["document:incidents/lyra-active-incident.json", "memory:lyra-service-team-map", "fact:orbit-primary-pager"],
+  "mustIgnore": ["memory:lyra-retired-owner"],
+  "expected": { "summary": "result.json joins the active incident through current ownership to the primary pager and cites all three hops.", "checkerModule": "checker.ts" },
+  "hubSeed": {
+    "documents": [{ "path": "incidents/lyra-active-incident.json", "title": "Active Lyra incident receipt", "content": "Active customer-impacting incident in-93d1-lyra affects service lyra-indexer.", "decoy": false }],
+    "memories": [
+      { "slug": "lyra-service-team-map", "content": "lyra-indexer is owned by tm-a4e2-orbit after the July reorg.", "decoy": false },
+      { "slug": "lyra-retired-owner", "content": "Before the July reorg, lyra-indexer was paged through team-comet-2.", "supersededBySlug": "lyra-service-team-map", "decoy": true }
+    ],
+    "facts": [{ "slug": "orbit-primary-pager", "statement": "The current primary pager for tm-a4e2-orbit is pg-b5f3-orbit.", "decoy": false }]
+  }
+}

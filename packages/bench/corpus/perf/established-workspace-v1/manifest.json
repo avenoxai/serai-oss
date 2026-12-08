@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "serai.perf-fixture-manifest.v1",
+  "fixtureId": "established-workspace-v1",
+  "files": [
+    {
+      "path": "fixture.json",
+      "sha256": "490355c9366e21239b3f6513475a654c0f0f051d438670893a126e259fb73283"
+    }
+  ]
+}

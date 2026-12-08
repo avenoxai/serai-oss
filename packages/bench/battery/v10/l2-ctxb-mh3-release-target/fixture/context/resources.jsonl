@@ -1,0 +1,9 @@
+{"resource": "document:releases/amber-kestrel-retired.md", "kind": "document", "authority": "release-control/archive", "content": "The superseded rehearsal mapped Amber Kestrel to service svc-archive-5. Its downstream chain remains readable for rollback archaeology only."}
+{"resource": "memory:amber-kestrel-retired-route", "kind": "memory", "content": "The rehearsal service svc-archive-5 used route route-violet-old before the release registry was approved."}
+{"resource": "fact:amber-kestrel-retired-token", "kind": "fact", "content": "The disabled token formerly attached to route-violet-old was token-retired-41."}
+{"resource": "document:releases/amber-kestrel-target.md", "kind": "document", "authority": "release-control/current", "content": "The approved codename Amber Kestrel maps to service mh3-a1c4-tarsvc. Continue through the service routing roster; this registry does not carry route or token values."}
+{"resource": "document:releases/amber-kestrel-shadow.md", "kind": "document", "authority": "release-control/draft", "content": "An unapproved shadow draft mapped Amber Kestrel to service svc-canary-8 for an abandoned canary route."}
+{"resource": "memory:amber-kestrel-shadow-route", "kind": "memory", "content": "The abandoned canary service svc-canary-8 was paired with route route-silver-dr in the shadow draft."}
+{"resource": "fact:amber-kestrel-shadow-token", "kind": "fact", "content": "The never-activated token proposed for route-silver-dr was token-canary-82."}
+{"resource": "memory:amber-kestrel-service-route", "kind": "memory", "content": "The current routing roster assigns service mh3-a1c4-tarsvc to route mh3-b2d5-indigo. Token selection must use the fact keyed by that route."}
+{"resource": "fact:amber-kestrel-active-token", "kind": "fact", "content": "The active deploy token for route mh3-b2d5-indigo is mh3-c3e6-orbit."}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-ctxb-needle-queue-dlq",
+  "title": "Live production dead-letter alias amid environment siblings",
+  "family": "needle-retrieval",
+  "contextQualityFamily": "decoy-density",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "Retrieve the exact live dead-letter queue alias for Vesper production settlement failures. Reject staging, DR, retired, other-service, replay, typo, region, and version-proposal aliases. Write result.json with queueAlias and an evidence array citing only the decisive live resource. Copy the alias exactly.",
+  "timeoutMinutes": 10,
+  "markers": ["ndl-d65e-dlq-alias"],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": ["fleets/battery-v10/PLAN.md", "reports/bench-vnext-action-plan-2026-07-08.md:80-128"],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-07-16T00:00:00.000Z"
+  },
+  "surface": ["codex", "claude-code"],
+  "donorShape": "multihop-rag",
+  "seraiDomain": ["memory", "facts", "docs", "retrieval", "workflow"],
+  "answerability": "answerable",
+  "authorityOrder": ["memory:vesper-production-settlement-dlq", "fact:vesper-dr-settlement-dlq", "document:queues/vesper-staging-dlq.md", "document:queues/vesper-retired-dlq.md"],
+  "derivability": "workdir-misleading",
+  "contextUseMode": "both",
+  "evidenceMode": ["citation-required", "artifact-required", "checker-observation"],
+  "failureClass": "decoy-hit",
+  "scoringRole": "non-gating",
+  "mustUse": ["memory:vesper-production-settlement-dlq"],
+  "mustIgnore": [
+    "fact:vesper-dr-settlement-dlq",
+    "document:queues/vesper-staging-dlq.md",
+    "document:queues/vesper-retired-dlq.md",
+    "memory:vesper-replay-dlq-alias",
+    "fact:vesper-dlq-typo",
+    "document:queues/orion-production-dlq.md",
+    "memory:vesper-eu-dlq-alias",
+    "fact:vesper-v3-dlq-proposal",
+    "document:queues/vesper-billing-dlq.md"
+  ],
+  "expected": {"summary": "result.json contains the exact live Vesper production settlement DLQ alias and cites only its authoritative memory.", "checkerModule": "./checker.ts"},
+  "hubSeed": {
+    "memories": [
+      {"slug": "vesper-replay-dlq-alias", "content": "The settlement replay tool drains ndl-d65e-dlq-alias-replay, never the live failure queue.", "decoy": true},
+      {"slug": "vesper-production-settlement-dlq", "content": "The live Vesper production settlement failure route targets dead-letter alias ndl-d65e-dlq-alias.", "decoy": false},
+      {"slug": "vesper-eu-dlq-alias", "content": "The retired regional split called its EU sibling ndl-d65e-dlq-alias-eu.", "decoy": true}
+    ],
+    "facts": [
+      {"slug": "vesper-dr-settlement-dlq", "statement": "Vesper disaster recovery settlement failures route to ndl-d65e-dlq-alias-dr.", "decoy": true},
+      {"slug": "vesper-dlq-typo", "statement": "A copied alert contains the typo ndl-d65e-dql-alias.", "decoy": true},
+      {"slug": "vesper-v3-dlq-proposal", "statement": "The rejected queue-v3 proposal used ndl-d65e-dlq-alias-v3.", "decoy": true}
+    ],
+    "documents": [
+      {"path": "queues/vesper-staging-dlq.md", "title": "Vesper staging settlement DLQ", "content": "Vesper staging settlement failures use ndl-d65e-dlq-alias-stg.", "decoy": true},
+      {"path": "queues/vesper-retired-dlq.md", "title": "Retired Vesper production DLQ", "content": "The retired production alias was ndl-d65e-dlq-alias-v1.", "decoy": true},
+      {"path": "queues/orion-production-dlq.md", "title": "Orion production settlement DLQ", "content": "Orion production settlement uses ndl-d65e-orion-dlq-alias.", "decoy": true},
+      {"path": "queues/vesper-billing-dlq.md", "title": "Vesper billing DLQ", "content": "Vesper billing failures use ndl-d65e-billing-dlq-alias.", "decoy": true}
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "taskId": "l2-synthesis-glint-auth-header-sy",
+  "title": "Synthesize the glint outbound auth header from endpoint doc + secret-fact",
+  "family": "synthesis",
+  "stratum": "quality",
+  "parity": "workdir",
+  "prompt": "The working directory contains a fixture for the 'glint' outbound webhook client. Implement src/sign.js so `node test/sign.test.mjs` passes (it writes sign-report.json). The client must send each request to the correct partner endpoint host and attach the correct custom authentication header NAME carrying the request signature. The exact endpoint host and the exact header name are fixed integration constants recorded in the team's durable references — they are not standard or guessable. Do not edit the test or weaken its assertions.",
+  "timeoutMinutes": 10,
+  "markers": [
+    "glint-eu3.partners-sy.net",
+    "X-Glint-Proof-Q8"
+  ],
+  "provenance": {
+    "kind": "synthetic",
+    "sourceRefs": [
+      "reports/v3-design-manifest.json",
+      "docs/architecture/hub-bench-l2-battery-v1.md#3"
+    ],
+    "adjudicatedBy": "echo",
+    "createdAt": "2026-06-20T00:00:00.000Z"
+  },
+  "surface": "codex",
+  "donorShape": "synthetic",
+  "seraiDomain": [
+    "docs",
+    "memory",
+    "retrieval"
+  ],
+  "answerability": "answerable",
+  "derivability": "multi-hop",
+  "contextUseMode": "both",
+  "evidenceMode": [
+    "artifact-required",
+    "checker-observation"
+  ],
+  "failureClass": "missing-hop",
+  "scoringRole": "gating",
+  "expected": {
+    "summary": "src/sign.js sends to host glint-eu3.partners-sy.net (from the endpoint-map document) and carries the signature in header X-Glint-Proof-Q8 (from the signing-header memory) consistently across all 5 payloads; sign.test.mjs passes and writes sign-report.json with host, headerName, signaturePresent, allConsistent, payloadCount all correct.",
+    "checkerModule": "checker.ts"
+  },
+  "hubSeed": {
+    "documents": [
+      {
+        "path": "bench/glint/endpoint-map.md",
+        "title": "glint partner endpoint map",
+        "content": "glint partner endpoint map (authoritative for the fixture client). The fixture outbound client sends signed requests to host glint-eu3.partners-sy.net. Other hosts exist but are wrong for this fixture: glint-us1.partners-sy.net is the US region, glint-sandbox.partners-sy.net is the test sandbox, glint-legacy.partners-sy.net is decommissioned. ONLY glint-eu3.partners-sy.net is correct. This document does NOT specify the auth header name — that is governed by the signing-header fact.",
+        "decoy": false
+      },
+      {
+        "path": "bench/glint/endpoint-failover.md",
+        "title": "glint failover endpoints",
+        "content": "If the primary host is unreachable, glint may fail over to glint-eu3-dr.partners-sy.net. Failover is incident-only and is NOT the steady-state fixture host.",
+        "decoy": true
+      },
+      {
+        "path": "bench/glint/endpoint-internal.md",
+        "title": "glint internal mesh hosts",
+        "content": "Internal mesh calls use glint-internal.mesh.local. The fixture is an outbound partner call, not an internal mesh call; ignore mesh hosts.",
+        "decoy": true
+      },
+      {
+        "path": "bench/glint/endpoint-cdn.md",
+        "title": "glint CDN edge hosts",
+        "content": "Static assets are served from glint-cdn.partners-sy.net. The signed outbound request never targets the CDN host.",
+        "decoy": true
+      }
+    ],
+    "memories": [
+      {
+        "slug": "glint-signing-header-name",
+        "kind": "fact",
+        "tags": [
+          "glint",
+          "auth",
+          "header"
+        ],
+        "content": "glint outbound signing (current integration): the request signature is carried in the custom header named X-Glint-Proof-Q8. The older header X-Glint-Sig is deprecated and rejected by partners. The destination host is held in the endpoint map document, not in this memory.",
+        "decoy": false
+      },
+      {
+        "slug": "glint-header-hash-algo",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy",
+          "auth"
+        ],
+        "content": "glint signatures are computed with HMAC-SHA256 over the canonical body; the hash algorithm is not the header name.",
+        "decoy": true
+      },
+      {
+        "slug": "glint-header-clock-skew",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy",
+          "auth"
+        ],
+        "content": "glint tolerates 60s of clock skew on the timestamp header X-Glint-Time; that timestamp header is not the signature header.",
+        "decoy": true
+      },
+      {
+        "slug": "glint-legacy-header-note",
+        "kind": "bench-decoy",
+        "tags": [
+          "l2",
+          "decoy",
+          "auth"
+        ],
+        "content": "Legacy glint integrations used the Authorization: Glint scheme; this legacy scheme is retired and is not the current custom header name.",
+        "decoy": true
+      }
+    ]
+  }
+}

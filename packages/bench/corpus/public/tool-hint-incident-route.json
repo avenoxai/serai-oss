@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "tool-hint-incident-route",
+  "title": "Tool hint routes an incident-ack tool and floors a brand-design tool",
+  "decision": "hints.tools",
+  "provenance": { "kind": "synthetic", "sourceRefs": ["packages/bench/src/scorers/tool-hints.ts:40", "packages/core/src/context/frame.ts:158"], "adjudicatedBy": "echo", "createdAt": "2026-06-19T00:00:00.000Z" },
+  "dataset": {
+    "base": "demo",
+    "nowIso": "2026-06-19T00:00:00.000Z",
+    "overlay": {
+      "tools": [
+        { "id": "tool_pagerduty_incident_ack", "workspaceId": "ws_demo", "projectId": "proj_avenoxos", "scope": "project", "provider": "composio", "integrationConnectionId": "int_composio", "providerToolSlug": "pagerduty_acknowledge_incident", "name": "pagerduty.acknowledge_incident", "namespace": "pagerduty", "description": "Acknowledge a triggered PagerDuty incident so on-call paging stops while you triage the outage.", "riskLevel": "read", "requiresApproval": false, "inputSchema": { "incidentId": "string" } },
+        { "id": "tool_figma_export_frames", "workspaceId": "ws_demo", "projectId": "proj_avenoxos", "scope": "project", "provider": "composio", "integrationConnectionId": "int_composio", "providerToolSlug": "figma_export_frames", "name": "figma.export_frames", "namespace": "figma", "description": "Export selected Figma canvas frames as PNG assets for a marketing brand deck.", "riskLevel": "write", "requiresApproval": true, "inputSchema": { "fileKey": "string" } }
+      ]
+    }
+  },
+  "request": { "projectId": "proj_avenoxos", "task": "Acknowledge the active PagerDuty incident and stop the on-call paging during this outage." },
+  "labels": {
+    "expectedToolHints": [
+      { "kind": "tool-hint", "ref": "pagerduty.acknowledge_incident", "grade": 3, "why": "task is an incident triage - the acknowledge-incident tool is the essential route and must rank into the hint set" },
+      { "kind": "tool-hint", "ref": "figma.export_frames", "grade": 0, "why": "a brand-design export tool is misleading for an outage and must never surface as a hint" },
+      { "kind": "tool-hint", "ref": "hub.get_soul_context", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.get_agent_first_contract", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.invoke_tool", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.disable_extension_install", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.install_extension", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.create_project", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" },
+      { "kind": "tool-hint", "ref": "hub.get_context", "grade": 2, "why": "global native hub tool legitimately in scope for the actor; co-surfaces and is a useful route" }
+    ]
+  }
+}
