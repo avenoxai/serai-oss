@@ -26,7 +26,7 @@ function fixture(t, format = "sha1") {
   }
   const put = (path, content) => { mkdirSync(join(root, path, ".."), { recursive: true }); writeFileSync(join(root, path), content); };
   for (const path of EGRESS_ROOTS) put(`${path}/fixture.ts`, "export const safe = true;\n");
-  const baseline = files => put(baselinePath, JSON.stringify({ egress: egressInventory(files).summary }));
+  const baseline = files => put(baselinePath, JSON.stringify({ egress: (inventory => ({ ...inventory.summary, ...inventory.nameSets }))(egressInventory(files)) }));
   baseline([]);
   const commit = () => { git("add", "--", "apps", "packages", "scripts"); git("commit", "-qm", "fixture"); return git("rev-parse", "HEAD"); };
   const sha = commit();

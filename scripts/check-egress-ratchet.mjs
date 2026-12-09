@@ -4,6 +4,7 @@ import { isMainModule } from "./lib/script-entry.mjs";
 import {
   repoRoot,
   assertMatchesBaseline,
+  assertMatchesNameSets,
   assertNoUnknown,
   countBy,
   hasArg,
@@ -11,6 +12,7 @@ import {
   printResult,
   readBaseline,
   readLines,
+  splitBaselineSection,
   walkFiles
 } from "./quality-inventory-lib.mjs";
 
@@ -54,7 +56,19 @@ export function egressInventory(files) {
     byKind: countBy(items, (item) => item.kind),
     unknown: items.filter((item) => item.classification === "unknown").length
   };
-  return { name: "egress", summary, items };
+  // Counts alone cannot see a site that moves: removing a reviewed sink in one file and adding an
+  // unreviewed one of the same kind in another keeps every total. Pin each file's per-kind count
+  // as a name, so a move shows up as one removed and one added site naming both files. Line
+  // numbers are deliberately left out: unrelated edits above a sink must not churn the baseline.
+  const sites = Object.entries(countBy(items, (item) => `${item.file} ${item.kind}`))
+    .map(([site, count]) => `${site} x${count}`);
+  return { name: "egress", summary, items, nameSets: { sites } };
+}
+
+export function assertEgressMatchesBaseline(result, section) {
+  const { counts, nameSets } = splitBaselineSection(section);
+  assertMatchesBaseline(result, counts);
+  assertMatchesNameSets(result.name, result.nameSets, nameSets);
 }
 
 export function checkCommitEgress(root, oid, { env = process.env, timeoutMs } = {}) {
@@ -64,7 +78,7 @@ export function checkCommitEgress(root, oid, { env = process.env, timeoutMs } = 
   snapshot.files.delete(baselinePath);
   const result = egressInventory(snapshot.files);
   assertNoUnknown({ name: result.name, unknown: result.summary.unknown });
-  assertMatchesBaseline(result, baseline.egress);
+  assertEgressMatchesBaseline(result, baseline.egress);
   return { ...result, commit: snapshot.commit };
 }
 
@@ -94,7 +108,7 @@ if (isMainModule(import.meta.url)) {
     printResult(result, hasArg("--json"));
     if (!hasArg("--no-check")) {
       assertNoUnknown({ name: result.name, unknown: result.summary.unknown });
-      assertMatchesBaseline(result, readBaseline().egress);
+      assertEgressMatchesBaseline(result, readBaseline().egress);
     }
   }
 }
