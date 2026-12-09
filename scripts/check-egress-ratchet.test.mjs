@@ -54,3 +54,35 @@ test("a scanner reached through a symlinked path still measures and fails closed
   assert.equal(checked.status, 1, "a drifted inventory must not exit 0 through a symlinked entrypoint");
   assert.match(checked.stderr, /egress inventory drifted/);
 });
+
+test("a count-preserving move of an egress site to another file fails the ratchet", t => {
+  const root = scannerRoot(mkdtempSync(join(tmpdir(), "serai-egress-move-")));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const env = { ...process.env }; delete env.SERAI_QUALITY_BASELINE_PATH;
+  const run = args => spawnSync(process.execPath, [join(root, "scripts/check-egress-ratchet.mjs"), ...args], { cwd: root, env, encoding: "utf8" });
+  const reviewed = join(root, "apps/web/app/api/reviewed/route.ts");
+  const unreviewed = join(root, "apps/web/app/api/unreviewed/route.ts");
+  mkdirSync(join(root, "apps/web/app/api/reviewed"), { recursive: true });
+  mkdirSync(join(root, "apps/web/app/api/unreviewed"), { recursive: true });
+  writeFileSync(reviewed, "return NextResponse.json({ error: error.message }, { status: 500 });\n");
+  writeFileSync(unreviewed, "export const ok = true;\n");
+
+  // Pin the baseline from the reviewed tree, exactly as a maintainer would after review.
+  const pinned = JSON.parse(run(["--json", "--no-check"]).stdout);
+  writeFileSync(join(root, "scripts/quality-ratchet-baseline.json"),
+    JSON.stringify({ egress: { ...pinned.summary, ...pinned.nameSets } }));
+  const clean = run([]);
+  assert.equal(clean.status, 0, `the pinned tree itself must pass: ${clean.stderr}`);
+
+  // Move the sink: the reviewed route stops leaking, an unreviewed route starts. Every count
+  // (total, per classification, per kind) is unchanged, so a count-only ratchet passes.
+  writeFileSync(reviewed, "export const ok = true;\n");
+  writeFileSync(unreviewed, "return NextResponse.json({ error: error.message }, { status: 500 });\n");
+  const moved = JSON.parse(run(["--json", "--no-check"]).stdout);
+  assert.deepEqual(moved.summary, pinned.summary, "precondition: the move preserves every count");
+
+  const checked = run([]);
+  assert.equal(checked.status, 1, "a moved egress site must not pass review silently");
+  assert.match(checked.stderr, /apps\/web\/app\/api\/unreviewed\/route\.ts/);
+  assert.match(checked.stderr, /apps\/web\/app\/api\/reviewed\/route\.ts/);
+});
