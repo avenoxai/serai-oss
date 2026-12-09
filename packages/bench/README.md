@@ -50,7 +50,7 @@ A claim detects a subsystem that is off, severed or a no-op. A claim with `onMee
 
 `pnpm measure:system` additionally runs source-grounded `context-sensitivity` families at disabled, epsilon, 10%-strength and reference settings, including dense lexical competition, binding token budgets and recorded authority conflicts. Four strength checks distinguish useful reference strength from a nonzero effect; two authority controls protect recorded scope, and two characterization cases retain measured reference shortfalls. They produce per-condition evidence, not a pooled advantage score, and change no production knob or existing bar.
 
-The separate `source-held-out` corpus contains twelve source-first tasks over eight RFC documents, seven declared source lineages and no inherited demo rows. The mixture audit checks source/template split leakage, passage/label drift, duplicates and answer markers. The holdout stays outside the frozen public mean and outside sensitivity design. Its current ordering shortfalls remain failures rather than relabeled successes. See [`OFFLINE_CONTEXT_EVALUATION.md`](../../docs/OFFLINE_CONTEXT_EVALUATION.md) for interfaces, admission semantics and limits.
+The separate `source-held-out` corpus contains twelve source-first tasks over eight RFC documents, seven declared source lineages and no inherited demo rows. The mixture audit checks source/template split leakage, passage/label drift, duplicates and answer markers. The holdout stays outside the frozen public mean and outside sensitivity design. Its current ordering shortfalls remain failures rather than relabeled successes. See `OFFLINE_CONTEXT_EVALUATION.md` for interfaces, admission semantics and limits.
 
 ### Re-pinning a known gap
 
@@ -220,7 +220,7 @@ re-stamp rule, the truth-harness list and their cost tiers, the `measure:all`
 orchestrator and its single `commitReady` verdict, the delay-attribution ledger and
 dogfood cadence, and the `.bench` commit policy (D1) / `envMatch` decoupling (D2).
 
-Full runbook: [`docs/MEASURE_STEP.md`](../../docs/MEASURE_STEP.md).
+Full runbook: `docs/MEASURE_STEP.md`.
 
 ## L2 battery identity — `battery-manifest.v2`
 
@@ -293,7 +293,7 @@ flat `<taskId>` namespace.
 
 ## Errata — battery-v10 hub-lift readout (2026-08-08)
 
-Applies to [`docs/architecture/hub-bench-l2-battery-v10-readout.md`](../../docs/architecture/hub-bench-l2-battery-v10-readout.md)
+Applies to `docs/architecture/hub-bench-l2-battery-v10-readout.md`
 (2026-07-18) and every downstream quote of it, including
 `reports/hub-lift-evaluation-experiment-design-2026-08-07.md`. Source: the 2026-08-08 GPT-Pro
 verification campaign, meta-finding M5 — the two 240-cell report JSONs were recovered on disk

@@ -2,7 +2,7 @@
 
 These eight source-backed synthetic conditions exercise meaningful retrieval
 strength, authority conflicts, item pressure and token pressure. Read
-[`docs/OFFLINE_CONTEXT_SENSITIVITY.md`](../../../../docs/OFFLINE_CONTEXT_SENSITIVITY.md)
+`docs/OFFLINE_CONTEXT_SENSITIVITY.md`
 for the source account, arm settings, dependent template families, observed
 limits and verification contract.
 

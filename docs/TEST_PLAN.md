@@ -18,7 +18,7 @@
 ## Static Gates
 
 The cheap offline measurement skeleton is `pnpm measure:system`; see
-[`SYSTEM_MEASUREMENT.md`](SYSTEM_MEASUREMENT.md) for fixture identities, before/after reports,
+`SYSTEM_MEASUREMENT.md` for fixture identities, before/after reports,
 exit codes and evidence limits. Focused package tests live in
 `packages/bench/test/system-measure/{report,run}.test.ts`. This command is measurement, not a
 replacement for the static or live gates below, and creates no schedule.
@@ -27,7 +27,7 @@ The foreground caller adds `packages/bench/test/system-measure/worker-lineage.te
 independent final admission, native artifacts, bounded inventory and real subprocess recovery.
 
 Saved L2 runs can be analyzed without executing agents using `pnpm bench:l2:analyze`;
-see [`L2_OUTCOME_ANALYSIS.md`](L2_OUTCOME_ANALYSIS.md). The focused suites are
+see `L2_OUTCOME_ANALYSIS.md`. The focused suites are
 `packages/bench/test/l2-generalization.test.ts`, `l2-attrition.test.ts`,
 `l2-economics.test.ts`, and `l2-outcome-analysis.test.ts`. They cover subgroup
 multiplicity/sparse evidence, planned-cohort bounds, recorded-dollar economic
@@ -50,9 +50,9 @@ shortfalls are reported as measurement failures, not weakened labels or frozen s
 
 ### Offline schema assurance and evidence
 
-`pnpm db:check:effective --out /tmp/serai-effective-schema.json` executes every authored migration, in order and unchanged, in a fresh disposable PostgreSQL engine. It records the effective catalog after each migration, including constraint validation, final function bodies, RLS/policy/trigger state, grants and role membership. Negative engine fixtures cover late replacement/removal and privilege changes; selected Serai probes exercise CAS, append-only writes, workspace isolation, named constraints and new-table RLS. Failures retain source hashes and last-change provenance, including dropped-object tombstones. See [EFFECTIVE_SCHEMA_ASSURANCE.md](EFFECTIVE_SCHEMA_ASSURANCE.md).
+`pnpm db:check:effective --out /tmp/serai-effective-schema.json` executes every authored migration, in order and unchanged, in a fresh disposable PostgreSQL engine. It records the effective catalog after each migration, including constraint validation, final function bodies, RLS/policy/trigger state, grants and role membership. Negative engine fixtures cover late replacement/removal and privilege changes; selected Serai probes exercise CAS, append-only writes, workspace isolation, named constraints and new-table RLS. Failures retain source hashes and last-change provenance, including dropped-object tombstones. See EFFECTIVE_SCHEMA_ASSURANCE.md.
 
-`pnpm db:evidence --effective /tmp/serai-effective-schema.json --json` combines that report with the reviewed authored/applied/pending declaration. Optional captured ledger and exact-queue fixtures are independently byte-bound, dated and checked for disagreement. It never contacts a hosted database or grants apply authorization. See [MIGRATION_EVIDENCE.md](MIGRATION_EVIDENCE.md). Use a new output path for each effective run; the writer refuses to overwrite an existing report.
+`pnpm db:evidence --effective /tmp/serai-effective-schema.json --json` combines that report with the reviewed authored/applied/pending declaration. Optional captured ledger and exact-queue fixtures are independently byte-bound, dated and checked for disagreement. It never contacts a hosted database or grants apply authorization. See MIGRATION_EVIDENCE.md. Use a new output path for each effective run; the writer refuses to overwrite an existing report.
 
 Focused regression commands:
 
@@ -754,7 +754,7 @@ package manifest and compiler configuration changes also select dependent worksp
 root configuration selects the whole local inventory. A changed source with no proven test consumer
 widens to its package and dependents. Standalone script consumers use the pinned `tsx` loader. The
 same 300-second FAST deadline and host-lock bypass apply. Missing comparison history fails before
-selection. [`LOCAL_TEST_SELECTION.md`](LOCAL_TEST_SELECTION.md) documents the dependency witnesses,
+selection. `LOCAL_TEST_SELECTION.md` documents the dependency witnesses,
 named escalation reasons and the `serai.local-test-selection.v1` result.
 
 `--local` is **feedback only** and always prints that FULL is still required. Computed module loads,
@@ -841,7 +841,7 @@ prerequisites, unexecuted commands and local stamp reuse. FULL's existing standa
 jobs retain matching run/attempt/candidate envelopes. The join reader requires every shard and
 the standalone inventory; a successful `needs` snapshot cannot fill an absent artifact. These
 reports do not authenticate or replace the GitHub `FULL ready` check. See
-[`VERIFICATION_EVIDENCE.md`](VERIFICATION_EVIDENCE.md) for the schema, reader commands and limits.
+`VERIFICATION_EVIDENCE.md` for the schema, reader commands and limits.
 
 ### Deterministic timing and setup cost
 
